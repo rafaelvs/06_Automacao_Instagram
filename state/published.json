@@ -2572,11 +2572,20 @@
       "sha256": "sha256:60e601efba8fbf5aa79ed142dbbb265c8fb27d9bdedec12f506f9251d715b7dc",
       "commit": "7d8957780c17f8c5dadbb911b99573620749289c",
       "container": "18496853536128523"
+    },
+    {
+      "id": "cf_cameralenta_escoliose",
+      "kind": "reel",
+      "media_id": "18139130123478476",
+      "at": "2026-11-28T20:47:04.029304+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "formato": "camera_lenta"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-11-27",
+  "last_reel_date": "2026-11-28",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
