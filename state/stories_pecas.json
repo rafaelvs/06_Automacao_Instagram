@@ -734,6 +734,74 @@
       "story": "stn_quadril_ultrassom",
       "parte": 0,
       "kind": "story_nova"
+    },
+    "18422467804081950": {
+      "id": "18422467804081950",
+      "quando": "2026-11-28T15:31",
+      "tipo": "VIDEO",
+      "views": 35,
+      "reach": 30,
+      "replies": 0,
+      "shares": 0,
+      "navigation": 34,
+      "follows": 0,
+      "profile_visits": 0,
+      "navegacao": {
+        "tap_exit": 10,
+        "tap_forward": 22,
+        "tap_back": 1,
+        "swipe_forward": 1
+      },
+      "medido_em": "2026-11-29T09:45:08+00:00",
+      "idade_h": 18.2,
+      "story": "stn_maratona_osso",
+      "parte": 2,
+      "kind": "story_nova"
+    },
+    "18190081690419494": {
+      "id": "18190081690419494",
+      "quando": "2026-11-28T15:31",
+      "tipo": "VIDEO",
+      "views": 42,
+      "reach": 34,
+      "replies": 0,
+      "shares": 0,
+      "navigation": 39,
+      "follows": 0,
+      "profile_visits": 0,
+      "navegacao": {
+        "tap_back": 1,
+        "tap_forward": 30,
+        "swipe_forward": 5,
+        "tap_exit": 3
+      },
+      "medido_em": "2026-11-29T09:45:08+00:00",
+      "idade_h": 18.2,
+      "story": "stn_maratona_osso",
+      "parte": 1,
+      "kind": "story_nova"
+    },
+    "17927639004446445": {
+      "id": "17927639004446445",
+      "quando": "2026-11-28T15:31",
+      "tipo": "VIDEO",
+      "views": 54,
+      "reach": 38,
+      "replies": 0,
+      "shares": 0,
+      "navigation": 46,
+      "follows": 0,
+      "profile_visits": 10,
+      "navegacao": {
+        "tap_exit": 15,
+        "tap_forward": 26,
+        "swipe_forward": 5
+      },
+      "medido_em": "2026-11-29T09:45:08+00:00",
+      "idade_h": 18.2,
+      "story": "stn_maratona_osso",
+      "parte": 0,
+      "kind": "story_nova"
     }
   }
 }
