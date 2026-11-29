@@ -11,12 +11,21 @@ on:
       episodio:
         description: "ID do episodio em episodios_entretenimento.py (ex.: cv_fixador, cf_alongamento)"
         required: true
+      plataforma:
+        # 29/11/2026 (pedido p1795906700994, OK da Coordenacao): youtube = animado/variante_youtube.py ->
+        # reels/_yt_<id>.mp4 + .json, sem CTA narrada, cartao com @dr.rafaelvargas, vermelho -> ambar.
+        # NUNCA entra em reels.json. O padrao (instagram) segue exatamente o render de antes.
+        description: "instagram (padrao: reels/_preview_<id>) ou youtube (reels/_yt_<id>, fora da fila)"
+        required: false
+        default: instagram
+        type: choice
+        options: [instagram, youtube]
 
 permissions:
   contents: write
 
 concurrency:
-  group: render-animado-${{ github.event.inputs.episodio }}
+  group: render-animado-${{ github.event.inputs.episodio }}${{ github.event.inputs.plataforma == 'youtube' && '-yt' || '' }}
   cancel-in-progress: false
 
 jobs:
@@ -27,6 +36,7 @@ jobs:
       # a entrada vai por variavel de ambiente e e' validada: interpolar ${{ }} direto no shell
       # deixava um id com aspas/; virar comando (auditoria 19/10)
       EP: ${{ github.event.inputs.episodio }}
+      PLAT: ${{ github.event.inputs.plataforma || 'instagram' }}
     steps:
       - name: Validar o id do episodio
         run: |
@@ -65,7 +75,8 @@ jobs:
         run: python checar_voz.py
       - name: Renderizar (portao do episodio + CFM antes do 1o quadro; texto da tela conferido; irmao .json)
         id: render
-        run: python -m animado.render "$EP"
+        run: |
+          if [ "$PLAT" = "youtube" ]; then python -m animado.variante_youtube "$EP"; else python -m animado.render "$EP"; fi
       - name: Commit do mp4 + arquivo-irmao + cache de voz (hash do texto e do motor que geraram o video)
         # ANTES das previas: previa que falha (edge-tts instavel) nao pode perder o video pronto.
         # 16/11/2026 (revisao): o cache de voz vai NO MESMO commit do mp4. Com dois passos, o do cache
@@ -75,9 +86,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add "reels/_preview_${EP}.mp4" "reels/_preview_${EP}.json"
+          if [ "$PLAT" = "youtube" ]; then
+            git add "reels/_yt_${EP}.mp4" "reels/_yt_${EP}.json"
+          else
+            git add "reels/_preview_${EP}.mp4" "reels/_preview_${EP}.json"
+          fi
           if [ -d animado/voz_cache ]; then git add animado/voz_cache; fi
-          git commit -m "Render animado ${EP} (geracao nova)" || echo "nada a commitar"
+          if [ "$PLAT" = "youtube" ]; then MSG="Render animado ${EP} (youtube)"; else MSG="Render animado ${EP} (geracao nova)"; fi
+          git commit -m "$MSG" || echo "nada a commitar"
           ok=0
           for attempt in 1 2 3 4 5; do
             # -X theirs: num rebase, "theirs" e' o commit deste render. Re-render do mesmo episodio
@@ -114,15 +130,18 @@ jobs:
           fi
       - name: Quadros de conferencia (reusa o cache de voz do render)
         continue-on-error: true
-        run: python -m animado.render "$EP" --previa --tmp ".animado_tmp/$EP"
+        run: |
+          if [ "$PLAT" = "youtube" ]; then python -m animado.variante_youtube "$EP" --previa --tmp ".animado_tmp/$EP"; else python -m animado.render "$EP" --previa --tmp ".animado_tmp/$EP"; fi
       - name: Artefato (video + irmao + quadros)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: animado-${{ env.EP }}
+          name: ${{ env.PLAT == 'youtube' && format('animado-{0}-youtube', env.EP) || format('animado-{0}', env.EP) }}
           path: |
             animado/voz_cache/*
             reels/_preview_${{ env.EP }}.mp4
             reels/_preview_${{ env.EP }}.json
+            reels/_yt_${{ env.EP }}.mp4
+            reels/_yt_${{ env.EP }}.json
             .animado_tmp/${{ env.EP }}/*.png
           if-no-files-found: warn
