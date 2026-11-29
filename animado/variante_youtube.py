@@ -68,11 +68,26 @@ TROCA_ALERTA = {
 }
 
 
-def trocar_vermelho():
+# Por episódio, quando o âmbar apaga uma ESCALA de urgência (chat do YouTube, 29/11): no semáforo do
+# cf_crianca_mancando o topo ("no mesmo dia") virava matiz 38°, menos quente que a luz do meio (LARANJA, 24°)
+# e quase igual à de baixo (OURO, 41°). Lá o vermelho vira laranja-vermelho (235,95,35: matiz 18°, G>90,
+# fora da régua de vermelho do YouTube), o mais quente dos três; os selos PEDE PRESSA / NO MESMO DIA também.
+TROCA_POR_EPISODIO = {
+    "cf_crianca_mancando": {
+        (0xFF, 0x5A, 0x5F): (235, 95, 35),
+        (0xFF, 0x6A, 0x4D): (235, 95, 35),
+        (0xFF, 0x8A, 0x8D): (250, 150, 105),
+        (0x3B, 0x1D, 0x23): (62, 30, 16),
+    },
+}
+
+
+def trocar_vermelho(ep_id=""):
     orig = skia.ColorSetARGB
+    tabela = {**TROCA_ALERTA, **TROCA_POR_EPISODIO.get(ep_id, {})}
 
     def color_set_argb(a, r, g, b):
-        r, g, b = TROCA_ALERTA.get((int(r), int(g), int(b)), (r, g, b))
+        r, g, b = tabela.get((int(r), int(g), int(b)), (r, g, b))
         return orig(a, r, g, b)
     skia.ColorSetARGB = color_set_argb
     return orig
@@ -172,11 +187,13 @@ def cartao_yt(cv, a, base, nota=""):
         base.texto(cv, nota, W / 2, 1018, "semi", 24, "#9CC9FF", int(230 * a))
 
 
-CONGELA_ANTES = 0.45        # s antes do corte: várias cenas apagam o mundo entre manda-0,4 e manda-0,1
+# O fundo do cartão é o ÚLTIMO quadro antes do corte (continuidade). 29/11: congelar 0,45 s antes (para fugir do
+# pré-escurecimento das cenas) fazia o quadro VOLTAR ao brilho pleno no corte e escurecer de novo — piscada que
+# o chat do YouTube mediu (cf_fixador_circular: tíbia 96 → 44 → 96 → 43). O escurecimento segue de onde estava.
 
 
 def quadro_cortado(quadro_fn, t_corte, base, nota=""):
-    congelado = t_corte - CONGELA_ANTES
+    congelado = t_corte - 1.0 / base.FPS
 
     def q(cv, t):
         if t < t_corte:
@@ -234,7 +251,7 @@ def main():
     R.portao_cfm(ep)
     sem_vermelho = not a.manter_vermelho and (a.sem_vermelho or ep["id"] in EPISODIOS_SEM_VERMELHO)
     if sem_vermelho:
-        trocar_vermelho()
+        trocar_vermelho(ep["id"])
     from animado import base, som
     orig_cod = instalar(base, som)
     embrulhar_interface()
