@@ -3,7 +3,7 @@
  "plataforma": "youtube",
  "hash_episodio": "sha256:7791b07ec9174505e89e1c5d45ad1ba33f2afb23e9f4e104dbb96df999dfcb47",
  "hash_motor_ig": "sha256:6b51a70c6ed2425780c640709ad08062dad0f0df8793e9ac0f0e9ec84f812d47",
- "hash_variante": "sha256:4ce8eb3fdb222ab86b487a9d27bb9a6fdd583aad98e778b456b783cd32ae6eb0",
+ "hash_variante": "sha256:eddcfe4c9a88c909bcea2112edbcc18a533d4c5d20e0294f2e7605fa41c51df8",
  "corte_cta_s": 30.57,
  "dur": 32.53,
  "sem_vermelho": true,
@@ -87,5 +87,5 @@
   "cerca de",
   "É"
  ],
- "renderizado_em": "2026-11-29T10:10:21+00:00"
+ "renderizado_em": "2026-11-29T11:50:00+00:00"
 }
