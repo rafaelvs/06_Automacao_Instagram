@@ -2848,4 +2848,587 @@ EPISODIOS_ENTRETENIMENTO = [
             "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
         ),
     },
+    {
+        "id": "cf_cameralenta_ponta_pes2",
+        "formato": "camera_lenta",
+        "serie": "Câmera lenta",
+        "tema": "ponta_pes",
+        "familia": "pediatria",
+        "cena": "cf_cameralenta_ponta_pes2",
+        "gancho": ["CALCANHAR NO CHÃO:", "ENCOSTA OU NÃO?"],
+        "tela": [
+            "CÂMERA LENTA",
+            "1×",
+            "0,25×",
+            "ENCOSTA?",
+            "ATÉ UNS 3 ANOS: COSTUMA SER FASE",
+            "NÃO DESCE PARADO",
+            "SINAL",
+            "LEVE PARA AVALIAÇÃO",
+        ],
+        "roteiro": [
+            "Andou na ponta dos pés? Faz o teste parado, em câmera lenta.",
+            "De pé, descalço: o calcanhar encosta no chão?",
+            "Encostou, e só anda na ponta de vez em quando? Até uns três anos, costuma ser fase.",
+            "Agora repara: o calcanhar não desce nem parado.",
+            "Esse é o sinal: o tendão pode estar curto.",
+            "Depois dos três anos, só de um lado, ou se piorou: leve para avaliação.",
+            "Manda pra quem tem criança que anda na ponta.",
+        ],
+        "cta": "Manda pra quem tem criança que anda na ponta.",
+        "legenda": (
+            "Calcanhar no chão: encosta ou não? Quando a criança anda na ponta dos pés, vale olhar também "
+            "com ela parada, de pé e descalça: o calcanhar desce e encosta no chão? Se encosta, e ela só anda "
+            "na ponta de vez em quando, até uns 3 anos isso costuma ser uma fase do aprendizado da marcha, "
+            "que tende a passar sozinha."
+            "\n\n"
+            "O sinal que muda a conversa é o calcanhar que não desce nem com a criança parada: pode indicar "
+            "que o tendão de Aquiles e a panturrilha estão curtos. Leve para avaliação se a marcha na ponta "
+            "continua depois dos 3 anos, se acontece só de um lado, se está piorando, ou se vem junto com "
+            "demora para andar, quedas frequentes, dor, perda de algo que ela já fazia (como correr ou subir "
+            "escada) ou atraso na fala. A avaliação ortopédica define a causa e o que fazer."
+            "\n\n"
+            "A câmera lenta, a luz sob o calcanhar e a marcação do tendão são só ilustrações: não são exame "
+            "nem teste caseiro com valor de diagnóstico. Olhar a criança parada ajuda a decidir quando "
+            "procurar avaliação."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    {
+        "id": "cf_cameralenta_sever",
+        "formato": "camera_lenta",
+        "serie": "Câmera lenta",
+        "tema": "esporte",
+        "familia": "pediatria",
+        "cena": "cf_cameralenta_sever",
+        "gancho": ["DEPOIS DO FUTEBOL:", "OLHA O PASSO."],
+        "tela": [
+            "CÂMERA LENTA",
+            "1×",
+            "0,25×",
+            "EVITA O CALCANHAR",
+            "8 A 13 ANOS",
+            "DOENÇA DE SEVER",
+            "AJUSTE, NÃO PARADA",
+            "ESQUEMA ILUSTRATIVO",
+        ],
+        "roteiro": [
+            "Saiu do treino e foi pisando na ponta. De novo, em câmera lenta.",
+            "Repara: ele evita apoiar o calcanhar.",
+            "Entre os oito e os treze anos, a causa mais comum é a placa de crescimento do calcanhar inflamada: a doença de Sever.",
+            "Costuma melhorar com ajuste do treino, alongamento e calçado adequado.",
+            "Não precisa parar tudo, mas dor que piora ou não passa merece avaliação.",
+            "Manda pra quem tem filho jogando bola.",
+        ],
+        "cta": "Manda pra quem tem filho jogando bola.",
+        "legenda": (
+            "Depois do futebol, a criança sai pisando na ponta e evita apoiar o calcanhar? Entre os 8 e os 13 "
+            "anos, a causa mais comum de dor no calcanhar é a doença de Sever: uma inflamação da placa de "
+            "crescimento na parte de trás do calcanhar, onde o tendão de Aquiles se prende. É frequente em quem "
+            "corre e salta muito, como no futebol, e costuma aparecer nas fases de crescimento rápido."
+            "\n\n"
+            "Costuma melhorar com ajuste do treino (menos volume e impacto por um tempo), alongamento da "
+            "panturrilha e calçado adequado, com bom apoio para o calcanhar. Na maioria das vezes não é preciso "
+            "parar tudo. Mas dor que piora, que não passa, que acorda a criança à noite, que vem com inchaço ou "
+            "que faz mancar merece avaliação, porque outras causas precisam ser descartadas. Com febre, procure "
+            "atendimento no mesmo dia."
+            "\n\n"
+            "O esquema do calcanhar e a câmera lenta são ilustrativos: não são raio-x de paciente, exame nem "
+            "teste caseiro."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    {
+        "id": "cf_cameralenta_joelho_agacha",
+        "formato": "camera_lenta",
+        "serie": "Câmera lenta",
+        "tema": "joelho",
+        "familia": "pediatria",
+        "cena": "cf_cameralenta_joelho_agacha",
+        "gancho": ["AGACHA DEVAGAR:", "O JOELHO ENTRA?"],
+        "tela": [
+            "CÂMERA LENTA",
+            "1×",
+            "0,25×",
+            "JOELHO PARA DENTRO",
+            "FORÇA E CONTROLE",
+            "FRACOS",
+            "FORTES",
+            "DÓI? INCHA? TRAVA?",
+            "MERECE AVALIAÇÃO",
+        ],
+        "roteiro": [
+            "Agachamento, de frente, em câmera lenta.",
+            "Repara no joelho: ele escorrega para dentro na descida.",
+            "No adolescente que treina, isso é comum e costuma ser força e controle, não osso.",
+            "Quadril e coxa fracos deixam o joelho cair para dentro.",
+            "Fortalecer com orientação costuma resolver.",
+            "Mas se dói toda vez, incha ou trava: aí merece avaliação.",
+            "Manda pra quem tem filho no esporte.",
+        ],
+        "cta": "Manda pra quem tem filho no esporte.",
+        "legenda": (
+            "Agachamento visto de frente, em câmera lenta: na descida, o joelho escorrega para dentro. No "
+            "adolescente que treina, esse joelho que entra é comum e costuma ser questão de força e de "
+            "controle do movimento, não de osso. Quando a musculatura do quadril e da coxa ainda está fraca "
+            "para o que o treino pede, ela não segura o alinhamento, e o joelho cai para dentro na hora de "
+            "dobrar."
+            "\n\n"
+            "O caminho costuma ser fortalecer com orientação de um profissional: exercícios para quadril e "
+            "coxa, treino da técnica e progressão da carga. Mas alguns sinais mudam a conversa: dor toda vez "
+            "que agacha ou treina, joelho que incha, que trava ou que falseia, dor que faz mancar ou que "
+            "aparece também em repouso, ou joelho que fica para dentro mesmo parado em pé ou só de um lado. "
+            "Aí o joelho merece avaliação ortopédica, sem esperar passar sozinho."
+            "\n\n"
+            "A linha dourada, a câmera lenta e os músculos que acendem no vídeo são desenhos para ilustrar o "
+            "movimento: não são exame, nem teste para fazer em casa."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    {
+        "id": "cf_qualdosdois_perna_o",
+        "formato": "qual_dos_dois",
+        "serie": "Qual dos dois",
+        "tema": "pernas_crianca",
+        "familia": "pediatria",
+        "cena": "cf_qualdosdois_perna_o",
+        "gancho": ["PERNA EM O:", "FASE OU AVALIAÇÃO?"],
+        "tela": [
+            "QUAL DOS DOIS?",
+            "A",
+            "B",
+            "2",
+            "1",
+            "SÓ DE UM LADO",
+            "AUMENTOU",
+            "DEPOIS DOS 2 ANOS",
+            "1 ANO E MEIO",
+            "AS DUAS IGUAIS",
+            "COSTUMA SER FASE",
+            "NA DÚVIDA, AVALIE",
+        ],
+        "roteiro": [
+            "Perna em O: fase ou avaliação?",
+            "Duas crianças, a mesma curva.",
+            "Qual merece avaliação? A? Ou B?",
+            "B! A curva é só de um lado e aumentou depois dos dois anos.",
+            "E a A? Um ano e meio, as duas pernas iguais, andando bem: costuma ser fase, e endireita sozinha.",
+            "Na dúvida, avalie.",
+            "Manda pra quem está de olho na perninha do filho.",
+        ],
+        "cta": "Manda pra quem está de olho na perninha do filho.",
+        "legenda": (
+            "Perna em O: fase ou avaliação? Nos primeiros anos, as pernas arqueadas para fora são muito "
+            "comuns, e a curva costuma endireitar sozinha com o crescimento, em geral por volta dos dois anos. "
+            "O que tranquiliza é o conjunto: "
+            "a criança pequena, por volta de um ano e meio, com as duas pernas iguais (a mesma curva dos "
+            "dois lados) e andando bem. Aí costuma ser fase."
+            "\n\n"
+            "O que merece avaliação na ortopedia pediátrica é a curva só de um lado (uma perna diferente da "
+            "outra) e a curva que aumenta, ou que continua, depois dos dois anos, em vez de melhorar. Também "
+            "pedem avaliação a perna que dói, a criança que manca, quando há na família alguém com problema "
+            "nos ossos ou com perna torta que precisou de tratamento, e a curva que chama muita atenção. Nesses casos, vale "
+            "investigar a causa. Na dúvida, avalie."
+            "\n\n"
+            "As crianças e as curvas do vídeo são desenhos ilustrativos: não são exame, nem medida, nem teste "
+            "para fazer em casa."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    {
+        "id": "cf_var_tenis",
+        "formato": "chama_o_var",
+        "serie": "Chama o VAR",
+        "tema": "andar",
+        "familia": "pediatria",
+        "cena": "cf_var_tenis",
+        "gancho": ["TÊNIS DA CRIANÇA:", "PODE OU NÃO PODE?"],
+        "tela": [
+            "VAR",
+            "LANCE 1",
+            "LANCE 2",
+            "LANCE 3",
+            "LANCE 4",
+            "CHECANDO",
+            "ANULADO",
+            "VALIDADO",
+            "CHAMA O VAR",
+        ],
+        "roteiro": [
+            "Chama o VAR! Comprar um número maior pra durar mais: pode?",
+            "Anulado: sobra de pé faz tropeçar e muda o passo.",
+            "Tênis leve, que dobra na frente: pode?",
+            "Validado: o pé da criança precisa se mexer.",
+            "Descalço em casa, no chão seguro: pode?",
+            "Validado: fortalece o pé.",
+            "Bota ortopédica para pé chato flexível, sem dor: pode?",
+            "Anulado: não molda o arco.",
+            "Manda pra quem vai comprar tênis pro filho.",
+        ],
+        "cta": "Manda pra quem vai comprar tênis pro filho.",
+        "legenda": (
+            "Chama o VAR: tênis da criança, pode ou não pode? Comprar um número maior para durar mais: não "
+            "pode. A sobra na frente faz a criança tropeçar, o pé escorrega dentro do calçado e ela muda o "
+            "jeito de pisar para segurar o tênis. O tamanho certo deixa só uma pequena folga na ponta, sem "
+            "sobrar: vale experimentar com meia, no fim do dia, e conferir de novo a cada poucos meses, "
+            "porque o pé da criança cresce rápido."
+            "\n\n"
+            "Tênis leve, que dobra na frente: pode. O pé da criança precisa se mexer: sola flexível, que "
+            "dobra onde os dedos dobram, e calçado leve deixam a musculatura do pé trabalhar. Descalço em "
+            "casa, em chão seguro: pode. Sentir o chão fortalece o pé, e não custa nada."
+            "\n\n"
+            "Bota ortopédica para pé chato flexível e sem dor: não pode. Ela não molda o arco: o arco se "
+            "forma com o crescimento e com o movimento, e o pé chato flexível e sem dor costuma melhorar "
+            "com o crescimento e, mesmo quando persiste, em geral não causa problema. O que merece "
+            "avaliação com o ortopedista: pé que dói ou cansa a ponto de atrapalhar a brincadeira, pé "
+            "durinho, pé chato só de um lado, calos ou feridas, tropeços frequentes ou um tênis que gasta "
+            "muito diferente do outro."
+            "\n\n"
+            "Os desenhos são ilustrativos: não são exame nem teste caseiro."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    {
+        "id": "cf_var_correr_fratura",
+        "formato": "chama_o_var",
+        "serie": "Chama o VAR",
+        "tema": "gesso_placa",
+        "familia": "pediatria",
+        "cena": "cf_var_correr_fratura",
+        "gancho": ["TIROU O GESSO:", "JÁ PODE CORRER?"],
+        "tela": [
+            "VAR",
+            "LANCE 1",
+            "LANCE 2",
+            "LANCE 3",
+            "CHECANDO",
+            "ANULADO",
+            "VALIDADO",
+            "POR ETAPAS",
+            "CHAMA O VAR",
+        ],
+        "roteiro": [
+            "Chama o VAR! Tirou o gesso hoje e já quer correr: pode?",
+            "Anulado: o osso colou, mas ainda está ganhando força.",
+            "Perna fina e rígida nos primeiros dias: pode?",
+            "Validado: é o músculo parado; volta com movimento.",
+            "Voltar ao esporte por etapas, com liberação: pode?",
+            "Validado: é o caminho mais seguro.",
+            "Dor que aumenta, inchaço ou mancar que não melhora: avaliação.",
+            "Manda pra quem acabou de tirar o gesso.",
+        ],
+        "cta": "Manda pra quem acabou de tirar o gesso.",
+        "legenda": (
+            "Chama o VAR: tirou o gesso, pode ou não pode? Tirou o gesso hoje e já quer correr: não pode. "
+            "Quando o gesso sai, o osso já colou, mas ainda está ganhando força: ele continua se "
+            "remodelando por meses, e a volta ao impacto (correr, pular, jogar bola) tem o tempo "
+            "que a equipe orienta para cada fratura."
+            "\n\n"
+            "Perna fina e rígida nos primeiros dias: pode, é esperado. É o músculo que ficou parado e a "
+            "articulação que ficou sem mexer. Com movimento no dia a dia, e com os exercícios orientados "
+            "quando a equipe indica, a força e a mobilidade voltam aos poucos. Voltar ao esporte por "
+            "etapas, com liberação: pode. Primeiro andar bem, depois atividades leves e só então correr e "
+            "treinar, com a liberação de quem acompanha a fratura: é o caminho mais seguro."
+            "\n\n"
+            "O que pede avaliação: dor que aumenta em vez de diminuir, inchaço que não cede, mancar que não "
+            "melhora com os dias, dor forte num ponto do osso, dormência ou formigamento, pé frio ou "
+            "arroxeado, ou ferida na pele que estava sob o gesso. Nesses casos, procure a equipe que "
+            "acompanha a fratura antes de seguir."
+            "\n\n"
+            "Os desenhos são ilustrativos: não são exame nem teste caseiro."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    # ------------------------------------------------------------ lote de animação 28/11/2026 (lote D)
+    {
+        "id": "cf_mito_colou_torto",
+        "formato": "mito_na_prova",
+        "serie": "Mito na prova",
+        "tema": "fratura_crianca",
+        "familia": "pediatria",
+        "cena": "cf_mito_colou_torto",
+        "gancho": ["COLOU TORTO:", "FICA ASSIM PRA SEMPRE?"],
+        "tela": [
+            "TESTE",
+            "MITO OU VERDADE?",
+            "MITO",
+            "VERDADE",
+            "CRESCE E SE REFAZ",
+            "COM O TEMPO",
+            "MITO, NA MAIORIA",
+            "MAIS NOVA",
+            "PLACA DE CRESCIMENTO",
+            "MAIS CORRIGE",
+            "GIRO TORTO",
+            "DESVIO GRANDE",
+            "PRECISA DE AVALIAÇÃO",
+        ],
+        "roteiro": [
+            "Osso de criança colou um pouco torto. Vamos pôr à prova.",
+            "O osso da criança cresce e se refaz.",
+            "Com o tempo, ele vai se remodelando e alinhando sozinho.",
+            "Veredito: mito, na maioria das vezes. Quanto mais nova a criança e mais perto da placa de crescimento, mais ele corrige.",
+            "Mas giro torto e desvio grande não se corrigem sozinhos: precisam de avaliação.",
+            "Manda pra quem tem filho com fratura.",
+        ],
+        "cta": "Manda pra quem tem filho com fratura.",
+        "legenda": (
+            "Mito na prova: o osso da criança colou um pouco torto, e agora fica assim pra sempre? Na maioria "
+            "das vezes, não. O osso da criança cresce e se refaz o tempo todo: é a remodelação. Ao longo dos "
+            "meses, ele acrescenta osso de um lado, retira do outro e vai se alinhando sozinho, por isso uma "
+            "pequena angulação depois da consolidação costuma ser aceita e acompanhada."
+            "\n\n"
+            "Quanto mais nova a criança e quanto mais perto da placa de crescimento (a área de cartilagem "
+            "perto da ponta do osso) estiver a fratura, maior a capacidade de correção, principalmente nas "
+            "placas que crescem mais, como a do punho e a do ombro. No cotovelo, por exemplo, essa correção é "
+            "pequena. Ajuda também quando o "
+            "desvio está no mesmo sentido em que a articulação vizinha dobra. Já o giro torto (a rotação, em "
+            "que o osso colou virado em torno do próprio eixo) e o desvio grande não se corrigem sozinhos, e "
+            "fratura que envolve a articulação ou a própria placa de crescimento também pede outro cuidado, "
+            "porque pode mexer no crescimento daquele osso. É por isso que o ortopedista avalia "
+            "o tipo de fratura e a idade antes de decidir o tratamento."
+            "\n\n"
+            "Sinais que pedem avaliação: perna ou braço com curva visível que não melhora com o tempo, pé ou mão "
+            "apontando para o lado, dor que continua, mancar, dificuldade para mexer a articulação, ou uma perna "
+            "ou um braço ficando mais curto que o outro. Os "
+            "desenhos do vídeo são ilustrativos: não são exame nem teste para fazer em casa."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    {
+        "id": "cf_palmilha_perna_curta",
+        "formato": "como_funciona",
+        "serie": "Como funciona",
+        "tema": "discrepancia",
+        "familia": "reconstrucao",
+        "cena": "cf_palmilha_perna_curta",
+        "gancho": ["UMA PERNA MAIS CURTA:", "QUANDO A PALMILHA BASTA?"],
+        "tela": [
+            "DIFERENÇA PEQUENA",
+            "É COMUM",
+            "QUANDO DÁ SINTOMA",
+            "ELEVAÇÃO NO CALÇADO",
+            "DENTRO DO TÊNIS",
+            "NA SOLA",
+            "NÃO CORRIGE O OSSO",
+            "EQUILIBRA O APOIO",
+            "DIFERENÇA MAIOR",
+            "PLANO COM O ORTOPEDISTA",
+        ],
+        "roteiro": [
+            "Uma perna mais curta que a outra: quando a palmilha basta?",
+            "Diferença pequena é comum, e muitas vezes nem precisa de nada.",
+            "Quando dá sintoma ou altera o passo, uma elevação no calçado compensa a diferença.",
+            "Pode ser dentro do tênis ou na sola, conforme a altura.",
+            "Não corrige o osso: equilibra o apoio.",
+            "Diferença maior, ou que aumenta com o crescimento, pede um plano feito com o ortopedista.",
+            "Manda pra quem tem uma perna mais curta.",
+        ],
+        "cta": "Manda pra quem tem uma perna mais curta.",
+        "legenda": (
+            "Uma perna mais curta que a outra (discrepância de membros) é mais comum do que parece, e a "
+            "diferença pequena muitas vezes não dá sintoma nenhum nem precisa de tratamento. Quando ela "
+            "incomoda (por exemplo, dor nas costas ou no quadril, cansaço ao andar, mancar) ou altera o jeito de andar, uma elevação "
+            "no calçado compensa a diferença: a bacia fica mais nivelada e o apoio se distribui melhor entre "
+            "as duas pernas."
+            "\n\n"
+            "A elevação pode ir dentro do tênis, como uma palmilha, ou na sola do calçado, quando a altura "
+            "necessária não cabe lá dentro. Quem define o tipo e a altura (às vezes só parte da diferença) é o ortopedista, depois de medir a "
+            "diferença na avaliação. Importante: a palmilha não corrige o osso. Ela equilibra o apoio enquanto "
+            "é usada."
+            "\n\n"
+            "Diferença maior, ou que aumenta com o crescimento da criança, pede um plano feito com o "
+            "ortopedista, com acompanhamento até o fim do crescimento; cada caso tem a sua conduta. Fique "
+            "atento a mancar que aparece ou piora, dor no quadril ou na coluna e diferença que cresce rápido: "
+            "nesses casos, procure avaliação ortopédica. "
+            "Os desenhos do vídeo são ilustrativos: não são exame nem teste para fazer em casa."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    # ------------------------------------------------------------ lote de animação 28/11/2026 (frear o crescimento / haste)
+    {
+        "id": "cf_frear_crescimento",
+        "formato": "como_funciona",
+        "serie": "Como funciona",
+        "tema": "discrepancia",
+        "familia": "reconstrucao",
+        "cena": "cf_frear_crescimento",
+        "gancho": ["NA CRIANÇA DÁ PARA", "FREAR UM LADO?"],
+        "tela": [
+            "LADO QUE CRESCE MAIS",
+            "PLACAS DE CRESCIMENTO",
+            "PERTO DO JOELHO",
+            "CIRURGIA PEQUENA",
+            "TRAVA A PLACA",
+            "NA HORA CERTA",
+            "O OUTRO LADO ALCANÇA",
+            "O SEGREDO É O TEMPO",
+            "IDADE ÓSSEA",
+            "QUANTO FALTA CRESCER",
+            "MEDIÇÃO AO LONGO DOS ANOS",
+            "desenho ilustrativo",
+        ],
+        "roteiro": [
+            "Na criança com uma perna maior que a outra, dá para frear o lado que cresce mais.",
+            "O osso cresce pelas placas de crescimento, perto do joelho.",
+            "Numa cirurgia pequena, se trava a placa do lado mais comprido, na hora certa.",
+            "O outro lado segue crescendo e alcança.",
+            "O segredo é o tempo: a conta usa a idade óssea e quanto ainda falta crescer.",
+            "Por isso a medição se repete ao longo dos anos.",
+            "Manda pra quem acompanha o crescimento de um filho.",
+        ],
+        "cta": "Manda pra quem acompanha o crescimento de um filho.",
+        "legenda": (
+            "Na criança que ainda está crescendo, uma diferença de comprimento entre as pernas pode, em alguns "
+            "casos, ser tratada freando o crescimento do lado mais comprido. O osso cresce pelas placas de "
+            "crescimento (as fises), e as que ficam perto do joelho, no fim do fêmur e no começo da tíbia, "
+            "respondem por boa parte do crescimento da perna. Numa cirurgia pequena, a placa de crescimento do "
+            "lado mais comprido é travada: com pequenas placas de metal ou grampos, ou com o fechamento "
+            "definitivo dessa placa, conforme o caso. O outro lado segue crescendo e alcança."
+            "\n\n"
+            "O segredo é o tempo. A decisão leva em conta a idade óssea (que pode ser diferente da idade no "
+            "documento) e quanto de crescimento ainda resta. Travar cedo demais pode corrigir além do "
+            "necessário; tarde demais, sobra diferença. Por isso a medição das pernas se repete ao longo dos "
+            "anos, e a época certa é decidida caso a caso, com a equipe. Depois que o crescimento termina, essa "
+            "opção deixa de ser possível."
+            "\n\n"
+            "Vale levar a criança para avaliação se ela manca, pisa mais na ponta de um pé, tem a bacia mais "
+            "baixa de um lado, fica em pé com um joelho dobrado, ou se a família nota uma perna maior que a outra. Os desenhos são ilustrativos: "
+            "não são exame, medida nem teste caseiro."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    {
+        "id": "cf_haste_alonga",
+        "formato": "como_funciona",
+        "serie": "Como funciona",
+        "tema": "fixador_haste",
+        "familia": "reconstrucao",
+        "cena": "cf_haste_alonga",
+        "gancho": ["ALONGAR O OSSO", "SEM APARELHO POR FORA?"],
+        "tela": [
+            "HASTE POR DENTRO",
+            "CORTE PLANEJADO",
+            "cerca de",
+            "1 MM POR DIA",
+            "OSSO NOVO",
+            "A INDICAÇÃO DEPENDE DE",
+            "OSSO",
+            "IDADE",
+            "CASO",
+            "FIXADOR EXTERNO",
+            "HASTE",
+            "MESMA BIOLOGIA",
+            "desenho ilustrativo",
+        ],
+        "roteiro": [
+            "Dá para alongar um osso sem aparelho por fora?",
+            "Em alguns casos, sim: com uma haste que alonga por dentro do osso.",
+            "O osso é cortado no ponto planejado, e a haste vai abrindo devagar, cerca de um milímetro por dia.",
+            "No espaço, o corpo forma osso novo, como no fixador.",
+            "A indicação depende do osso, da idade e do caso.",
+            "Fixador externo e haste são ferramentas diferentes para a mesma biologia.",
+            "Manda pra quem está pesquisando alongamento ósseo.",
+        ],
+        "cta": "Manda pra quem está pesquisando alongamento ósseo.",
+        "legenda": (
+            "Em alguns casos, o alongamento ósseo pode ser feito com uma haste que fica por dentro do osso, no "
+            "canal medular, em vez de um fixador por fora. O princípio é o mesmo: o osso é cortado num ponto "
+            "planejado (a osteotomia) e as duas partes se afastam devagar, cerca de 1 mm por dia, em pequenos "
+            "ajustes. No espaço que se abre, o corpo forma osso novo, que depois endurece. É a mesma biologia do "
+            "fixador externo."
+            "\n\n"
+            "A haste não serve para todos. A indicação depende de qual osso, da idade (na criança, as placas de "
+            "crescimento e o tamanho do osso pesam na escolha), de deformidades associadas e da história de cada "
+            "paciente. Fixador externo e haste são ferramentas diferentes: a escolha é feita caso a caso, com a "
+            "equipe."
+            "\n\n"
+            "Durante o alongamento, por qualquer método, dor intensa e progressiva, formigamento, perda de força, "
+            "dificuldade crescente de mexer a articulação vizinha, febre, vermelhidão ou secreção na ferida, "
+            "inchaço súbito da perna ou falta de ar pedem contato precoce com a equipe. Os "
+            "desenhos são ilustrativos: não são exame nem retrato de um tratamento real."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    {
+        "id": "cf_hist_smith",
+        "formato": "como_funciona",
+        "serie": "História no osso",
+        "tema": "osteomielite",
+        "familia": "pediatria",
+        "cena": "cf_hist_smith",
+        "gancho": ["UM MENINO DE 7 ANOS", "E UMA PERNA EM RISCO"],
+        "tela": [
+            "HISTÓRIA NO OSSO",
+            "NO PASSADO",
+            "MENINO DE 7 ANOS",
+            "MÉDICOS DA ÉPOCA",
+            "PERNA EM RISCO",
+            "1813",
+            "FEBRE TIFOIDE",
+            "INFECÇÃO NO OSSO",
+            "OSTEOMIELITE",
+            "NOME DE HOJE",
+            "NATHAN SMITH",
+            "OSSO DOENTE",
+            "SEM ANESTESIA",
+            "PERNA SALVA",
+            "MANCOU",
+            "JOSEPH SMITH",
+            "IGREJA MÓRMON",
+            "HOJE",
+            "ANTIBIÓTICO",
+            "CIRURGIA QUANDO PRECISA",
+            "FEBRE + DOR NO OSSO",
+            "NÃO APOIA A PERNA",
+            "PRONTO-SOCORRO",
+            "Desenho ilustrativo: não é retrato",
+            "Fonte: Wirthlin, BYU Studies, 1981",
+        ],
+        "roteiro": [
+            "Um menino de sete anos. E uma perna que os médicos queriam amputar.",
+            "Mil oitocentos e treze. Depois de uma febre tifoide, a infecção chegou ao osso.",
+            "Hoje chamamos de osteomielite.",
+            "O cirurgião Nathan Smith tirou os pedaços de osso doente. Sem anestesia.",
+            "A perna foi salva. Ele mancou pelo resto da vida.",
+            "O menino era Joseph Smith, que fundaria a igreja mórmon.",
+            "Hoje: antibiótico e, quando precisa, cirurgia.",
+            "Criança com febre e dor no osso, ou que não apoia a perna? Pronto-socorro.",
+            "Manda pra quem tem filho pequeno.",
+        ],
+        "cta": "Manda pra quem tem filho pequeno.",
+        "legenda": (
+            "História no osso: em 1813, nos Estados Unidos, um menino de sete anos adoeceu com febre tifoide, "
+            "numa epidemia que atingiu a família inteira. Depois da febre, a infecção chegou ao osso da perna "
+            "esquerda, entre o joelho e o tornozelo: o que hoje chamamos de osteomielite. Os médicos que o "
+            "examinaram propuseram amputar a perna. Segundo o relato da família e o estudo de Wirthlin, o "
+            "cirurgião Nathan Smith fez uma operação que era nova "
+            "para a época: abriu a perna e retirou os pedaços de osso doente. Ainda não existia anestesia, e o "
+            "menino recusou até a bebida alcoólica oferecida para a dor. A perna foi salva; ele andou de "
+            "muletas por alguns anos e levou um leve mancar para a vida adulta. O menino era Joseph Smith, que "
+            "mais tarde fundaria a igreja mórmon (A Igreja de Jesus Cristo dos Santos dos Últimos Dias)."
+            "\n\n"
+            "Hoje, a osteomielite se trata com antibiótico e, quando precisa, com cirurgia para drenar a "
+            "infecção ou retirar o osso doente, e quanto antes o tratamento começa, melhor. Na criança, a "
+            "infecção costuma chegar ao osso pelo sangue. Sinais de alerta: febre com dor num ponto do osso, "
+            "inchaço ou calor no local, mancar de repente ou não querer apoiar a perna (no bebê, parar de mexer "
+            "um braço ou uma perna, mesmo sem febre). Com esses sinais, pronto-socorro: não espere passar."
+            "\n\n"
+            "Fonte: LeRoy S. Wirthlin, BYU Studies, 1977 e 1981 (\"Nathan Smith (1762–1828): Surgical "
+            "Consultant to Joseph Smith\" e \"Joseph Smith's Boyhood Operation: An 1813 Surgical Success\"). "
+            "Os desenhos são ilustrativos: não são retrato, exame nem diagnóstico, nem servem de teste caseiro."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
 ]

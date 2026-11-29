@@ -1147,6 +1147,60 @@
      "hash_roteiro": "sha256:20b3082150d859060cf9aca2194c5522252d4928446fac78dfb814e1393bed13"
     }
    ]
+  },
+  {
+   "lote": "LOTE-DEZEMBRO-10-ROTEIROS-2026-11-28",
+   "nome": "Lote de dezembro: 10 roteiros novos (Câmera lenta, Chama o VAR, Qual dos dois, Mito na prova, Como funciona)",
+   "escopo": [
+    "instagram-reels"
+   ],
+   "status": "aprovado",
+   "aprovado_por": "Dr. Rafael Vargas (CRM-SP 226103, RQE 137901)",
+   "data": "2026-11-28",
+   "evidencia": "Chat Instagram, 28/11/2026: depois de receber Presenca_Online/06_Automacao_Instagram/roteiros_lote_dezembro_2026/LOTE_10_ROTEIROS_para_aprovacao.md (10 roteiros com gancho e fala), o Rafael respondeu: 'Aprovado'. A fala e o gancho de cada episódio conferem literalmente com o arquivo.",
+   "observacoes": "Legendas e rótulos de tela foram escritos depois do OK, passaram por revisão independente clínica e visual (1 revisor por episódio) e pelos portões CFM/legenda; a revisão do Dr. segue passiva pela PROGRAMACAO.md antes da data. O cf_hist_smith NÃO está neste lote (aguarda o OK dele no vídeo).",
+   "episodios": [
+    {
+     "id": "cf_cameralenta_ponta_pes2",
+     "hash_roteiro": "sha256:4d8aceb9fdd4f30e71a688e278d95c9b2a7da8839781c9b1fa11bc94a282a5bf"
+    },
+    {
+     "id": "cf_cameralenta_joelho_agacha",
+     "hash_roteiro": "sha256:9c1bbc413fc4e364f4349e84b12a65e9685715783ce18467c64d545212138819"
+    },
+    {
+     "id": "cf_cameralenta_sever",
+     "hash_roteiro": "sha256:29df8870b57dc49b612070cc555c58b61eaf3e7dbaf6d263d1acbfc9053d0df9"
+    },
+    {
+     "id": "cf_var_tenis",
+     "hash_roteiro": "sha256:26968f0c856f2aa6401702949cad114040e39999c0385a3642631ea502ed5951"
+    },
+    {
+     "id": "cf_var_correr_fratura",
+     "hash_roteiro": "sha256:2b627354f0f793c8f2ffb85a5b0ac5021d4b9bd7cef11db1daf0025ae5a16b1b"
+    },
+    {
+     "id": "cf_qualdosdois_perna_o",
+     "hash_roteiro": "sha256:8efcbf0773004e088446790fbecbcc1e8669936e90b7c25417057a7383debeb5"
+    },
+    {
+     "id": "cf_mito_colou_torto",
+     "hash_roteiro": "sha256:da93211ce329bbb3add269983f810fd397409a201f89f0d0c127efb917c9688f"
+    },
+    {
+     "id": "cf_palmilha_perna_curta",
+     "hash_roteiro": "sha256:ab2298bd6b8160e70b1d0c42257b871e9f775d682bfbf6e10038f35fa7358ff4"
+    },
+    {
+     "id": "cf_frear_crescimento",
+     "hash_roteiro": "sha256:67f6a19890b3bf0146830b4d8c3da937f5aa86a8a435465fdeba9e2cd1e0c914"
+    },
+    {
+     "id": "cf_haste_alonga",
+     "hash_roteiro": "sha256:1ec66a799a3c5eb574e979ba499c1d1997708821ecebb909415a26d16b5e4299"
+    }
+   ]
   }
  ]
 }

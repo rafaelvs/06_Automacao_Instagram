@@ -1,0 +1,516 @@
+{
+ "versao": 2,
+ "chave": "5410993d93e30adf3eb95593",
+ "engine": "gemini",
+ "voz": "Sadaltager",
+ "modelo": "gemini-2.5-flash-tts",
+ "prompt": "Narre em português do Brasil, como um médico ortopedista explicando com calma e clareza para pais num vídeo curto de redes sociais: tom acolhedor, natural, ritmo levemente animado, sem exagero.",
+ "ritmo": "+10%",
+ "taxa": 1.05,
+ "gerado_em": "2026-11-29T01:45:49+00:00",
+ "texto": "Uma perna mais curta que a outra: quando a palmilha basta?\nDiferença pequena é comum, e muitas vezes nem precisa de nada.\nQuando dá sintoma ou altera o passo, uma elevação no calçado compensa a diferença.\nPode ser dentro do tênis ou na sola, conforme a altura.\nNão corrige o osso: equilibra o apoio.\nDiferença maior, ou que aumenta com o crescimento, pede um plano feito com o ortopedista.\nManda pra quem tem uma perna mais curta.",
+ "duracao": 29.672,
+ "alinhamento": {
+  "modelo_whisper": "small",
+  "fracao": 1.0,
+  "buraco": 0,
+  "inseridas": [],
+  "omitidas": [],
+  "trocadas": [],
+  "inseridas_pontas": [],
+  "tomada_aceita": 1,
+  "tomadas": [
+   {
+    "tomada": 0,
+    "dur": 29.0,
+    "problemas": [],
+    "fracao": 0.974,
+    "buraco": 2,
+    "inseridas": [
+     "e"
+    ],
+    "omitidas": [],
+    "trocadas": [
+     "altera>autério",
+     "o>autério"
+    ]
+   },
+   {
+    "tomada": 1,
+    "dur": 29.67,
+    "problemas": [],
+    "fracao": 1.0,
+    "buraco": 0,
+    "inseridas": [],
+    "omitidas": [],
+    "trocadas": []
+   }
+  ]
+ },
+ "palavras": [
+  {
+   "t": 0.24,
+   "d": 0.16,
+   "w": "Uma",
+   "casada": true
+  },
+  {
+   "t": 0.4,
+   "d": 0.44,
+   "w": "perna",
+   "casada": true
+  },
+  {
+   "t": 0.84,
+   "d": 0.26,
+   "w": "mais",
+   "casada": true
+  },
+  {
+   "t": 1.1,
+   "d": 0.46,
+   "w": "curta",
+   "casada": true
+  },
+  {
+   "t": 1.56,
+   "d": 0.12,
+   "w": "que",
+   "casada": true
+  },
+  {
+   "t": 1.68,
+   "d": 0.1,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 1.78,
+   "d": 0.4,
+   "w": "outra:",
+   "casada": true
+  },
+  {
+   "t": 2.58,
+   "d": 0.2,
+   "w": "quando",
+   "casada": true
+  },
+  {
+   "t": 2.78,
+   "d": 0.16,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 2.96,
+   "d": 0.38,
+   "w": "palmilha",
+   "casada": true
+  },
+  {
+   "t": 3.34,
+   "d": 0.5,
+   "w": "basta?",
+   "casada": true
+  },
+  {
+   "t": 4.22,
+   "d": 0.46,
+   "w": "Diferença",
+   "casada": true
+  },
+  {
+   "t": 4.68,
+   "d": 0.66,
+   "w": "pequena",
+   "casada": true
+  },
+  {
+   "t": 5.34,
+   "d": 0.29,
+   "w": "é",
+   "casada": true
+  },
+  {
+   "t": 5.68,
+   "d": 0.3,
+   "w": "comum,",
+   "casada": true
+  },
+  {
+   "t": 5.98,
+   "d": 0.5,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 6.48,
+   "d": 0.25,
+   "w": "muitas",
+   "casada": true
+  },
+  {
+   "t": 6.73,
+   "d": 0.71,
+   "w": "vezes",
+   "casada": true
+  },
+  {
+   "t": 7.44,
+   "d": 0.14,
+   "w": "nem",
+   "casada": true
+  },
+  {
+   "t": 7.58,
+   "d": 0.38,
+   "w": "precisa",
+   "casada": true
+  },
+  {
+   "t": 7.96,
+   "d": 0.24,
+   "w": "de",
+   "casada": true
+  },
+  {
+   "t": 8.2,
+   "d": 0.41,
+   "w": "nada.",
+   "casada": true
+  },
+  {
+   "t": 9.14,
+   "d": 0.16,
+   "w": "Quando",
+   "casada": true
+  },
+  {
+   "t": 9.3,
+   "d": 0.22,
+   "w": "dá",
+   "casada": true
+  },
+  {
+   "t": 9.52,
+   "d": 0.6,
+   "w": "sintoma",
+   "casada": true
+  },
+  {
+   "t": 10.12,
+   "d": 0.32,
+   "w": "ou",
+   "casada": true
+  },
+  {
+   "t": 10.44,
+   "d": 0.48,
+   "w": "altera",
+   "casada": true
+  },
+  {
+   "t": 10.92,
+   "d": 0.08,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 11.04,
+   "d": 0.37,
+   "w": "passo,",
+   "casada": true
+  },
+  {
+   "t": 11.68,
+   "d": 0.14,
+   "w": "uma",
+   "casada": true
+  },
+  {
+   "t": 11.82,
+   "d": 0.6,
+   "w": "elevação",
+   "casada": true
+  },
+  {
+   "t": 12.42,
+   "d": 0.12,
+   "w": "no",
+   "casada": true
+  },
+  {
+   "t": 12.54,
+   "d": 0.54,
+   "w": "calçado",
+   "casada": true
+  },
+  {
+   "t": 13.08,
+   "d": 0.68,
+   "w": "compensa",
+   "casada": true
+  },
+  {
+   "t": 13.76,
+   "d": 0.12,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 13.88,
+   "d": 0.55,
+   "w": "diferença.",
+   "casada": true
+  },
+  {
+   "t": 14.84,
+   "d": 0.14,
+   "w": "Pode",
+   "casada": true
+  },
+  {
+   "t": 14.98,
+   "d": 0.28,
+   "w": "ser",
+   "casada": true
+  },
+  {
+   "t": 15.26,
+   "d": 0.37,
+   "w": "dentro",
+   "casada": true
+  },
+  {
+   "t": 15.63,
+   "d": 0.21,
+   "w": "do",
+   "casada": true
+  },
+  {
+   "t": 15.91,
+   "d": 0.35,
+   "w": "tênis",
+   "casada": true
+  },
+  {
+   "t": 16.26,
+   "d": 0.26,
+   "w": "ou",
+   "casada": true
+  },
+  {
+   "t": 16.52,
+   "d": 0.14,
+   "w": "na",
+   "casada": true
+  },
+  {
+   "t": 16.66,
+   "d": 0.44,
+   "w": "sola,",
+   "casada": true
+  },
+  {
+   "t": 17.37,
+   "d": 0.51,
+   "w": "conforme",
+   "casada": true
+  },
+  {
+   "t": 17.88,
+   "d": 0.06,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 17.94,
+   "d": 0.43,
+   "w": "altura.",
+   "casada": true
+  },
+  {
+   "t": 18.8,
+   "d": 0.24,
+   "w": "Não",
+   "casada": true
+  },
+  {
+   "t": 19.04,
+   "d": 0.46,
+   "w": "corrige",
+   "casada": true
+  },
+  {
+   "t": 19.5,
+   "d": 0.16,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 19.66,
+   "d": 0.33,
+   "w": "osso:",
+   "casada": true
+  },
+  {
+   "t": 20.17,
+   "d": 0.63,
+   "w": "equilibra",
+   "casada": true
+  },
+  {
+   "t": 20.8,
+   "d": 0.1,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 20.9,
+   "d": 0.49,
+   "w": "apoio.",
+   "casada": true
+  },
+  {
+   "t": 21.85,
+   "d": 0.47,
+   "w": "Diferença",
+   "casada": true
+  },
+  {
+   "t": 22.32,
+   "d": 0.82,
+   "w": "maior,",
+   "casada": true
+  },
+  {
+   "t": 23.14,
+   "d": 0.13,
+   "w": "ou",
+   "casada": true
+  },
+  {
+   "t": 23.32,
+   "d": 0.08,
+   "w": "que",
+   "casada": true
+  },
+  {
+   "t": 23.4,
+   "d": 0.52,
+   "w": "aumenta",
+   "casada": true
+  },
+  {
+   "t": 23.92,
+   "d": 0.14,
+   "w": "com",
+   "casada": true
+  },
+  {
+   "t": 24.06,
+   "d": 0.12,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 24.19,
+   "d": 0.62,
+   "w": "crescimento,",
+   "casada": true
+  },
+  {
+   "t": 25.09,
+   "d": 0.21,
+   "w": "pede",
+   "casada": true
+  },
+  {
+   "t": 25.3,
+   "d": 0.16,
+   "w": "um",
+   "casada": true
+  },
+  {
+   "t": 25.53,
+   "d": 0.23,
+   "w": "plano",
+   "casada": true
+  },
+  {
+   "t": 25.76,
+   "d": 0.34,
+   "w": "feito",
+   "casada": true
+  },
+  {
+   "t": 26.13,
+   "d": 0.19,
+   "w": "com",
+   "casada": true
+  },
+  {
+   "t": 26.32,
+   "d": 0.12,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 26.44,
+   "d": 0.78,
+   "w": "ortopedista.",
+   "casada": true
+  },
+  {
+   "t": 27.58,
+   "d": 0.3,
+   "w": "Manda",
+   "casada": true
+  },
+  {
+   "t": 27.88,
+   "d": 0.2,
+   "w": "pra",
+   "casada": true
+  },
+  {
+   "t": 28.08,
+   "d": 0.16,
+   "w": "quem",
+   "casada": true
+  },
+  {
+   "t": 28.24,
+   "d": 0.18,
+   "w": "tem",
+   "casada": true
+  },
+  {
+   "t": 28.42,
+   "d": 0.14,
+   "w": "uma",
+   "casada": true
+  },
+  {
+   "t": 28.56,
+   "d": 0.32,
+   "w": "perna",
+   "casada": true
+  },
+  {
+   "t": 28.88,
+   "d": 0.3,
+   "w": "mais",
+   "casada": true
+  },
+  {
+   "t": 29.18,
+   "d": 0.49,
+   "w": "curta.",
+   "casada": true
+  }
+ ],
+ "amostras": 1424240,
+ "pcm_sha256": "876f17a5048fce01a5ebf138d2c4ba0481a14ee9458fede3d92556a2f1cff30d"
+}
