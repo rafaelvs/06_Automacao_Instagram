@@ -41,9 +41,10 @@ Regenerado em 29/11/2026 por `_gen_programacao.py`. **Datas são projeção da f
 | ter 15/12 | **QUAL DOS DOIS?** | `cf_qualdosdois2_dor_crescimento`  | Qual dos dois | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_qualdosdois2_dor_crescimento.mp4) |
 | qua 16/12 | **COMO FUNCIONA** | `cf_palmilha_perna_curta`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_palmilha_perna_curta.mp4) |
 | qui 17/12 | **MITO NA PROVA** | `cf_mito_mochila_coluna`  | Mito na prova | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_mito_mochila_coluna.mp4) |
-| sex 18/12 | **COMO FUNCIONA** | `cf_frear_crescimento`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_frear_crescimento.mp4) |
+| sex 18/12 | **COMO FUNCIONA** | `cf_hist_smith`  | História no osso | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_hist_smith.mp4) |
 | sáb 19/12 | **MITO NA PROVA** | `cf_mito_estalar_joelho`  | Mito na prova | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_mito_estalar_joelho.mp4) |
-| dom 20/12 | **COMO FUNCIONA** | `cf_haste_alonga`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_haste_alonga.mp4) |
+| dom 20/12 | **COMO FUNCIONA** | `cf_frear_crescimento`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_frear_crescimento.mp4) |
+| seg 21/12 | **COMO FUNCIONA** | `cf_haste_alonga`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_haste_alonga.mp4) |
 | ter 22/12 | **MITO NA PROVA** | `cf_mito_colou_torto`  | Mito na prova | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_mito_colou_torto.mp4) |
 | qui 24/12 | **QUAL DOS DOIS?** | `cf_qualdosdois_perna_o`  | Qual dos dois | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_qualdosdois_perna_o.mp4) |
 

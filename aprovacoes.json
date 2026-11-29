@@ -1201,6 +1201,24 @@
      "hash_roteiro": "sha256:1ec66a799a3c5eb574e979ba499c1d1997708821ecebb909415a26d16b5e4299"
     }
    ]
+  },
+  {
+   "lote": "HISTORIA-NO-OSSO-SMITH-2026-11-29",
+   "nome": "História no osso: Joseph Smith (3º episódio)",
+   "escopo": [
+    "instagram-reels"
+   ],
+   "status": "aprovado",
+   "aprovado_por": "Dr. Rafael Vargas (CRM-SP 226103, RQE 137901)",
+   "data": "2026-11-29",
+   "evidencia": "Chat Instagram, 29/11/2026: depois de receber o vídeo renderizado (3_joseph_smith_para_aprovacao.mp4) e a nota sobre 'mancou pelo resto da vida' na fala × 'leve mancar na vida adulta' na fonte, o Rafael respondeu: 'Tudo ok, pode prosseguir'.",
+   "observacoes": "Fala mantida como no roteiro; legenda segue a fonte (Wirthlin, BYU Studies 1977/1981). Fecha os 3 episódios da série: avaliar antes de criar mais.",
+   "episodios": [
+    {
+     "id": "cf_hist_smith",
+     "hash_roteiro": "sha256:17301182b71ff91cf206c7f0a2d7e67e78e5d4fcafe0bf48092eafafaed0e34b"
+    }
+   ]
   }
  ]
 }
