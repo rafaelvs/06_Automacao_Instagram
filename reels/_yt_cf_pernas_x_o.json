@@ -3,7 +3,7 @@
  "plataforma": "youtube",
  "hash_episodio": "sha256:b7c3ed7c40b7a35baaad6e6002401eab6e3f5321ee1018b5953f90c78477336e",
  "hash_motor_ig": "sha256:93fc646a2fcb9d9dfc1f5feb631ce26d867f16ebbb239ad1ab4d5973c02fbefe",
- "hash_variante": "sha256:ca26a334b386dcec1283882f75d0a921720fb4f8f69c105223ea34ce83a75e36",
+ "hash_variante": "sha256:f6ec5bb8e12969af785e1cb57cda4bf9604db6d09a7afc8a2f7260fe33b417a1",
  "corte_cta_s": 32.17,
  "dur": 34.17,
  "sem_vermelho": true,
@@ -100,5 +100,5 @@
   "YouTube @dr.rafaelvargas",
   "É"
  ],
- "renderizado_em": "2026-11-29T10:10:11+00:00"
+ "renderizado_em": "2026-11-29T11:49:38+00:00"
 }
