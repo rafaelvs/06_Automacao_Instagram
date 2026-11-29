@@ -1,0 +1,537 @@
+{
+ "versao": 2,
+ "chave": "71e2695a8d2b6f0ab9af7d07",
+ "engine": "gemini",
+ "voz": "Sadaltager",
+ "modelo": "gemini-2.5-flash-tts",
+ "prompt": "Narre em português do Brasil, como um médico ortopedista explicando com calma e clareza para pais num vídeo curto de redes sociais: tom acolhedor, natural, ritmo levemente animado, sem exagero.",
+ "ritmo": "+10%",
+ "taxa": 1.05,
+ "gerado_em": "2026-11-29T10:09:54+00:00",
+ "texto": "Mancar não é manha: é o corpo protegendo algo.\nFoge de uma dor ou compensa uma fraqueza. Criança mancando sempre se avalia.\nRepare: desde quando, se dói, se veio febre.\nMancar que não melhora, dor que acorda à noite ou inchaço apressam a consulta.\nMancar com febre pede pressa: pode ser infecção na articulação.\nNão apoia a perna, chora ao mexer? A pressa aumenta.\nFebre e manqueira juntas: procure atendimento no mesmo dia.\nManda pra quem viu o filho mancar.",
+ "duracao": 34.094,
+ "alinhamento": {
+  "modelo_whisper": "small",
+  "fracao": 1.0,
+  "buraco": 0,
+  "inseridas": [],
+  "omitidas": [],
+  "trocadas": [],
+  "inseridas_pontas": [],
+  "tomada_aceita": 1,
+  "tomadas": [
+   {
+    "tomada": 0,
+    "dur": 34.09,
+    "problemas": [
+     "3 palavra(s) a mais/a menos/trocadas na voz > 2: ['+apressa', '~pressa>menta.', '~aumenta.>menta.']",
+     "voz fora das palavras alinhadas (palavra não reconhecida, repetição ou tempo errado — o corte de silêncio comeria fala): [{'de': 26.87, 'ate': 26.96, 'onde': \"depois de 'mexer?'\"}]"
+    ],
+    "fracao": 0.975,
+    "buraco": 2,
+    "inseridas": [
+     "apressa"
+    ],
+    "omitidas": [],
+    "trocadas": [
+     "pressa>menta.",
+     "aumenta.>menta."
+    ]
+   },
+   {
+    "tomada": 1,
+    "dur": 34.09,
+    "problemas": [],
+    "fracao": 1.0,
+    "buraco": 0,
+    "inseridas": [],
+    "omitidas": [],
+    "trocadas": []
+   }
+  ]
+ },
+ "palavras": [
+  {
+   "t": 0.25,
+   "d": 0.51,
+   "w": "Mancar",
+   "casada": true
+  },
+  {
+   "t": 0.76,
+   "d": 0.34,
+   "w": "não",
+   "casada": true
+  },
+  {
+   "t": 1.1,
+   "d": 0.22,
+   "w": "é",
+   "casada": true
+  },
+  {
+   "t": 1.32,
+   "d": 0.55,
+   "w": "manha:",
+   "casada": true
+  },
+  {
+   "t": 2.0,
+   "d": 0.14,
+   "w": "é",
+   "casada": true
+  },
+  {
+   "t": 2.14,
+   "d": 0.1,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 2.33,
+   "d": 0.29,
+   "w": "corpo",
+   "casada": true
+  },
+  {
+   "t": 2.65,
+   "d": 0.67,
+   "w": "protegendo",
+   "casada": true
+  },
+  {
+   "t": 3.32,
+   "d": 0.54,
+   "w": "algo.",
+   "casada": true
+  },
+  {
+   "t": 4.27,
+   "d": 0.35,
+   "w": "Foge",
+   "casada": true
+  },
+  {
+   "t": 4.62,
+   "d": 0.14,
+   "w": "de",
+   "casada": true
+  },
+  {
+   "t": 4.76,
+   "d": 0.12,
+   "w": "uma",
+   "casada": true
+  },
+  {
+   "t": 4.88,
+   "d": 0.37,
+   "w": "dor",
+   "casada": true
+  },
+  {
+   "t": 5.41,
+   "d": 0.15,
+   "w": "ou",
+   "casada": true
+  },
+  {
+   "t": 5.61,
+   "d": 0.47,
+   "w": "compensa",
+   "casada": true
+  },
+  {
+   "t": 6.08,
+   "d": 0.12,
+   "w": "uma",
+   "casada": true
+  },
+  {
+   "t": 6.2,
+   "d": 0.64,
+   "w": "fraqueza.",
+   "casada": true
+  },
+  {
+   "t": 7.37,
+   "d": 0.43,
+   "w": "Criança",
+   "casada": true
+  },
+  {
+   "t": 7.8,
+   "d": 0.38,
+   "w": "mancando",
+   "casada": true
+  },
+  {
+   "t": 8.18,
+   "d": 0.62,
+   "w": "sempre",
+   "casada": true
+  },
+  {
+   "t": 8.8,
+   "d": 0.26,
+   "w": "se",
+   "casada": true
+  },
+  {
+   "t": 9.06,
+   "d": 0.56,
+   "w": "avalia.",
+   "casada": true
+  },
+  {
+   "t": 9.86,
+   "d": 0.56,
+   "w": "Repare:",
+   "casada": true
+  },
+  {
+   "t": 10.7,
+   "d": 0.3,
+   "w": "desde",
+   "casada": true
+  },
+  {
+   "t": 11.0,
+   "d": 0.44,
+   "w": "quando,",
+   "casada": true
+  },
+  {
+   "t": 11.44,
+   "d": 0.5,
+   "w": "se",
+   "casada": true
+  },
+  {
+   "t": 11.94,
+   "d": 0.48,
+   "w": "dói,",
+   "casada": true
+  },
+  {
+   "t": 12.59,
+   "d": 0.17,
+   "w": "se",
+   "casada": true
+  },
+  {
+   "t": 12.76,
+   "d": 0.18,
+   "w": "veio",
+   "casada": true
+  },
+  {
+   "t": 12.94,
+   "d": 0.56,
+   "w": "febre.",
+   "casada": true
+  },
+  {
+   "t": 13.97,
+   "d": 0.47,
+   "w": "Mancar",
+   "casada": true
+  },
+  {
+   "t": 14.44,
+   "d": 0.18,
+   "w": "que",
+   "casada": true
+  },
+  {
+   "t": 14.62,
+   "d": 0.16,
+   "w": "não",
+   "casada": true
+  },
+  {
+   "t": 14.78,
+   "d": 0.82,
+   "w": "melhora,",
+   "casada": true
+  },
+  {
+   "t": 15.6,
+   "d": 0.16,
+   "w": "dor",
+   "casada": true
+  },
+  {
+   "t": 15.76,
+   "d": 0.18,
+   "w": "que",
+   "casada": true
+  },
+  {
+   "t": 15.94,
+   "d": 0.36,
+   "w": "acorda",
+   "casada": true
+  },
+  {
+   "t": 16.3,
+   "d": 0.12,
+   "w": "à",
+   "casada": true
+  },
+  {
+   "t": 16.42,
+   "d": 0.24,
+   "w": "noite",
+   "casada": true
+  },
+  {
+   "t": 16.68,
+   "d": 0.34,
+   "w": "ou",
+   "casada": true
+  },
+  {
+   "t": 17.02,
+   "d": 0.9,
+   "w": "inchaço",
+   "casada": true
+  },
+  {
+   "t": 18.05,
+   "d": 0.37,
+   "w": "apressam",
+   "casada": true
+  },
+  {
+   "t": 18.42,
+   "d": 0.12,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 18.55,
+   "d": 0.59,
+   "w": "consulta.",
+   "casada": true
+  },
+  {
+   "t": 19.62,
+   "d": 0.38,
+   "w": "Mancar",
+   "casada": true
+  },
+  {
+   "t": 20.0,
+   "d": 0.18,
+   "w": "com",
+   "casada": true
+  },
+  {
+   "t": 20.18,
+   "d": 0.64,
+   "w": "febre",
+   "casada": true
+  },
+  {
+   "t": 20.82,
+   "d": 0.14,
+   "w": "pede",
+   "casada": true
+  },
+  {
+   "t": 20.96,
+   "d": 0.53,
+   "w": "pressa:",
+   "casada": true
+  },
+  {
+   "t": 21.72,
+   "d": 0.12,
+   "w": "pode",
+   "casada": true
+  },
+  {
+   "t": 21.84,
+   "d": 0.26,
+   "w": "ser",
+   "casada": true
+  },
+  {
+   "t": 22.1,
+   "d": 0.66,
+   "w": "infecção",
+   "casada": true
+  },
+  {
+   "t": 22.76,
+   "d": 0.14,
+   "w": "na",
+   "casada": true
+  },
+  {
+   "t": 22.9,
+   "d": 0.74,
+   "w": "articulação.",
+   "casada": true
+  },
+  {
+   "t": 24.18,
+   "d": 0.26,
+   "w": "Não",
+   "casada": true
+  },
+  {
+   "t": 24.44,
+   "d": 0.46,
+   "w": "apoia",
+   "casada": true
+  },
+  {
+   "t": 24.9,
+   "d": 0.18,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 25.08,
+   "d": 0.62,
+   "w": "perna,",
+   "casada": true
+  },
+  {
+   "t": 25.7,
+   "d": 0.18,
+   "w": "chora",
+   "casada": true
+  },
+  {
+   "t": 25.88,
+   "d": 0.18,
+   "w": "ao",
+   "casada": true
+  },
+  {
+   "t": 26.06,
+   "d": 0.45,
+   "w": "mexer?",
+   "casada": true
+  },
+  {
+   "t": 26.68,
+   "d": 0.17,
+   "w": "A",
+   "casada": true
+  },
+  {
+   "t": 26.92,
+   "d": 0.28,
+   "w": "pressa",
+   "casada": true
+  },
+  {
+   "t": 27.2,
+   "d": 0.5,
+   "w": "aumenta.",
+   "casada": true
+  },
+  {
+   "t": 28.12,
+   "d": 0.46,
+   "w": "Febre",
+   "casada": true
+  },
+  {
+   "t": 28.58,
+   "d": 0.22,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 28.8,
+   "d": 0.46,
+   "w": "manqueira",
+   "casada": true
+  },
+  {
+   "t": 29.26,
+   "d": 0.64,
+   "w": "juntas:",
+   "casada": true
+  },
+  {
+   "t": 30.02,
+   "d": 0.42,
+   "w": "procure",
+   "casada": true
+  },
+  {
+   "t": 30.44,
+   "d": 0.54,
+   "w": "atendimento",
+   "casada": true
+  },
+  {
+   "t": 31.0,
+   "d": 0.2,
+   "w": "no",
+   "casada": true
+  },
+  {
+   "t": 31.2,
+   "d": 0.32,
+   "w": "mesmo",
+   "casada": true
+  },
+  {
+   "t": 31.52,
+   "d": 0.56,
+   "w": "dia.",
+   "casada": true
+  },
+  {
+   "t": 32.52,
+   "d": 0.32,
+   "w": "Manda",
+   "casada": true
+  },
+  {
+   "t": 32.84,
+   "d": 0.16,
+   "w": "pra",
+   "casada": true
+  },
+  {
+   "t": 33.0,
+   "d": 0.14,
+   "w": "quem",
+   "casada": true
+  },
+  {
+   "t": 33.14,
+   "d": 0.2,
+   "w": "viu",
+   "casada": true
+  },
+  {
+   "t": 33.34,
+   "d": 0.12,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 33.46,
+   "d": 0.16,
+   "w": "filho",
+   "casada": true
+  },
+  {
+   "t": 33.62,
+   "d": 0.47,
+   "w": "mancar.",
+   "casada": true
+  }
+ ],
+ "amostras": 1636496,
+ "pcm_sha256": "71ea365ca6202d596aa4e4a6a17378d173c6d9cb8c40cc78d11888c3ad425943"
+}
