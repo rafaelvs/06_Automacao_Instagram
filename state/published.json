@@ -2590,11 +2590,20 @@
       "modo_reel": "normal",
       "rotulo_ia": true,
       "formato": "como_funciona"
+    },
+    {
+      "id": "cf_refratura",
+      "kind": "reel",
+      "media_id": "18109330631456058",
+      "at": "2026-11-30T22:02:01.669007+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "formato": "como_funciona"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-11-29",
+  "last_reel_date": "2026-11-30",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
