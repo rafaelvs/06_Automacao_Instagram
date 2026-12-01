@@ -1,0 +1,497 @@
+{
+ "versao": 2,
+ "chave": "e78f412ea890575798a1c17e",
+ "engine": "gemini",
+ "voz": "Sadaltager",
+ "modelo": "gemini-2.5-flash-tts",
+ "prompt": "Narre em português do Brasil, como um médico ortopedista explicando com calma e clareza para pais num vídeo curto de redes sociais: tom acolhedor, natural, ritmo levemente animado, sem exagero.",
+ "ritmo": "+10%",
+ "taxa": 1.05,
+ "gerado_em": "2026-12-01T00:16:51+00:00",
+ "texto": "Joelho do filho fez crec? Volta. Câmera lenta.\nSó som ou alerta? Repara no que vem junto.\nEstalou, esticou inteirinho e seguiu pulando.\nSem dor e sem inchaço, é só som.\nCostuma ser tendão deslizando, ou bolha de gás na articulação. Coisa normal do corpo.\nAgora, atenção: o estalo vem com dor? O joelho incha? Trava e não estica?\nAí sim, procure avaliação.\nManda pra quem se assusta com o joelho que estala.",
+ "duracao": 30.275,
+ "alinhamento": {
+  "modelo_whisper": "small",
+  "fracao": 1.0,
+  "buraco": 0,
+  "inseridas": [
+   {
+    "w": "o",
+    "t": 9.6,
+    "depois_de": 18
+   }
+  ],
+  "omitidas": [],
+  "trocadas": [],
+  "inseridas_pontas": [],
+  "tomada_aceita": 1,
+  "tomadas": [
+   {
+    "tomada": 0,
+    "dur": 31.55,
+    "problemas": [
+     "voz fora das palavras alinhadas (palavra não reconhecida, repetição ou tempo errado — o corte de silêncio comeria fala): [{'de': 2.21, 'ate': 2.38, 'onde': \"depois de 'crec?'\"}]"
+    ],
+    "fracao": 1.0,
+    "buraco": 0,
+    "inseridas": [],
+    "omitidas": [],
+    "trocadas": []
+   },
+   {
+    "tomada": 1,
+    "dur": 30.27,
+    "problemas": [],
+    "fracao": 1.0,
+    "buraco": 0,
+    "inseridas": [
+     "o"
+    ],
+    "omitidas": [],
+    "trocadas": []
+   }
+  ]
+ },
+ "palavras": [
+  {
+   "t": 0.22,
+   "d": 0.52,
+   "w": "Joelho",
+   "casada": true
+  },
+  {
+   "t": 0.74,
+   "d": 0.12,
+   "w": "do",
+   "casada": true
+  },
+  {
+   "t": 0.86,
+   "d": 0.34,
+   "w": "filho",
+   "casada": true
+  },
+  {
+   "t": 1.2,
+   "d": 0.54,
+   "w": "fez",
+   "casada": true
+  },
+  {
+   "t": 1.89,
+   "d": 0.57,
+   "w": "crec?",
+   "casada": true
+  },
+  {
+   "t": 2.75,
+   "d": 0.63,
+   "w": "Volta.",
+   "casada": true
+  },
+  {
+   "t": 3.57,
+   "d": 0.23,
+   "w": "Câmera",
+   "casada": true
+  },
+  {
+   "t": 3.8,
+   "d": 0.58,
+   "w": "lenta.",
+   "casada": true
+  },
+  {
+   "t": 4.66,
+   "d": 0.26,
+   "w": "Só",
+   "casada": true
+  },
+  {
+   "t": 4.92,
+   "d": 0.46,
+   "w": "som",
+   "casada": true
+  },
+  {
+   "t": 5.55,
+   "d": 0.11,
+   "w": "ou",
+   "casada": true
+  },
+  {
+   "t": 5.66,
+   "d": 0.57,
+   "w": "alerta?",
+   "casada": true
+  },
+  {
+   "t": 6.56,
+   "d": 0.48,
+   "w": "Repara",
+   "casada": true
+  },
+  {
+   "t": 7.04,
+   "d": 0.16,
+   "w": "no",
+   "casada": true
+  },
+  {
+   "t": 7.2,
+   "d": 0.14,
+   "w": "que",
+   "casada": true
+  },
+  {
+   "t": 7.34,
+   "d": 0.16,
+   "w": "vem",
+   "casada": true
+  },
+  {
+   "t": 7.5,
+   "d": 0.48,
+   "w": "junto.",
+   "casada": true
+  },
+  {
+   "t": 8.35,
+   "d": 0.72,
+   "w": "Estalou,",
+   "casada": true
+  },
+  {
+   "t": 9.16,
+   "d": 0.52,
+   "w": "esticou",
+   "casada": true
+  },
+  {
+   "t": 9.68,
+   "d": 0.64,
+   "w": "inteirinho",
+   "casada": true
+  },
+  {
+   "t": 10.32,
+   "d": 0.22,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 10.54,
+   "d": 0.36,
+   "w": "seguiu",
+   "casada": true
+  },
+  {
+   "t": 10.9,
+   "d": 0.52,
+   "w": "pulando.",
+   "casada": true
+  },
+  {
+   "t": 11.81,
+   "d": 0.31,
+   "w": "Sem",
+   "casada": true
+  },
+  {
+   "t": 12.12,
+   "d": 0.255,
+   "w": "dor",
+   "casada": true
+  },
+  {
+   "t": 12.375,
+   "d": 0.325,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 12.7,
+   "d": 0.02,
+   "w": "sem",
+   "casada": true
+  },
+  {
+   "t": 12.72,
+   "d": 0.58,
+   "w": "inchaço,",
+   "casada": true
+  },
+  {
+   "t": 13.47,
+   "d": 0.11,
+   "w": "é",
+   "casada": true
+  },
+  {
+   "t": 13.58,
+   "d": 0.26,
+   "w": "só",
+   "casada": true
+  },
+  {
+   "t": 13.84,
+   "d": 0.38,
+   "w": "som.",
+   "casada": true
+  },
+  {
+   "t": 14.58,
+   "d": 0.32,
+   "w": "Costuma",
+   "casada": true
+  },
+  {
+   "t": 14.9,
+   "d": 0.26,
+   "w": "ser",
+   "casada": true
+  },
+  {
+   "t": 15.16,
+   "d": 0.42,
+   "w": "tendão",
+   "casada": true
+  },
+  {
+   "t": 15.58,
+   "d": 0.72,
+   "w": "deslizando,",
+   "casada": true
+  },
+  {
+   "t": 16.47,
+   "d": 0.11,
+   "w": "ou",
+   "casada": true
+  },
+  {
+   "t": 16.58,
+   "d": 0.38,
+   "w": "bolha",
+   "casada": true
+  },
+  {
+   "t": 16.96,
+   "d": 0.12,
+   "w": "de",
+   "casada": true
+  },
+  {
+   "t": 17.08,
+   "d": 0.26,
+   "w": "gás",
+   "casada": true
+  },
+  {
+   "t": 17.34,
+   "d": 0.12,
+   "w": "na",
+   "casada": true
+  },
+  {
+   "t": 17.46,
+   "d": 0.7,
+   "w": "articulação.",
+   "casada": true
+  },
+  {
+   "t": 18.44,
+   "d": 0.14,
+   "w": "Coisa",
+   "casada": true
+  },
+  {
+   "t": 18.58,
+   "d": 0.44,
+   "w": "normal",
+   "casada": true
+  },
+  {
+   "t": 19.02,
+   "d": 0.22,
+   "w": "do",
+   "casada": true
+  },
+  {
+   "t": 19.24,
+   "d": 0.45,
+   "w": "corpo.",
+   "casada": true
+  },
+  {
+   "t": 20.0,
+   "d": 0.52,
+   "w": "Agora,",
+   "casada": true
+  },
+  {
+   "t": 20.52,
+   "d": 0.63,
+   "w": "atenção:",
+   "casada": true
+  },
+  {
+   "t": 21.52,
+   "d": 0.08,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 21.6,
+   "d": 0.34,
+   "w": "estalo",
+   "casada": true
+  },
+  {
+   "t": 21.94,
+   "d": 0.22,
+   "w": "vem",
+   "casada": true
+  },
+  {
+   "t": 22.16,
+   "d": 0.2,
+   "w": "com",
+   "casada": true
+  },
+  {
+   "t": 22.36,
+   "d": 0.39,
+   "w": "dor?",
+   "casada": true
+  },
+  {
+   "t": 23.07,
+   "d": 0.11,
+   "w": "O",
+   "casada": true
+  },
+  {
+   "t": 23.18,
+   "d": 0.34,
+   "w": "joelho",
+   "casada": true
+  },
+  {
+   "t": 23.52,
+   "d": 0.5,
+   "w": "incha?",
+   "casada": true
+  },
+  {
+   "t": 24.33,
+   "d": 0.23,
+   "w": "Trava",
+   "casada": true
+  },
+  {
+   "t": 24.56,
+   "d": 0.28,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 24.84,
+   "d": 0.14,
+   "w": "não",
+   "casada": true
+  },
+  {
+   "t": 24.98,
+   "d": 0.59,
+   "w": "estica?",
+   "casada": true
+  },
+  {
+   "t": 25.83,
+   "d": 0.25,
+   "w": "Aí",
+   "casada": true
+  },
+  {
+   "t": 26.08,
+   "d": 0.41,
+   "w": "sim,",
+   "casada": true
+  },
+  {
+   "t": 26.61,
+   "d": 0.29,
+   "w": "procure",
+   "casada": true
+  },
+  {
+   "t": 26.9,
+   "d": 0.72,
+   "w": "avaliação.",
+   "casada": true
+  },
+  {
+   "t": 27.95,
+   "d": 0.29,
+   "w": "Manda",
+   "casada": true
+  },
+  {
+   "t": 28.24,
+   "d": 0.16,
+   "w": "pra",
+   "casada": true
+  },
+  {
+   "t": 28.4,
+   "d": 0.16,
+   "w": "quem",
+   "casada": true
+  },
+  {
+   "t": 28.56,
+   "d": 0.14,
+   "w": "se",
+   "casada": true
+  },
+  {
+   "t": 28.7,
+   "d": 0.44,
+   "w": "assusta",
+   "casada": true
+  },
+  {
+   "t": 29.14,
+   "d": 0.18,
+   "w": "com",
+   "casada": true
+  },
+  {
+   "t": 29.32,
+   "d": 0.12,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 29.44,
+   "d": 0.26,
+   "w": "joelho",
+   "casada": true
+  },
+  {
+   "t": 29.7,
+   "d": 0.12,
+   "w": "que",
+   "casada": true
+  },
+  {
+   "t": 29.82,
+   "d": 0.43,
+   "w": "estala.",
+   "casada": true
+  }
+ ],
+ "amostras": 1453184,
+ "pcm_sha256": "c22472fb1fdaf95b19c2da30d0d8f4378b62c279f808bb081ade5d48f9f0301f"
+}
