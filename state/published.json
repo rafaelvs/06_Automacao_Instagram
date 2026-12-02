@@ -2608,11 +2608,20 @@
       "modo_reel": "normal",
       "rotulo_ia": true,
       "formato": "camera_lenta"
+    },
+    {
+      "id": "cf_hist_byron",
+      "kind": "reel",
+      "media_id": "18115424957265295",
+      "at": "2026-12-02T22:01:50.817071+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "formato": "como_funciona"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-01",
+  "last_reel_date": "2026-12-02",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
