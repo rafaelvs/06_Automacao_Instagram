@@ -174,6 +174,30 @@ def achar_corte(quadro_fn, total, base):
     return i / fps
 
 
+FOLGA_CTA = 0.5            # s antes do início da VOZ da CTA
+
+
+def inicio_voz_cta(som, t_cartao):
+    """(início da fala da CTA, fim da fala anterior) na voz capturada. A CTA é o último trecho de voz que começa
+    até 0,5 s depois do cartão do IG (o cartão entra em manda-0,15), depois de um silêncio de 0,15 s ou mais.
+    O silêncio antes do "Manda" varia por série (1,6 s no cf_comum; 0,22 s no mito colou_torto)."""
+    if not Captura.mixes:
+        return None, None
+    voz = np.abs(np.asarray(Captura.mixes[-1][1][0], dtype=float))
+    jan = int(0.02 * som.SR)
+    n = len(voz) // jan
+    if n < 10:
+        return None, None
+    env = voz[:n * jan].reshape(n, jan).max(axis=1)
+    idx = np.nonzero(env > 0.03 * env.max())[0]
+    if len(idx) < 2:
+        return None, None
+    cortes = np.nonzero(np.diff(idx) * 0.02 >= 0.15)[0]
+    pares = [(idx[g + 1] * 0.02, (idx[g] + 1) * 0.02) for g in cortes]     # (início do trecho, fim do anterior)
+    antes = [x for x in pares if x[0] <= t_cartao + 0.5]
+    return antes[-1] if antes else (None, None)
+
+
 def cartao_yt(cv, a, base, nota=""):
     W = base.W
     rr = skia.RRect.MakeRectXY(skia.Rect(120, 760, W - 120, 1000 + (46 if nota else 0)), 30, 30)
@@ -266,7 +290,18 @@ def main():
     if not Captura.pedido:
         raise SystemExit("ABORTADO: a cena não chamou base.codificar.")
     quadro_fn, total, wav, _ = Captura.pedido
-    t_corte = achar_corte(quadro_fn, total, base)
+    t_cartao = achar_corte(quadro_fn, total, base)
+    # 01/12 (chat do YouTube, cf_cameralenta_ponta_pes): a cena de CTA de algumas séries ENTRA antes do cartão
+    # com o handle (pé grande e chão colorido de 29,10 s, cartão só em 29,37 s) — o 1º quadro com o handle não
+    # basta. O corte vai para o que vier antes: o cartão ou FOLGA_CTA antes da voz do "Manda" (silêncio garantido).
+    t_voz, fim_antes = inicio_voz_cta(som, t_cartao)
+    if t_voz is None or not (t_cartao - 1.0 <= t_voz <= t_cartao + 0.5):
+        raise SystemExit(f"ABORTADO: início da voz da CTA não achado/implausível ({t_voz}) perto do cartão ({t_cartao:.2f}s).")
+    # nunca antes do fim da frase anterior (+ a rampa da voz): o corte não pode comer a última palavra
+    t_corte = min(t_cartao, max(fim_antes + FADE_VOZ + 0.02, t_voz - FOLGA_CTA))
+    t_corte = round(t_corte * base.FPS) / base.FPS
+    print(f"  cartão do IG em {t_cartao:.2f}s · fala anterior até {fim_antes:.2f}s · voz da CTA em {t_voz:.2f}s "
+          f"· corte em {t_corte:.2f}s")
     total_novo = t_corte + CARTAO_DUR
     print(f"{ep['id']}: IG {total:.2f}s → YouTube {total_novo:.2f}s (corte da CTA em {t_corte:.2f}s)")
     if len(Captura.notas) > 1:
