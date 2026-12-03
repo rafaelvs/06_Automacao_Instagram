@@ -2617,11 +2617,20 @@
       "modo_reel": "normal",
       "rotulo_ia": true,
       "formato": "como_funciona"
+    },
+    {
+      "id": "cf_var_andar",
+      "kind": "reel",
+      "media_id": "18348654844286025",
+      "at": "2026-12-03T19:07:48.931059+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "formato": "chama_o_var"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-02",
+  "last_reel_date": "2026-12-03",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
