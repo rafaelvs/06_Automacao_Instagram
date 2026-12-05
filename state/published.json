@@ -2635,11 +2635,20 @@
       "modo_reel": "normal",
       "rotulo_ia": true,
       "formato": "como_funciona"
+    },
+    {
+      "id": "cf_cameralenta_joelho_agacha",
+      "kind": "reel",
+      "media_id": "18016872095768079",
+      "at": "2026-12-05T21:50:25.652942+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "formato": "camera_lenta"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-04",
+  "last_reel_date": "2026-12-05",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
