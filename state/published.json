@@ -2644,11 +2644,20 @@
       "modo_reel": "normal",
       "rotulo_ia": true,
       "formato": "camera_lenta"
+    },
+    {
+      "id": "cf_joelho_quadril",
+      "kind": "reel",
+      "media_id": "18022101194744864",
+      "at": "2026-12-06T19:28:38.644281+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "formato": "como_funciona"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-05",
+  "last_reel_date": "2026-12-06",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
