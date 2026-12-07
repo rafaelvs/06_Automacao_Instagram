@@ -2653,11 +2653,20 @@
       "modo_reel": "normal",
       "rotulo_ia": true,
       "formato": "como_funciona"
+    },
+    {
+      "id": "cf_fratura_estresse",
+      "kind": "reel",
+      "media_id": "17969330031213173",
+      "at": "2026-12-07T22:01:33.465186+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "formato": "como_funciona"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-06",
+  "last_reel_date": "2026-12-07",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
