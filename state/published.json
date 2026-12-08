@@ -2662,11 +2662,20 @@
       "modo_reel": "normal",
       "rotulo_ia": true,
       "formato": "como_funciona"
+    },
+    {
+      "id": "cf_cameralenta_sever",
+      "kind": "reel",
+      "media_id": "18083674109743414",
+      "at": "2026-12-08T21:53:36.135191+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "formato": "camera_lenta"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-07",
+  "last_reel_date": "2026-12-08",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
