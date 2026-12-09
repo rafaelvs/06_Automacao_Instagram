@@ -102,6 +102,9 @@ RADICAIS_FAMILIA_SO_IG = ("regenerativ",)
 RADICAIS_FORMATO_SO_IG = ("gravad", "rosto")
 # esqueleto da chave -> a ÚNICA grafia que a trava lê
 CHAVES_MARCADOR = {"familia": "familia", "formato": "formato", "soinstagram": "so_instagram"}
+# chave que COMEÇA como um marcador sem ser ele ('formato_video', 'family', 'format', 'so_instagram_ok', 'so_ig'):
+# a trava não a lê, então é dúvida e prende (nenhuma chave de dado, especificação ou metadado começa assim em 09/12/2026).
+PREFIXOS_MARCADOR = ("famil", "format", "soinst", "soig")
 # fora do hash do CONTEÚDO do episódio legado: atribuído no import pela POSIÇÃO na lista (ganchos_layout)
 CAMPOS_FORA_DO_HASH_LEGADO = ("layout",)
 DECISAO = "decisão do Dr. de 08/12/2026: regenerativa e rosto gravado só no Instagram"
@@ -259,7 +262,8 @@ def problemas_chaves(d):
     'familia', 'formato' e 'so_instagram', e o que se parece com elas sem ser elas é DÚVIDA (reprova e prende):
     chave que não é texto; chave com letra fora do alfabeto latino depois de normalizada (homóglifo); chave que,
     normalizada (acento NFC/NFD, caixa, espaço, pontuação, largura), vira uma das três sem ser a canônica — inclusive
-    DUAS chaves que viram a mesma (repetida/conflitante: a não canônica é acusada). ([] = ok)"""
+    DUAS chaves que viram a mesma (repetida/conflitante: a não canônica é acusada); chave que, normalizada, COMEÇA
+    como uma delas sem ser ela (PREFIXOS_MARCADOR: 'formato_video', 'family'). ([] = ok)"""
     p = []
     for k in d:
         if not isinstance(k, str):
@@ -272,6 +276,9 @@ def problemas_chaves(d):
         elif e in CHAVES_MARCADOR and k != CHAVES_MARCADOR[e]:
             p.append(f"chave {k!r} parece {CHAVES_MARCADOR[e]} escrita de outro jeito — a trava só lê "
                      f"{CHAVES_MARCADOR[e]!r} (dúvida prende)")
+        elif e.startswith(PREFIXOS_MARCADOR) and k not in CHAVES_MARCADOR.values():
+            p.append(f"chave {k!r} começa como um marcador sem ser ele — a trava só lê 'familia', 'formato' e "
+                     "'so_instagram' (renomeie para a chave certa ou tire o prefixo; dúvida prende)")
     return p
 
 

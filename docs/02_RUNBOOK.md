@@ -358,13 +358,16 @@ para ele (o escritor COPIA `familia` e `so_instagram` do episódio, nunca de val
 peça dessas, senão ela derruba o publish inteiro (falha fechado).
 
 **A CHAVE também tem uma grafia só** (revisão 2): a trava lê só `familia`, `formato` e `so_instagram`. Chave que se
-parece com elas sem ser elas — `família` (acento composto ou decomposto), `Formato`, `familia ` (espaço), `so_Instagram`,
-`fоrmato` com "о" cirílico — reprova em todo portão e PRENDE a peça ao Instagram (dúvida prende); o escritor recusa a
-especificação em vez de descartar a chave. Também reprova: chave com letra fora do alfabeto latino em QUALQUER campo do
-episódio/item (regra larga de propósito: campo novo com acento ou emoji no NOME da chave é recusado — escreva o nome do
-campo sem acento), chave que não é texto, e chave de marcador REPETIDA no mesmo objeto (JSON das filas, `seo_*.json`,
-irmão `_yt_`; dict literal de `episodios*.py` e das especificações de `gerar_reels`/`reels_batch`/`gerar_conteudo`/
-`posts_batch1`/`posts_batch2`), porque o leitor ficaria com a última em silêncio.
+parece com elas sem ser elas — `família` (acento composto ou decomposto), `Formato`, `familia ` (espaço),
+`so_Instagram`, `fоrmato` com "о" cirílico — e chave que COMEÇA como uma delas sem ser ela (`formato_video`, `family`,
+`format`, `so_ig`; `distribuicao.PREFIXOS_MARCADOR`) reprova em todo portão e PRENDE a peça ao Instagram (dúvida
+prende); o escritor recusa a especificação em vez de descartar a chave. Chave de outro nome (`ig_only`, `motif_family`)
+a trava não lê: a defesa da peça nova continua sendo o `so_instagram` explícito. Também reprova: chave com letra fora do
+alfabeto latino em QUALQUER campo do episódio/item (regra larga de propósito: campo novo com acento ou emoji no NOME da
+chave é recusado — escreva o nome do campo sem acento), chave que não é texto, e chave de marcador REPETIDA no mesmo
+objeto (JSON das filas, `seo_*.json`, irmão `_yt_`; dict literal de `episodios*.py` e das especificações de
+`gerar_reels`/`reels_batch`/`gerar_conteudo`/`posts_batch1`/`posts_batch2`), porque o leitor ficaria com a última em
+silêncio.
 
 **Legado é por lista e por conteúdo:** id de `posts.json` só é legado se estava em posts no congelamento, e o mesmo
 para reels; episódio só é legado se o id E o hash do conteúdo (`distribuicao.hash_episodio`: o JSON canônico da

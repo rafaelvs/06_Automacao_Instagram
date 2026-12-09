@@ -27,7 +27,8 @@ DA trava — não "algum problema") e NEGATIVO (o certo TEM de passar).
      item de fila marcado, fila ilegível também) e deixa passar o que pode sair; gate_youtube reprova peça só-do-IG
      em seo_*.json, irmão _yt_, séries (TODAS as cópias), item de fila e episódio legado reescrito (o CLI fica
      vermelho com e sem filtro de ids); gerar_reel_voz/gerar_reel_narrativo passam pela trava logo depois do get().
-  G. revisão 2 (09/12/2026): a CHAVE ('família' NFC/NFD, 'Formato', espaço, homóglifo, não-texto) reprova e prende
+  G. revisão 2 (09/12/2026): a CHAVE ('família' NFC/NFD, 'Formato', espaço, homóglifo, não-texto, e a que começa como
+     um marcador: 'formato_video', 'family', 'so_ig') reprova e prende
      no publish, no CI, na variante e no gate_youtube; chave de marcador REPETIDA (JSON e dict literal) reprova; o
      escritor recusa marcador torto (e a especificação inteira passa pela regra); sys.exit() no import vira erro nos
      três CLIs (exit 0 só sai do veredito); hash do episódio legado sem o layout posicional (cascata provada);
@@ -37,7 +38,7 @@ DA trava — não "algum problema") e NEGATIVO (o certo TEM de passar).
      não anexa peça nova.
 Os controles NEGATIVOS não dependem da fila do dia: comparam com o veredito dos dados reais (o que a adição sintética
 trouxe A MAIS) ou usam fila sintética. O veredito dos dados reais é checagem à parte, rotulada "dados reais".
-Teste de mutação: ver o rodapé dos commits (26dd7f3: 74 mutações; revisão 2: MUTACOES_R2).
+Teste de mutação: ver o rodapé dos commits (26dd7f3: 74 mutações; revisão 2: o commit que a fecha) e o runbook §14.
 Uso: python test_distribuicao.py   (exit 0 = todas as travas provadas; 1 = trava morta ou portão reprovando o certo)
 """
 import ast
@@ -1322,7 +1323,8 @@ def bloco_revisao2():
     def novos(pr):                                 # o que a adição sintética trouxe além do veredito dos dados reais
         return [x for x in pr if x not in base]
 
-    # G1. a CHAVE (A1): 'família' NFC/NFD, 'Formato', espaço, homóglifo e não-texto desligavam a trava com exit 0
+    # G1. a CHAVE (A1): 'família' NFC/NFD, 'Formato', espaço, homóglifo e não-texto desligavam a trava com exit 0; a
+    # chave que COMEÇA como um marcador ('formato_video', 'family', 'so_ig') também é dúvida
     nfc, nfd = unicodedata.normalize("NFC", "família"), unicodedata.normalize("NFD", "família")
     tortas = (("'família' (acento composto, NFC)", nfc, "regenerativa", "parece familia"),
               ("'família' (acento decomposto, NFD)", nfd, "regenerativa", "parece familia"),
@@ -1330,7 +1332,11 @@ def bloco_revisao2():
               ("'familia ' (espaço no fim)", "familia ", "regenerativa", "parece familia"),
               ("'fоrmato' (о cirílico)", "fоrmato", "gravado", "homóglifo"),
               ("'so_instagrаm' (а cirílico)", "so_instagrаm", True, "homóglifo"),
-              ("'so_Instagram'", "so_Instagram", True, "parece so_instagram"))
+              ("'so_Instagram'", "so_Instagram", True, "parece so_instagram"),
+              ("'formato_video' (começa como formato)", "formato_video", "rosto_gravado", "começa como um marcador"),
+              ("'family' (começa como familia)", "family", "regenerativa", "começa como um marcador"),
+              ("'so_ig' (começa como so_instagram)", "so_ig", True, "começa como um marcador"),
+              ("'so_instagram_ok' (começa como so_instagram)", "so_instagram_ok", True, "começa como um marcador"))
     for rot, k, v, msg in tortas + (("1 (chave que não é texto)", 1, "x", "não é texto"),):
         p = D.problemas_chaves({k: v})
         checa(f"positivo: chave {rot} é DÚVIDA — acusada e PRENDE ao Instagram",
@@ -1339,6 +1345,9 @@ def bloco_revisao2():
               "layout": "l", "scenes": [], "motif_family": "m", "hash_motor_ig": "h", "_teste": 1, "title_alt": "t"}
     checa("negativo: as chaves canônicas e as comuns do repo não são acusadas nem prendem",
           D.problemas_chaves(comuns) == [] and not D.so_instagram(comuns), D.problemas_chaves(comuns))
+    meio = {"motif_family": "m", "info_formato": "x", "tem_familia": "x", "nao_so_instagram": "x"}
+    checa("negativo: chave que só CONTÉM o nome de um marcador no meio ('motif_family', 'info_formato') não é acusada",
+          D.problemas_chaves(meio) == [], D.problemas_chaves(meio))
     reais = [x for d in reels + posts if isinstance(d, dict) for x in D.problemas_chaves(d)]
     checa("dados reais: nenhuma chave de reels.json/posts.json é acusada", reais == [], reais[:3])
 
