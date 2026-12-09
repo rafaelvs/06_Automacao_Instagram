@@ -22,7 +22,11 @@ início do cartão = início da CTA. Sem esse texto em nenhum quadro, a variante
 YouTube com a CTA do Instagram dentro).
 
 Saída: reels/_yt_<id>.mp4 + reels/_yt_<id>.json (hash do episódio, hash do motor do IG + desta variante,
-textos desenhados). NUNCA entra em reels.json (condição da Coordenação: viraria peça de todos os motores).
+textos desenhados, so_instagram). NUNCA entra em reels.json (condição da Coordenação: viraria peça de todos os motores).
+
+TRAVA SÓ-INSTAGRAM (09/12/2026; decisão do Dr. de 08/12, p1796784743445: regenerativa e rosto gravado só no
+Instagram): logo depois de obter o episódio, a variante ABORTA (SystemExit) se ele tiver so_instagram true, familia
+'regenerativa' ou formato 'gravado' — ou se for id novo sem so_instagram explícito (regra em distribuicao.py).
 """
 import argparse
 import datetime as dt
@@ -269,7 +273,12 @@ def main():
     a = ap.parse_args()
 
     from animado import render as R
+    import distribuicao as D
     ep = R.episodio(a.id)
+    # TRAVA SÓ-INSTAGRAM (09/12/2026; decisão do Dr. de 08/12, p1796784743445): so_instagram true, familia
+    # 'regenerativa' ou formato 'gravado' — ou id novo sem so_instagram explícito — NÃO vira vídeo do YouTube.
+    # Logo depois de obter o episódio: nem portão CFM, nem cena, nem arquivo em reels/ (SystemExit).
+    D.recusar_fora_do_instagram(ep, "YouTube")
     if ep["formato"] == "conversa":
         raise SystemExit("ERRO: CONVERSA está aposentada; a variante cobre as cenas.")
     R.portao_cfm(ep)
@@ -340,7 +349,10 @@ def main():
     os.replace(parcial, mp4)
     irmao = mp4[:-4] + ".json"
     with open(irmao, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"id": ep["id"], "plataforma": "youtube", "hash_episodio": ce.hash_episodio(ep),
+        # so_instagram (09/12/2026): o resultado da trava para ESTE episódio (False — se fosse True a variante teria
+        # parado no começo); o gate_youtube e quem consome reels/_yt_*.json conferem o campo
+        json.dump({"id": ep["id"], "plataforma": "youtube", "so_instagram": D.so_instagram(ep),
+                   "hash_episodio": ce.hash_episodio(ep),
                    "hash_motor_ig": ce.hash_motor(ep), "hash_variante": hash_variante(ep),
                    "corte_cta_s": round(t_corte, 2), "dur": round(real, 2), "sem_vermelho": sem_vermelho,
                    "textos_tela": sorted(reg),

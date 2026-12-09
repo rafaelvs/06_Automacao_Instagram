@@ -2,6 +2,7 @@
 """Lote de Reels novos (reel04+). Reaproveita o gerador principal e as trilhas em rotacao.
 Roda quantas vezes precisar (dedup pula os ja feitos). python reels_batch.py"""
 import os, json, glob
+import distribuicao as D
 from gerar_reels import build_scenes, render_reel, cap, REELS_DIR, AUDIO_DIR, ROOT
 
 REELS=[
@@ -180,12 +181,17 @@ def run():
     for spec in REELS:
         rid=spec["id"]
         if rid in ids: continue
+        # trava só-Instagram (09/12/2026, distribuicao.py): familia/so_instagram COPIADOS do episódio (spec), nunca
+        # valor padrão; id novo sem formato/so_instagram é recusado ANTES do render (o portão o reprovaria). Os
+        # reel04-reel30 saíram da fila em 13/09 (reels_legado_mudos.json) e NÃO são legado de fila: voltar = id novo.
+        marca=D.marcador_do_episodio(spec)
+        D.exigir_item_da_fila({"id":rid,**marca},spec)
         scenes=build_scenes(spec)
         out=os.path.join(REELS_DIR,rid+".mp4")
         music=tracks[len(lib) % len(tracks)] if tracks else None
         dur=render_reel(scenes,out,music)
         lib.append({"id":rid,"video":"reels/"+rid+".mp4","caption":spec["caption"],
-                    "music":os.path.basename(music) if music else None,"dur":dur})
+                    "music":os.path.basename(music) if music else None,"dur":dur,**marca})
         ids.add(rid); made+=1
         json.dump(lib,open(rj,"w",encoding="utf-8"),ensure_ascii=False,indent=2)
         print("ok",rid,dur,"s |",os.path.basename(music) if music else "mudo",flush=True)

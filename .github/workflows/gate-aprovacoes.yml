@@ -16,6 +16,9 @@ on:
       - "episodio_*.py"
       - "checar_aprovacoes.py"
       - "checar_aprovacoes.selftest.json"
+      # trava só-Instagram (09/12/2026): o lote LEGADO-PRE-GATE isento está congelado nesta lista
+      - "distribuicao.py"
+      - "distribuicao_legado.json"
       - ".github/workflows/gate-aprovacoes.yml"
   workflow_dispatch:
   # v1.6: mesmo motivo do ci-testes — push de bot nao dispara workflow. Aqui o silencio de

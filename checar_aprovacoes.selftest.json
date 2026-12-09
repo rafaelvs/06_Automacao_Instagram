@@ -1,6 +1,6 @@
 {
-  "script_sha256": "70f54f10e2127139f02243595a029192cd6c825c1966c91b581f9a42a7713e2f",
-  "quando": "2026-09-19T21:08:30.742263+00:00",
+  "script_sha256": "7b1eb93c73db9c6d73726bc233ce3e442a437015ae94a417e95a882aff3b474c",
+  "quando": "2026-12-09T05:26:44.788556+00:00",
   "resultados": [
     {
       "caso": "T1 controle POSITIVO: órfão semeado na fila TEM de reprovar",
@@ -59,6 +59,13 @@
       "passou": true
     },
     {
+      "caso": "T12 controle POSITIVO (trava só-Instagram, 09/12/2026): id NOVO posto no lote congelado LEGADO-PRE-GATE reprova (a isenção não cresce sem mudar código)",
+      "exit_obtido": 1,
+      "exit_esperado": 1,
+      "id_semeado_visto": true,
+      "passou": true
+    },
+    {
       "caso": "T5 controle NEGATIVO: fila toda aprovada TEM de passar",
       "exit_obtido": 0,
       "exit_esperado": 0,
@@ -78,7 +85,14 @@
       "exit_esperado": 0,
       "id_semeado_visto": null,
       "passou": true
+    },
+    {
+      "caso": "T13 controle NEGATIVO (trava só-Instagram): LEGADO-PRE-GATE só com ids congelados isenta e passa",
+      "exit_obtido": 0,
+      "exit_esperado": 0,
+      "id_semeado_visto": null,
+      "passou": true
     }
   ],
-  "nota": "O check demonstrou reprovar os 8 controles positivos semeados (exit 1 observado em subprocesso real) e aprovar os negativos (exit 0). Só a partir desta prova a execução normal passa a valer."
+  "nota": "O check demonstrou reprovar os 9 controles positivos semeados (exit 1 observado em subprocesso real) e aprovar os negativos (exit 0). Só a partir desta prova a execução normal passa a valer."
 }

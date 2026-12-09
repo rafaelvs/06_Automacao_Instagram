@@ -24,6 +24,13 @@ O que reprova (exit 1):
      publish.py acha o id em reels.json sem olhar `done`, então republicar um reel congelado sairia com o vídeo
      de motor velho como post NOVO. O id forçado sai de `publicados` e é cobrado como qualquer peça da fila.
   5. id repetido na fila; universo vazio (nenhum episódio) — vazio não é aprovação.
+  6. TRAVA SÓ-INSTAGRAM (09/12/2026; decisão do Dr. de 08/12, p1796784743445: regenerativa e rosto gravado só no
+     Instagram — regra única em distribuicao.py). id NOVO = fora de distribuicao_legado.json (congelado por sha256 no
+     código). O pulo de "lâmina antiga" (item sem formato e sem episódio) vale SÓ para id legado. Reprova: id novo na
+     fila sem `formato`; id novo (episódio ou item de reels.json/posts.json) sem `so_instagram` booleano explícito;
+     familia regenerativa ou formato gravado sem so_instagram: true (até em id legado); item que diverge do episódio
+     (familia/so_instagram são COPIADOS dele) ou que afrouxa episódio só-do-IG; lista legada adulterada. posts.json
+     não tinha portão aqui: passa pela mesma regra (sem mudar os passos do publish.yml).
 Os 4 FORMATOS NOVOS de vídeo (regra_reels.FORMATOS_NOVOS: qual_dos_dois, mito_na_prova, camera_lenta, chama_o_var —
 Rafael, 24-26/10/2026) têm as MESMAS exigências do COMO FUNCIONA: cena com módulo, roteiro de 50-95 palavras
 terminando na CTA de envio, `tela`, vídeo + irmão amarrados ao texto, legenda gerada do episódio, voz de IA declarada.
@@ -177,11 +184,25 @@ def cta_ok(cta):
 
 
 # ------------------------------------------------------------------ checagens
-def checar_episodio(ep):
-    p = []
+def _distribuicao_do_episodio(ep, legado):
+    """Marcador só-Instagram do episódio (distribuicao.problemas_marcador). Lista legada ilegível = reprova."""
+    import distribuicao as D
+    if legado is None:
+        try:
+            legado = D.carregar_legado()
+        except D.LegadoInvalido as e:
+            return [f"distribuição (episódio): {e}"]
+    return [f"distribuição (episódio): {x}" for x in D.problemas_marcador(ep, ep.get("id") not in legado)]
+
+
+def checar_episodio(ep, legado=None):
+    """`legado`: distribuicao.Legado (None = lê distribuicao_legado.json; o render chama assim e recusa episódio NOVO
+    sem so_instagram antes do 1º quadro)."""
+    # trava só-Instagram PRIMEIRO: vale até para formato que este portão ainda não conhece (ex.: gravado)
+    p = _distribuicao_do_episodio(ep, legado)
     f = ep.get("formato")
     if f not in FORMATOS:
-        return [f"formato inválido {f!r}"]
+        return p + [f"formato inválido {f!r}"]
     for campo in ("id", "serie", "familia", "cta", "legenda"):
         if not ep.get(campo):
             p.append(f"falta {campo}")
@@ -246,23 +267,43 @@ def _existe_disco(rel):
     return os.path.exists(os.path.join(ROOT, rel.replace("/", os.sep)))
 
 
-def checar_fila(eps, reels, ler_sidecar=_ler_sidecar_disco, existe=_existe_disco, publicados=frozenset()):
+def checar_fila(eps, reels, ler_sidecar=_ler_sidecar_disco, existe=_existe_disco, publicados=frozenset(),
+                legado=None, fontes=None):
     """`publicados`: ids já no ar (state/published.json). Para eles NÃO se cobra o hash do motor: o vídeo
     publicado não muda, e re-renderizar trocaria o sha256 do mp4 que as stories aprovadas fixam
     (checar_stories reprovaria as stories do reel). O resto vale igual, porque nada daquilo depende do motor:
     vídeo/irmão existem e são os do episódio, legenda e `scenes` = as do episódio (o portão CFM e as stories
     leem isso), hash do EPISÓDIO (texto de episódio publicado não se edita por baixo do vídeo no ar: o remédio
-    é reverter o texto, não re-renderizar), texto desenhado registrado e dentro do episódio, voz de IA."""
+    é reverter o texto, não re-renderizar), texto desenhado registrado e dentro do episódio, voz de IA.
+    `legado` (distribuicao.Legado; None = lê distribuicao_legado.json): trava só-Instagram — só id LEGADO sem
+    formato pula este portão como lâmina antiga, e todo item passa pela regra de distribuição (item 6 do cabeçalho).
+    `fontes` ({id: episódio} de TODAS as séries; None = só `eps`): o item é conferido contra o episódio de mesmo id
+    em QUALQUER série — a fila não afrouxa episódio só-do-Instagram de outra série (outros motores leem reels.json)."""
+    import distribuicao as D
     import legenda
     p = []
+    if legado is None:
+        try:
+            legado = D.carregar_legado()
+        except D.LegadoInvalido as e:
+            p.append(f"distribuição (fila): {e}")
+            legado = D.LEGADO_VAZIO                   # lista ilegível: todo id é cobrado como novo (falha fechado)
     por_id = {e["id"]: e for e in eps}
+    fontes = fontes or {}
     ids = [it.get("id") for it in reels]
     for d in sorted({i for i in ids if ids.count(i) > 1}):
         p.append(f"{d}: id repetido na fila ({ids.count(d)}x) — a agenda mostraria peça que não sai")
     for it in reels:
         f = it.get("formato"); iid = it.get("id")
+        # trava só-Instagram ANTES de qualquer `continue`: vale para lâmina, formato desconhecido (gravado) e formato novo
+        p += [f"{iid}: distribuição (fila): {x}"
+              for x in D.problemas_item(it, por_id.get(iid) or fontes.get(iid), legado, exige_formato=False)]
         if not f and iid not in por_id:
-            continue                                  # lâmina antiga: fora deste portão
+            if iid in legado:
+                continue                              # lâmina antiga (id LEGADO congelado): fora deste portão
+            p.append(f"{iid}: id NOVO sem `formato` na fila — o pulo de lâmina antiga vale só para id legado "
+                     f"(distribuicao_legado.json); peça nova entra com formato e so_instagram explícitos")
+            continue
         if f and f not in FORMATOS:
             p.append(f"{iid}: formato {f!r} desconhecido"); continue
         ep = por_id.get(iid)
@@ -285,8 +326,10 @@ def checar_fila(eps, reels, ler_sidecar=_ler_sidecar_disco, existe=_existe_disco
             try:
                 if cap != legenda_de(ep):
                     p.append(f"{iid}: legenda da fila diverge da gerada do episódio aprovado — refaça com animado.anexar")
-            except ValueError as x:
-                p.append(f"{iid}: a legenda do episódio não normaliza ({x})")
+            except (ValueError, KeyError) as x:
+                # KeyError (09/12/2026): familia sem menção em legenda.MENCOES (ex.: 'regenerativa') derrubava o portão
+                # com traceback em vez de reprovar com motivo
+                p.append(f"{iid}: a legenda do episódio não normaliza ({type(x).__name__}: {x})")
         if it.get("voz_ia") is not True or "voz digital (ia)" not in cap.lower():
             p.append(f"{iid}: declaração de IA incompleta (exige voz_ia: true, que liga o rótulo da Meta, E a "
                      f"linha 'voz digital (IA)' na legenda)")
@@ -330,31 +373,54 @@ def checar_declaracao_ia(reels, publicados):
     return p
 
 
-def conferir(eps=None, reels=None, verbose=True, publicados=None, forcar="", **kw):
-    """`forcar`: id que ESTE run publica por FORCE_ID — nunca fica congelado (ver item 4 do cabeçalho)."""
+def conferir(eps=None, reels=None, verbose=True, publicados=None, forcar="", posts=None, fontes=None, legado=None,
+             arq_legado=None, **kw):
+    """`forcar`: id que ESTE run publica por FORCE_ID — nunca fica congelado (ver item 4 do cabeçalho).
+    Trava só-Instagram (item 6): `posts` (posts.json), `fontes` ({id: episódio} de TODOS os episodios*.py, via
+    checar_aprovacoes.carregar_fontes) e `legado` (distribuicao_legado.json; `arq_legado` troca o arquivo) são
+    injetáveis para o auto-teste; por padrão vêm do disco."""
+    import distribuicao as D
     if eps is None:
         from episodios_entretenimento import EPISODIOS_ENTRETENIMENTO as eps
     if reels is None:
         reels = json.load(open(os.path.join(ROOT, "reels.json"), encoding="utf-8-sig"))
     probs = []
+    if legado is None:
+        try:
+            legado = D.carregar_legado(arq_legado)
+        except D.LegadoInvalido as e:
+            probs.append(f"distribuição: {e}")
+            legado = D.LEGADO_VAZIO                   # lista ilegível: todo id é cobrado como novo (falha fechado)
     if not eps:
         probs.append("universo VAZIO: nenhum episódio — vazio não é aprovação")
     ids = [e.get("id") for e in eps]
     if len(ids) != len(set(ids)):
         probs.append("id de episódio duplicado")
     for e in eps:
-        probs += [f"{e.get('id')}: {x}" for x in checar_episodio(e)]
+        probs += [f"{e.get('id')}: {x}" for x in checar_episodio(e, legado=legado)]
+    if posts is None:
+        posts = json.load(open(os.path.join(ROOT, "posts.json"), encoding="utf-8-sig"))
+    if fontes is None:
+        from checar_aprovacoes import carregar_fontes
+        fontes, _dup, erros = carregar_fontes(ROOT)
+        probs += [f"distribuição: fonte de episódio não importou ({x}) — o marcador dela não pôde ser conferido"
+                  for x in erros]
+    # episódio de OUTRA série (episodios_pos_op, alongamento…): os de `eps` já passaram pelo checar_episodio
+    probs += D.checar_episodios({k: v for k, v in fontes.items() if k not in set(ids)}, legado)
     if publicados is None:
         publicados = {e["id"] for e in json.load(open(os.path.join(ROOT, "state", "published.json"),
                                                       encoding="utf-8"))["published"]}
     forcar = (forcar or "").strip()
     if forcar and not forcar.startswith("story:"):          # "story:<id>" publica story, não reel: nada a descongelar
         publicados = set(publicados) - {forcar}
-    probs += checar_fila(eps, reels, publicados=publicados, **kw)
+    probs += checar_fila(eps, reels, publicados=publicados, legado=legado, fontes=fontes, **kw)
+    probs += D.checar_posts(posts, fontes, legado)
     probs += checar_declaracao_ia(reels, publicados)
     if verbose:
         novos = [r for r in reels if r.get("formato") or r.get("id") in set(ids)]
-        print(f"episódios: {len(eps)} | na fila da geração nova: {len(novos)} | problemas: {len(probs)}")
+        n_novos = sum(1 for x in list(reels) + list(posts) if x.get("id") not in legado)
+        print(f"episódios: {len(eps)} | na fila da geração nova: {len(novos)} | distribuição: {n_novos} id(s) "
+              f"novo(s) em reels+posts, {len(legado)} id(s) legado(s) congelado(s) | problemas: {len(probs)}")
         for x in probs:
             print("  -", x)
     return probs
@@ -362,9 +428,10 @@ def conferir(eps=None, reels=None, verbose=True, publicados=None, forcar="", **k
 
 # ------------------------------------------------------------------ auto-teste
 def _entrada_valida(ep):
-    """Entrada exatamente como o animado.anexar monta (sem medir mp4)."""
+    """Entrada exatamente como o animado.anexar monta (sem medir mp4): familia/so_instagram COPIADOS do episódio."""
+    import distribuicao as D
     return {"id": ep["id"], "video": video_de(ep), "caption": legenda_de(ep), "formato": ep["formato"],
-            "serie": ep["serie"], "dur": 30.0, "voz_ia": True, "scenes": cenas_de(ep)}
+            "serie": ep["serie"], **D.marcador_do_episodio(ep), "dur": 30.0, "voz_ia": True, "scenes": cenas_de(ep)}
 
 
 def _sidecar_valido(ep):
@@ -407,27 +474,38 @@ def _render_despacha(ep):
 
 
 def auto_teste():
+    import shutil
+    import tempfile
+    import distribuicao as D
     from episodios_entretenimento import EPISODIOS_ENTRETENIMENTO as reais
     reels = json.load(open(os.path.join(ROOT, "reels.json"), encoding="utf-8-sig"))
+    posts_reais = json.load(open(os.path.join(ROOT, "posts.json"), encoding="utf-8-sig"))
     # lâminas sintéticas (a fila real pode estar em edição): uma narrada e declarada, uma muda
     antigas = [{"id": "t_lam_ia", "caption": "x\n\nNarração com voz digital (IA).", "voz_ia": True},
                {"id": "t_lam_muda", "caption": "x", "voz_ia": False}]
     conv = next(e for e in reais if e["formato"] == "conversa")
     cf = next(e for e in reais if e["formato"] == "como_funciona")
     # um episódio sintético de CADA formato novo (cópia de um COMO FUNCIONA real com o formato trocado): o portão tem
-    # de aceitá-los com as mesmas exigências — e recusar o mesmo que recusa no COMO FUNCIONA (controles abaixo)
-    novos = [dict(copy.deepcopy(cf), id=f"t_{f}", formato=f) for f in regra_reels.FORMATOS_NOVOS]
+    # de aceitá-los com as mesmas exigências — e recusar o mesmo que recusa no COMO FUNCIONA (controles abaixo).
+    # São ids NOVOS (fora da lista congelada): declaram so_instagram, como todo episódio novo (trava 09/12/2026).
+    novos = [dict(copy.deepcopy(cf), id=f"t_{f}", formato=f, so_instagram=False) for f in regra_reels.FORMATOS_NOVOS]
     base = list(reais) + novos
     nv = novos[0]
     validas = [_entrada_valida(conv), _entrada_valida(cf)] + [_entrada_valida(e) for e in novos]
     sidecars = {sidecar_de(e): _sidecar_valido(e) for e in [conv, cf] + novos}
     k_nv = 2                                       # posição da entrada de `nv` em `validas`
+    # lista congelada REAL (inválida = o auto-teste cai aqui, alto) + as lâminas sintéticas, que fazem papel de legado
+    real = D.carregar_legado()
+    leg_t = D.Legado(reels=real.reels | {"t_lam_ia", "t_lam_muda", "t_lam_velha", "t_l"}, posts=real.posts,
+                     episodios=real.episodios, lote_legado_pre_gate=real.lote_legado_pre_gate)
 
-    def rodar(eps=base, fila=None, side=None, existe=lambda rel: True, lam=None, publicados=frozenset(), forcar=""):
+    def rodar(eps=base, fila=None, side=None, existe=lambda rel: True, lam=None, publicados=frozenset(), forcar="",
+              posts=(), fontes=None, legado=leg_t, arq_legado=None):
         side = sidecars if side is None else side
         return conferir(eps, (antigas if lam is None else lam) + (validas if fila is None else fila), verbose=False,
                         ler_sidecar=lambda rel: copy.deepcopy(side.get(rel)), existe=existe, publicados=set(publicados),
-                        forcar=forcar)
+                        forcar=forcar, posts=list(posts), fontes={} if fontes is None else fontes, legado=legado,
+                        arq_legado=arq_legado)
 
     def side_mut_ep(fn, ep):
         s = copy.deepcopy(sidecars); fn(s[sidecar_de(ep)]); return s
@@ -549,14 +627,85 @@ def auto_teste():
         ("formato novo: vídeo renderizado de outro texto", 'OUTRO texto', dict(side=side_mut(lambda s: s.__setitem__("hash_episodio", "sha256:0"), ep=nv))),
         ("formato novo: texto de tela fora do episódio", 'fora do episódio', dict(side=side_mut(lambda s: s["textos_tela"].append("DIA 40"), ep=nv))),
     ]
-    for nome, chave, kw in casos:
-        # cada controle tem de disparar A SUA checagem (mensagem com `chave`), não "algum problema":
-        # senão uma checagem morta passa escondida atrás de outra que dispara junto
-        pr = rodar(**kw)
-        acertou = any(chave in x for x in pr)
-        print(f"[{'ok' if acertou else 'FALHOU'}] positivo: {nome} -> {len(pr)} problema(s)"
-              f"{'' if acertou else ' — CHECAGEM MORTA (esperava ' + repr(chave) + ')'}")
-        ok &= acertou
+    # TRAVA SÓ-INSTAGRAM (09/12/2026, distribuicao.py): cada controle exige a mensagem DA trava (a regra de família e o
+    # formato desconhecido disparam junto em alguns — a `chave` garante que a checagem nova não está morta atrás deles)
+    tmp_leg = tempfile.mkdtemp(prefix="legado_adulterado_")
+    leg_obj = json.load(open(D.ARQ_LEGADO, encoding="utf-8"))
+    leg_obj["reels"] = sorted(set(leg_obj["reels"]) | {"t_id_contrabandeado"})
+    arq_adult = os.path.join(tmp_leg, "distribuicao_legado.json")
+    with open(arq_adult, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(leg_obj, ensure_ascii=False, indent=1) + "\n")
+    post_novo = {"id": "t_post_novo", "formato": "carrossel", "so_instagram": False, "images": ["images/x.jpg"],
+                 "caption": "x"}
+    casos += [
+        ("só-IG: lâmina NOVA (fora da lista congelada) sem formato", "id NOVO sem `formato` na fila",
+         dict(lam=antigas + [{"id": "t_lam_nova", "caption": "x", "voz_ia": False}])),
+        ("só-IG: entrada NOVA sem so_instagram", "distribuição (fila): id NOVO sem `so_instagram`",
+         dict(fila=fila_mut(lambda it: it.pop("so_instagram"), k=k_nv))),
+        ("só-IG: so_instagram não booleano na fila ('false' em texto)", "distribuição (fila): so_instagram tem de ser booleano",
+         dict(fila=fila_mut(lambda it: it.__setitem__("so_instagram", "false"), k=k_nv))),
+        ("só-IG: episódio NOVO sem so_instagram", "distribuição (episódio): id NOVO sem `so_instagram`",
+         dict(eps=ep_nv(lambda x: x.pop("so_instagram")))),
+        ("só-IG: episódio NOVO regenerativa com so_instagram false",
+         "distribuição (episódio): familia 'regenerativa' exige so_instagram: true",
+         dict(eps=ep_nv(lambda x: x.__setitem__("familia", "regenerativa")))),
+        ("só-IG: entrada com formato gravado (rosto) sem so_instagram true",
+         "distribuição (fila): formato 'gravado' exige so_instagram: true",
+         dict(fila=fila_mut(lambda it: it.__setitem__("formato", "gravado"), k=k_nv))),
+        ("só-IG: lâmina LEGADA virada gravado sem so_instagram true (vale até para legado)",
+         "distribuição (fila): formato 'gravado' exige",
+         dict(lam=antigas + [{"id": "t_l", "caption": "x", "voz_ia": False, "formato": "gravado"}])),
+        ("só-IG: episódio só-do-IG e a fila não diz so_instagram: true", "não afrouxa o episódio",
+         dict(eps=ep_nv(lambda x: x.__setitem__("so_instagram", True)))),
+        ("só-IG: so_instagram da fila diverge do episódio", "so_instagram da fila (True) diverge do episódio (False)",
+         dict(fila=fila_mut(lambda it: it.__setitem__("so_instagram", True), k=k_nv))),
+        ("só-IG: entrada NOVA sem familia (o escritor copia do episódio)", "familia da fila ('(ausente)')",
+         dict(fila=fila_mut(lambda it: it.pop("familia"), k=k_nv))),
+        ("só-IG: post NOVO sem so_instagram", "t_post_novo (posts.json): id NOVO sem `so_instagram`",
+         dict(posts=[{k: v for k, v in post_novo.items() if k != "so_instagram"}])),
+        ("só-IG: post NOVO sem formato", "t_post_novo (posts.json): id NOVO sem `formato`",
+         dict(posts=[{k: v for k, v in post_novo.items() if k != "formato"}])),
+        ("só-IG: post NOVO regenerativa com so_instagram false",
+         "t_post_novo (posts.json): familia 'regenerativa' exige so_instagram: true",
+         dict(posts=[dict(post_novo, familia="regenerativa")])),
+        ("só-IG: post LEGADO virado gravado sem so_instagram true", "(posts.json): formato 'gravado' exige",
+         dict(posts=[dict(posts_reais[0], formato="gravado")])),
+        ("só-IG: episódio NOVO de OUTRA série (fontes) sem so_instagram",
+         "t_ep_outra_serie (episódio): id NOVO sem `so_instagram`",
+         dict(fontes={"t_ep_outra_serie": {"id": "t_ep_outra_serie", "titulo": "x"}})),
+        ("só-IG: lista legada ADULTERADA (um id a mais, sha256 não confere com o código)", "ADULTERADO",
+         dict(legado=None, arq_legado=arq_adult)),
+    ]
+    ep_true = ep_nv(lambda x: x.__setitem__("so_instagram", True))
+    nv_true = next(x for x in ep_true if x["id"] == nv["id"])
+    negativos = [
+        ("só-IG: entrada NOVA so_instagram true copiada do episódio (true) passa",
+         dict(eps=ep_true, fila=fila_mut(lambda it: it.__setitem__("so_instagram", True), k=k_nv),
+              side=dict(sidecars, **{sidecar_de(nv_true): _sidecar_valido(nv_true)}))),
+        ("só-IG: post NOVO completo (formato + so_instagram false) passa", dict(posts=[post_novo])),
+        ("só-IG: post NOVO regenerativa com so_instagram true passa",
+         dict(posts=[dict(post_novo, familia="regenerativa", so_instagram=True)])),
+        ("só-IG: posts.json REAL (legado congelado) passa", dict(posts=posts_reais)),
+        ("só-IG: episódio NOVO de outra série com so_instagram false passa",
+         dict(fontes={"t_ep_ok": {"id": "t_ep_ok", "so_instagram": False}})),
+        ("só-IG: a lista congelada REAL do repo confere (sha256 = o do código) e a fila válida passa",
+         dict(legado=None, lam=[])),
+    ]
+    try:
+        for nome, chave, kw in casos:
+            # cada controle tem de disparar A SUA checagem (mensagem com `chave`), não "algum problema":
+            # senão uma checagem morta passa escondida atrás de outra que dispara junto
+            pr = rodar(**kw)
+            acertou = any(chave in x for x in pr)
+            print(f"[{'ok' if acertou else 'FALHOU'}] positivo: {nome} -> {len(pr)} problema(s)"
+                  f"{'' if acertou else ' — CHECAGEM MORTA (esperava ' + repr(chave) + ')'}")
+            ok &= acertou
+        for nome, kw in negativos:
+            pr = rodar(**kw)
+            print(f"[{'ok' if not pr else 'FALHOU'}] negativo: {nome} ({pr[:2]})")
+            ok &= not pr
+    finally:
+        shutil.rmtree(tmp_leg, ignore_errors=True)
     print("AUTO-TESTE:", "PASSOU" if ok else "REPROVOU — não confiar no portão")
     return 0 if ok else 1
 

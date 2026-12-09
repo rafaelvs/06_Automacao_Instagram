@@ -14,6 +14,11 @@ Base da decisão: na data, os 34 episódios davam 0 VIOLACAO (só 4 REVISAR por 
 Bloqueios (FAIL, exit 1):
   - VIOLACAO de CFM em title / title_alt / description / tags (cfm_guardrails via checar_cfm)
   - Episódio com score SEO < 80 (mesmas regras e pesos de _lint_seo.py --strict)
+  - TRAVA SÓ-INSTAGRAM (09/12/2026; decisão do Dr. de 08/12, p1796784743445: regenerativa e rosto gravado só no
+    Instagram): peça só-do-IG em QUALQUER série que este caminho lê — os episódios de SERIES_YOUTUBE
+    (episodios_pos_op, episodios_alongamento, episodios_teste_curto), todo seo_*.json (seo_episodios,
+    seo_alongamento, seo_teste_curto…) e todo irmão reels/_yt_*.json — e id NOVO (fora de distribuicao_legado.json)
+    sem episódio ou sem so_instagram explícito. Vale para TODAS as séries, independentemente do filtro de ids.
 Avisos (não bloqueiam): REVISAR do CFM; episódios com score 80–99.
 
 Rodar:  python gate_youtube.py                    (todos os 34)
@@ -23,6 +28,8 @@ Rodar:  python gate_youtube.py                    (todos os 34)
 Quando rodar: ANTES de colar metadados no YouTube Studio — inclusive ao editar vídeo já no ar.
 O upload em si é MANUAL, por decisão registrada em docs/05_YOUTUBE.md.
 """
+import glob
+import importlib
 import json
 import os
 import sys
@@ -32,6 +39,91 @@ import _lint_seo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 JSON_PATH = os.path.join(ROOT, "seo_episodios.json")
+# séries de episódios que o caminho do YouTube lê (pos-op = seo_episodios.json; alongamento = seo_alongamento.json;
+# teste curto = seo_teste_curto.json). Módulo que some daqui REPROVA: a trava não fica cega em silêncio.
+SERIES_YOUTUBE = ("episodios_pos_op", "episodios_alongamento", "episodios_teste_curto")
+
+
+def ids_das_series(series=SERIES_YOUTUBE):
+    """({id: módulo}, problemas) dos episódios das séries do YouTube (listas de dicts com 'id' no módulo)."""
+    ids, probs = {}, []
+    if ROOT not in sys.path:
+        sys.path.insert(0, ROOT)
+    for nome in series:
+        try:
+            mod = importlib.import_module(nome)
+        except Exception as e:                     # noqa: BLE001 — fonte que não importa = série cega = reprova
+            probs.append(f"série {nome}.py não importou ({type(e).__name__}: {e}) — a trava só-Instagram ficaria cega")
+            continue
+        n = 0
+        for valor in vars(mod).values():
+            if isinstance(valor, list) and valor and all(isinstance(x, dict) and "id" in x for x in valor):
+                for ep in valor:
+                    ids.setdefault(ep["id"], f"{nome}.py"); n += 1
+        if not n:
+            probs.append(f"série {nome}.py sem nenhum episódio — a trava só-Instagram ficaria cega")
+    return ids, probs
+
+
+def checar_distribuicao(raiz=None, fontes=None, legado=None, ids_series=None):
+    """[3/3] TRAVA SÓ-INSTAGRAM: (problemas, n_pecas). Peça presa ao Instagram (so_instagram true, familia
+    regenerativa, formato gravado — no episódio, no metadado seo_*.json ou no irmão _yt_) não vai ao YouTube; id NOVO
+    sem episódio ou sem so_instagram explícito também não (não declarar não é poder sair). Independe do filtro."""
+    import distribuicao as D
+    raiz = raiz or ROOT
+    probs = []
+    if legado is None:
+        try:
+            legado = D.carregar_legado()
+        except D.LegadoInvalido as e:
+            probs.append(f"DISTRIBUIÇÃO: {e}")
+            legado = D.LEGADO_VAZIO                 # lista ilegível: todo id é cobrado como novo (falha fechado)
+    if fontes is None:
+        from checar_aprovacoes import carregar_fontes
+        fontes, _dup, erros = carregar_fontes(raiz)
+        probs += [f"fonte de episódio não importou ({x}) — o marcador dela não pôde ser conferido" for x in erros]
+    if ids_series is None:
+        ids_series, p_series = ids_das_series()
+        probs += p_series
+    pecas = {}                                      # id -> [(origem, dict extra | None)]
+    for iid, origem in ids_series.items():
+        pecas.setdefault(iid, []).append((origem, None))
+    for caminho in sorted(glob.glob(os.path.join(raiz, "seo_*.json"))):
+        nome = os.path.basename(caminho)
+        try:
+            with open(caminho, encoding="utf-8-sig") as f:
+                dados = json.load(f)
+        except (OSError, ValueError) as e:
+            probs.append(f"{nome} ilegível ({e}) — a trava só-Instagram não conseguiu ler a série")
+            continue
+        if isinstance(dados, dict):
+            entradas = list(dados.items())
+        elif isinstance(dados, list):
+            entradas = [(e.get("id") if isinstance(e, dict) else None, e) for e in dados]
+        else:
+            probs.append(f"{nome} com formato inesperado — a trava só-Instagram não conseguiu ler a série")
+            continue
+        for iid, ent in entradas:
+            if not (isinstance(iid, str) and iid):
+                probs.append(f"{nome}: entrada sem id legível — não dá para provar que pode sair do Instagram")
+                continue
+            pecas.setdefault(iid, []).append((nome, ent if isinstance(ent, dict) else None))
+    for caminho in sorted(glob.glob(os.path.join(raiz, "reels", "_yt_*.json"))):
+        nome = "reels/" + os.path.basename(caminho)
+        try:
+            with open(caminho, encoding="utf-8-sig") as f:
+                sc = json.load(f)
+        except (OSError, ValueError) as e:
+            probs.append(f"{nome} ilegível ({e}) — a trava só-Instagram não conseguiu ler o irmão do vídeo")
+            continue
+        iid = sc.get("id") if isinstance(sc, dict) else None
+        pecas.setdefault(iid or os.path.basename(caminho)[4:-5], []).append((nome, sc if isinstance(sc, dict) else None))
+    for iid in sorted(pecas):
+        origens = pecas[iid]
+        motivo = D.motivo_fora_do_instagram(iid, fontes.get(iid), legado, extras=[d for _, d in origens if d])
+        if motivo:
+            probs.append(f"{iid} [{', '.join(sorted({o for o, _ in origens}))}]: {motivo}")
+    return probs, len(pecas)
 
 
 def main():
@@ -52,10 +144,10 @@ def main():
         print(">>> FAIL — nenhum episodio para auditar.")
         sys.exit(1)
 
-    # ── [1/2] CFM sobre os metadados publicos — AQUI E BLOQUEANTE ────────────────────────────
+    # ── [1/3] CFM sobre os metadados publicos — AQUI E BLOQUEANTE ────────────────────────────
     # Reusa a MESMA funcao que o gate do IG chama como advisory; a diferenca esta no que fazemos
     # com o resultado (aqui VIOLACAO entra em 'bloqueios' e derruba o exit).
-    print("=== [1/2] CFM dos metadados publicos (BLOQUEANTE aqui) ===")
+    print("=== [1/3] CFM dos metadados publicos (BLOQUEANTE aqui) ===")
     violacoes, revisar = checar_cfm.auditar_seo_youtube()
     # a funcao compartilhada se anuncia como "(advisory)" — verdade no gate do IG, nao aqui.
     print("   ^ o '(advisory)' acima e da funcao compartilhada; NESTE gate VIOLACAO bloqueia.")
@@ -69,8 +161,8 @@ def main():
     for origem, _id, _sev, regra, det in revisar[:40]:
         print(f"   [revisar ] {origem:16s} {str(_id):26s} {regra}: {det}")
 
-    # ── [2/2] Qualidade SEO — reprovado (<80) BLOQUEIA ───────────────────────────────────────
-    print("\n=== [2/2] Qualidade SEO (score < 80 bloqueia) ===")
+    # ── [2/3] Qualidade SEO — reprovado (<80) BLOQUEIA ───────────────────────────────────────
+    print("\n=== [2/3] Qualidade SEO (score < 80 bloqueia) ===")
     reprovados = []
     com_aviso = 0
     n_isentos = 0
@@ -93,11 +185,18 @@ def main():
     print(f"auditados: {len(dados)} | reprovados (<80): {len(reprovados)} | com aviso (80-99): {com_aviso}"
           f" | isentos de TITLE_LEN_MIN: {n_isentos}")
 
-    bloqueios = len(violacoes) + len(reprovados)
+    # ── [3/3] Trava só-Instagram — peça só do IG em QUALQUER série do YouTube BLOQUEIA ─────────
+    print("\n=== [3/3] Trava só-Instagram (todas as séries, independe do filtro) ===")
+    so_ig, n_pecas = checar_distribuicao()
+    print(f"peças do caminho YouTube conferidas: {n_pecas} | presas ao Instagram ou sem prova: {len(so_ig)}")
+    for x in so_ig:
+        print(f"   [SO-IG] {x}")
+
+    bloqueios = len(violacoes) + len(reprovados) + len(so_ig)
     avisos = len(revisar) + com_aviso
 
     print("\n################ RESULTADO ################")
-    print(f"BLOQUEIOS (VIOLACAO CFM + SEO < 80): {bloqueios}")
+    print(f"BLOQUEIOS (VIOLACAO CFM + SEO < 80 + SÓ-INSTAGRAM): {bloqueios}")
     print(f"avisos (REVISAR CFM + SEO 80-99, nao bloqueiam): {avisos}")
     if bloqueios == 0:
         print(">>> PASS — metadados liberados para publicar/editar no YouTube.")

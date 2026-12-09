@@ -47,7 +47,9 @@ USO
   Universo padrão: ids de reels.json AINDA NÃO publicados (state_published.json);
   --tudo verifica a biblioteca inteira. --isentar-lote <NOME> (repetível) tira do universo
   os ids do lote nomeado (escopo "id novo": LEGADO-PRE-GATE isento até ratificação) —
-  a isenção é impressa e lote inexistente REPROVA (v1.5/M2).
+  a isenção é impressa e lote inexistente REPROVA (v1.5/M2). O lote LEGADO-PRE-GATE está
+  CONGELADO em distribuicao_legado.json (trava só-Instagram, 09/12/2026; sha256 fixado em
+  distribuicao.py): id novo posto nele REPROVA e não é isentado (auto-teste T12/T13).
 
 PLANO DE INTEGRAÇÃO (apenas descrito — o motor NÃO foi tocado nesta rodada)
   Onde os arquivos moram: raiz do repo de produção do motor Instagram, ao lado de
@@ -179,12 +181,27 @@ def indice_aprovados(registro):
     return indice, problemas
 
 
+def ids_congelados_do_lote_legado():
+    """(ids, problema|None) do lote LEGADO-PRE-GATE congelado em distribuicao_legado.json (trava só-Instagram,
+    09/12/2026). Lista ilegível/adulterada = conjunto VAZIO + problema: nada é isentado (falha fechado)."""
+    import distribuicao
+    try:
+        return distribuicao.carregar_legado().lote_legado_pre_gate, None
+    except distribuicao.LegadoInvalido as e:
+        return frozenset(), (f"--isentar-lote '{distribuicao.LOTE_LEGADO_PRE_GATE}': lista congelada inválida, "
+                             f"nenhum id isentado — {e}")
+
+
 def ids_isentos(registro, nomes_isentar):
     """(set de ids isentos, problemas, avisos) para --isentar-lote (v1.5/M2, escopo do gate).
 
     Isenta do universo os ids dos lotes NOMEADOS (ex.: LEGADO-PRE-GATE até a ratificação
     do Rafael) — isenção sempre DECLARADA na linha de comando e impressa, nunca embutida.
-    Lote nomeado que não existe no registro é PROBLEMA (isenção fantasma = furo do gate)."""
+    Lote nomeado que não existe no registro é PROBLEMA (isenção fantasma = furo do gate).
+    Trava só-Instagram (09/12/2026): o lote LEGADO-PRE-GATE está CONGELADO em distribuicao_legado.json (sha256 fixado
+    em distribuicao.py) — id que não estava nele no commit da trava NÃO é isentado e REPROVA: a isenção não cresce
+    sem mudar código."""
+    from distribuicao import LOTE_LEGADO_PRE_GATE
     isentos, problemas, avisos = set(), [], []
     por_nome = {l.get("lote"): l for l in registro.get("lotes", [])}
     for nome in nomes_isentar:
@@ -194,6 +211,15 @@ def ids_isentos(registro, nomes_isentar):
                              "isenção de lote fantasma seria furo silencioso do gate")
             continue
         ids_l = {e.get("id") for e in lote.get("episodios", []) if e.get("id")}
+        if nome == LOTE_LEGADO_PRE_GATE:
+            congelados, prob = ids_congelados_do_lote_legado()
+            if prob:
+                problemas.append(prob)
+            novos = sorted(ids_l - congelados)
+            if novos:
+                problemas.append(f"--isentar-lote '{nome}': {len(novos)} id(s) NOVO(S) num lote CONGELADO "
+                                 "(distribuicao_legado.json) — não são isentados:\n    " + "\n    ".join(novos))
+            ids_l &= congelados
         isentos |= ids_l
         avisos.append(f"[isento] lote '{nome}' (status {lote.get('status', '?')}): "
                       f"{len(ids_l)} id(s) fora do universo até ratificação (isenção por flag)")
@@ -420,6 +446,21 @@ def auto_teste():
             {"lote": "T-SEM-AUTOR", "status": "aprovado",
              "episodios": [{"id": "ep_ok", "hash_roteiro": hash_ok}]}]))
         reg_com_legado = escreve("reg_com_legado.json", registro([lote_ok, lote_legado]))
+        # trava só-Instagram (09/12/2026): o lote LEGADO-PRE-GATE está congelado em distribuicao_legado.json.
+        # Um id REAL do lote congelado (lista inválida = LegadoInvalido aqui = auto-teste cai alto, sem prova).
+        import distribuicao
+        congelado = min(distribuicao.carregar_legado().lote_legado_pre_gate)
+        nome_pre_gate = distribuicao.LOTE_LEGADO_PRE_GATE
+        fila_pre_gate = escreve("fila_pre_gate.json", [{"id": "ep_ok"}, {"id": congelado}])
+        reg_pre_gate_ok = escreve("reg_pre_gate_ok.json", registro([lote_ok, {
+            "lote": nome_pre_gate, "status": "pendente_ratificacao",
+            "episodios": [{"id": congelado, "hash_roteiro": None}]}]))
+        # o id contrabandeado NÃO está na fila: sem a trava ele seria isentado em silêncio e o check passaria
+        # (não é órfão) — só o congelamento do lote o reprova
+        reg_pre_gate_novo = escreve("reg_pre_gate_novo.json", registro([lote_ok, {
+            "lote": nome_pre_gate, "status": "pendente_ratificacao",
+            "episodios": [{"id": congelado, "hash_roteiro": None},
+                          {"id": "teste_id_novo_no_lote_congelado", "hash_roteiro": None}]}]))
 
         base = ["--fontes", fontes, "--aprovacoes"]
 
@@ -444,6 +485,10 @@ def auto_teste():
             ("T11 controle POSITIVO (v1.5/M2): --isentar-lote de lote INEXISTENTE reprova",
              ["--fila", fila_ok] + base + [reg_ok,
               "--isentar-lote", "T-FANTASMA"], EXIT_REPROVADO, "T-FANTASMA"),
+            ("T12 controle POSITIVO (trava só-Instagram, 09/12/2026): id NOVO posto no lote congelado "
+             "LEGADO-PRE-GATE reprova (a isenção não cresce sem mudar código)",
+             ["--fila", fila_pre_gate] + base + [reg_pre_gate_novo,
+              "--isentar-lote", nome_pre_gate], EXIT_REPROVADO, "teste_id_novo_no_lote_congelado"),
             ("T5 controle NEGATIVO: fila toda aprovada TEM de passar",
              ["--fila", fila_ok] + base + [reg_ok], EXIT_OK, None),
             ("T6 controle NEGATIVO segue válido: aprovação extra fora da fila não atrapalha",
@@ -451,6 +496,9 @@ def auto_teste():
             ("T10 controle NEGATIVO (v1.5/M2): legado isentado por flag passa até ratificação",
              ["--fila", fila_legado] + base + [reg_com_legado,
               "--isentar-lote", "T-LEGADO"], EXIT_OK, None),
+            ("T13 controle NEGATIVO (trava só-Instagram): LEGADO-PRE-GATE só com ids congelados isenta e passa",
+             ["--fila", fila_pre_gate] + base + [reg_pre_gate_ok,
+              "--isentar-lote", nome_pre_gate], EXIT_OK, None),
         ]
 
         for rotulo, cli, esperado, semeado in casos:

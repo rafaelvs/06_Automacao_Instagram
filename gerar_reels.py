@@ -20,6 +20,7 @@ Conteúdo EDUCATIVO, sem prometer resultado (CFM).
 """
 import os, json, glob, shutil, subprocess
 from PIL import Image, ImageDraw, ImageFont
+import distribuicao as D
 
 W,H=1080,1920; FPS=15
 INK=(20,20,26); CREAM=(243,226,200); GOLD=(176,140,79); TXT_L=(206,198,184); MUT_L=(150,144,132)
@@ -162,12 +163,16 @@ def run():
     for i,spec in enumerate(REELS):
         rid=spec["id"]
         if rid in ids: print("pulando (existe):",rid); continue
+        # trava só-Instagram (09/12/2026, distribuicao.py): familia/so_instagram COPIADOS do episódio (spec), nunca
+        # valor padrão; id novo sem formato/so_instagram é recusado ANTES do render (o portão o reprovaria)
+        marca=D.marcador_do_episodio(spec)
+        D.exigir_item_da_fila({"id":rid,**marca},spec)
         scenes=build_scenes(spec)
         out=os.path.join(REELS_DIR,rid+".mp4")
         music=tracks[i % len(tracks)] if tracks else None
         dur=render_reel(scenes,out,music)
         lib.append({"id":rid,"video":"reels/"+rid+".mp4","caption":spec["caption"],
-                    "music":os.path.basename(music) if music else None,"dur":dur})
+                    "music":os.path.basename(music) if music else None,"dur":dur,**marca})
         made+=1; print("ok",rid,dur,"s","| trilha:",os.path.basename(music) if music else "mudo")
     json.dump(lib,open(reels_json,"w",encoding="utf-8"),ensure_ascii=False,indent=2)
     print("Biblioteca -> reels:",len(lib),"| novos:",made)

@@ -11,6 +11,10 @@ Posição (auditoria 19/10): por padrão a peça entra no FIM do bloco da geraç
 revisão do Rafael é passiva (ele olha a fila antes da data), e pôr cada peça nova na FRENTE fazia
 a peça recém-feita sair no mesmo dia, sem janela. `--depois-de <id>` encaixa logo depois de outra
 peça pendente; `--frente` põe na frente de tudo (só com motivo).
+
+Trava só-Instagram (09/12/2026, decisão do Dr. de 08/12: regenerativa e rosto gravado só no Instagram): a entrada
+COPIA `familia` e `so_instagram` do episódio (distribuicao.marcador_do_episodio, nunca valor padrão) e é recusada
+antes de tocar em disco se o portão a reprovaria (id novo sem so_instagram explícito, regenerativa/gravado sem true).
 """
 import argparse
 import json
@@ -25,9 +29,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 
-def entrada(ep):
+def entrada(ep, legado=None):
+    """Item de reels.json do episódio. Trava só-Instagram (09/12/2026, distribuicao.py): `familia` e `so_instagram`
+    são COPIADOS do episódio (nunca valor padrão) e o item passa pela regra de distribuição ANTES de tocar em
+    disco — id novo sem so_instagram explícito, ou regenerativa/gravado sem true, não entra na fila."""
     import checar_entretenimento as ce
+    import distribuicao as D
     from checar_dur import duracao_mp4
+    marca = D.marcador_do_episodio(ep)
+    D.exigir_item_da_fila({"id": ep["id"], "formato": ep["formato"], **marca}, ep, legado=legado)
     video = ce.video_de(ep)
     caminho = os.path.join(ROOT, video.replace("/", os.sep))
     if not os.path.exists(caminho):
@@ -39,7 +49,8 @@ def entrada(ep):
     if sc.get("hash_episodio") != ce.hash_episodio(ep) or sc.get("hash_motor") != ce.hash_motor(ep):
         raise SystemExit(f"ERRO: {video} foi renderizado de outro texto ou de outro motor. Re-renderize.")
     return {"id": ep["id"], "video": video, "caption": ce.legenda_de(ep), "formato": ep["formato"],
-            "serie": ep["serie"], "dur": round(duracao_mp4(caminho), 1), "voz_ia": True, "scenes": ce.cenas_de(ep)}
+            "serie": ep["serie"], **marca, "dur": round(duracao_mp4(caminho), 1), "voz_ia": True,
+            "scenes": ce.cenas_de(ep)}
 
 
 def main():

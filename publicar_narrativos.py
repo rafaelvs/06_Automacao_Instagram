@@ -3,8 +3,13 @@
 Renderiza os episódios narrativos "Pé no Chão" (30fps, SEM voz — só música) e os PREPENDA
 no reels.json, pra o robô publicar o formato novo a partir do próximo reel.
 Roda no GitHub Actions (workflow render-reel-narrativo). Base 'sem voz' p/ comparar com a falada depois.
+
+Trava só-Instagram (09/12/2026, distribuicao.py): o item copia `familia` e `so_instagram` do episódio (nunca valor
+padrão) e passa pela regra de distribuição ANTES do render — id novo sem `formato` (toda lâmina nova) ou sem
+so_instagram explícito é recusado aqui, sem render perdido e sem derrubar o publish inteiro no portão.
 """
 import os, glob, json, subprocess
+import distribuicao as D
 import render_reel as R
 from episodios_pe_no_chao import EPISODES, SIG
 
@@ -38,8 +43,10 @@ def main():
     for epi in EPISODES:
         rid="pnc_"+epi["id"]
         if rid in existing: print("pulando (existe):",rid); continue
+        marca=D.marcador_do_episodio(epi)
+        D.exigir_item_da_fila({"id":rid,**marca},epi)   # ANTES do render: falha ALTO, sem render perdido
         video,dur,music=render_ep(epi)
-        novos.append({"id":rid,"video":video,"caption":epi["caption"],"music":music,"dur":dur,"serie":"Pé no Chão"})
+        novos.append({"id":rid,"video":video,"caption":epi["caption"],"music":music,"dur":dur,"serie":"Pé no Chão",**marca})
         print("ok",rid,dur,"s |",music)
     # APPEND (nao prepend): entram no FIM da fila. O prepend fazia um disparo so
     # colocar ate 60 reels mudos no TOPO, na frente de tudo que ja estava na fila --
