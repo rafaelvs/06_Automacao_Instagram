@@ -21,7 +21,9 @@ Bloqueios (FAIL, exit 1):
     mesmo id (em qualquer episodios*.py), o metadado, o irmão e os itens de reels.json/posts.json de mesmo id:
     qualquer um preso prende. Reprova também: episódio NOVO ou legado REESCRITO (hash diferente do congelado em
     distribuicao_legado.json) sem so_instagram explícito; peça sem episódio; id com cópias de conteúdo diferente
-    (fonte ambígua, em qualquer episodios*.py). Vale para TODAS as séries, independentemente do filtro de ids.
+    (fonte ambígua, em qualquer episodios*.py) ou que só difere na caixa de outro; chave suspeita ('família',
+    'Formato', homóglifo) ou de marcador repetida. Vale para TODAS as séries, independentemente do filtro de ids. Se a
+    própria trava cair (ex.: episodios*.py que chama sys.exit no import), é BLOQUEIO.
 Avisos (não bloqueiam): REVISAR do CFM; episódios com score 80–99.
 
 Rodar:  python gate_youtube.py                    (todos os 34)
@@ -93,8 +95,7 @@ def checar_distribuicao(raiz=None, fontes=None, legado=None, ids_series=None, fi
     for caminho in sorted(glob.glob(os.path.join(raiz, "seo_*.json"))):
         nome = os.path.basename(caminho)
         try:
-            with open(caminho, encoding="utf-8-sig") as f:
-                dados = json.load(f)
+            dados = D.ler_json_estrito(caminho)            # chave de marcador repetida = ilegível (dúvida prende)
         except (OSError, ValueError) as e:
             probs.append(f"{nome} ilegível ({e}) — a trava só-Instagram não conseguiu ler a série")
             continue
@@ -113,8 +114,7 @@ def checar_distribuicao(raiz=None, fontes=None, legado=None, ids_series=None, fi
     for caminho in sorted(glob.glob(os.path.join(raiz, "reels", "_yt_*.json"))):
         nome = "reels/" + os.path.basename(caminho)
         try:
-            with open(caminho, encoding="utf-8-sig") as f:
-                sc = json.load(f)
+            sc = D.ler_json_estrito(caminho)
         except (OSError, ValueError) as e:
             probs.append(f"{nome} ilegível ({e}) — a trava só-Instagram não conseguiu ler o irmão do vídeo")
             continue
@@ -192,7 +192,13 @@ def main():
 
     # ── [3/3] Trava só-Instagram — peça só do IG em QUALQUER série do YouTube BLOQUEIA ─────────
     print("\n=== [3/3] Trava só-Instagram (todas as séries, independe do filtro) ===")
-    so_ig, n_pecas = checar_distribuicao()
+    try:
+        so_ig, n_pecas = checar_distribuicao()
+    except KeyboardInterrupt:
+        raise
+    except BaseException as e:  # noqa: BLE001 — revisão 2 (09/12/2026): um episodios*.py com sys.exit() no import
+        # encerrava o gate com exit 0 depois de [1/3] e [2/3], sem RESULTADO; queda da trava é BLOQUEIO
+        so_ig, n_pecas = [f"a trava só-Instagram caiu ({type(e).__name__}: {e}) — sem ela nada sai para o YouTube"], 0
     print(f"peças do caminho YouTube conferidas: {n_pecas} | presas ao Instagram ou sem prova: {len(so_ig)}")
     for x in so_ig:
         print(f"   [SO-IG] {x}")
@@ -204,11 +210,25 @@ def main():
     print(f"BLOQUEIOS (VIOLACAO CFM + SEO < 80 + SÓ-INSTAGRAM): {bloqueios}")
     print(f"avisos (REVISAR CFM + SEO 80-99, nao bloqueiam): {avisos}")
     if bloqueios == 0:
+        global _PASSOU
+        _PASSOU = True
         print(">>> PASS — metadados liberados para publicar/editar no YouTube.")
         sys.exit(0)
     print(">>> FAIL — corrigir os bloqueios antes de publicar no YouTube.")
     sys.exit(1)
 
 
+_PASSOU = False      # só a linha do PASS liga; exit 0 sem ela é queda, não aprovação
+
+
 if __name__ == "__main__":
-    main()
+    # revisão 2 (09/12/2026): sys.exit(0) de um módulo importado no meio do gate (episodios*.py ou outro, sem a guarda
+    # de __main__) NÃO é aprovação: o exit 0 só sai da linha do PASS; o resto vira FAIL (falha fechado)
+    try:
+        main()
+    except SystemExit as _e:
+        if _e.code in (0, None) and not _PASSOU:
+            print("\n>>> FAIL — o gate foi encerrado por sys.exit(0) de um módulo importado ANTES do RESULTADO: sem "
+                  "RESULTADO não há PASS (trava só-Instagram).")
+            sys.exit(1)
+        raise

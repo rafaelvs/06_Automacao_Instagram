@@ -142,8 +142,16 @@ def carregar_fontes(diretorio, copias=None):
         for nome in nomes:
             try:
                 mod = importlib.import_module(nome[:-3])
-            except Exception as e:
-                erros.append(f"{nome}: {type(e).__name__}: {e}")
+            except KeyboardInterrupt:
+                raise
+            except BaseException as e:  # noqa: BLE001 — SystemExit no import (script sem a guarda de __main__)
+                # também é fonte que não importa: antes ele encerrava o portão com exit 0 e sem saída (revisão 2,
+                # 09/12/2026 — o publish, o gate_youtube e o --conferir importam todo episodios*.py)
+                if isinstance(e, SystemExit):
+                    erros.append(f"{nome}: SystemExit({e.code!r}) no import — chamou sys.exit ao ser importado "
+                                 "(falta a guarda de __main__?)")
+                else:
+                    erros.append(f"{nome}: {type(e).__name__}: {e}")
                 continue
             for valor in vars(mod).values():
                 if isinstance(valor, list) and valor and all(
@@ -465,7 +473,15 @@ def auto_teste():
         # Um id REAL do lote congelado (lista inválida = LegadoInvalido aqui = auto-teste cai alto, sem prova).
         import distribuicao
         leg_real = distribuicao.carregar_legado()
-        congelado = min(leg_real.lote_legado_pre_gate & leg_real.reels)       # do lote E da fila no congelamento
+        no_lote_e_na_fila = sorted(leg_real.lote_legado_pre_gate & leg_real.reels)
+        if not no_lote_e_na_fila:
+            # lista recongelada sem o lote em aprovacoes.json (estado válido): T12–T14 não se montam com id real
+            print("auto-teste ABORTADO: o lote congelado LEGADO-PRE-GATE (distribuicao_legado.json) não tem nenhum id "
+                  "que estava em reels.json no congelamento — os controles T12–T14 precisam de um. Se o lote saiu de "
+                  "aprovacoes.json, tire também o --isentar-lote LEGADO-PRE-GATE do publish.yml/gate-aprovacoes.yml e "
+                  "estes controles (decisão, não manutenção). Prova NÃO gravada.")
+            return EXIT_REPROVADO
+        congelado = no_lote_e_na_fila[0]                                       # do lote E da fila no congelamento
         fora_da_fila = sorted(leg_real.lote_legado_pre_gate - leg_real.reels)  # do lote, fora da fila (reel04…)
         nome_pre_gate = distribuicao.LOTE_LEGADO_PRE_GATE
         fila_pre_gate = escreve("fila_pre_gate.json", [{"id": "ep_ok"}, {"id": congelado}])

@@ -384,19 +384,59 @@ def checar_declaracao_ia(reels, publicados):
     return p
 
 
+def _ler_fila(nome, probs):
+    """reels.json/posts.json do disco. Chave de marcador repetida no mesmo objeto (o json comum ficaria com a última em
+    silêncio: 'so_instagram': true … false sai false) vira problema da trava; o resto do portão segue com a leitura
+    comum (revisão 2, 09/12/2026)."""
+    import distribuicao as D
+    caminho = os.path.join(ROOT, nome)
+    try:
+        return D.ler_json_estrito(caminho)
+    except D.ChaveRepetida as e:
+        probs.append(f"distribuição: {nome}: {e}")
+        return json.load(open(caminho, encoding="utf-8-sig"))
+
+
+def _itens_legiveis(itens, nome, probs):
+    """Item de reels.json que não é objeto, ou com id que não é texto, vira problema COM a mensagem da trava (antes:
+    traceback antes da lista de problemas) e sai das checagens que leem o item por dentro."""
+    if not isinstance(itens, list):
+        probs.append(f"{nome} não é uma lista de itens — portão fechado")
+        return []
+    ok = []
+    for i, it in enumerate(itens):
+        iid = it.get("id") if isinstance(it, dict) else None
+        if isinstance(it, dict) and (iid is None or isinstance(iid, str)):
+            ok.append(it)
+        else:
+            probs.append(f"{nome}: item na posição {i} "
+                         + ("não é objeto JSON" if not isinstance(it, dict) else f"com id ilegível {iid!r}")
+                         + " — a marca dele não pode ser lida (reprova)")
+    return ok
+
+
 def conferir(eps=None, reels=None, verbose=True, publicados=None, forcar="", posts=None, fontes=None, legado=None,
              arq_legado=None, **kw):
     """`forcar`: id que ESTE run publica por FORCE_ID — nunca fica congelado (ver item 4 do cabeçalho).
     Trava só-Instagram (item 6): `posts` (posts.json), `fontes` ({id: episódio | [cópias]} de TODOS os episodios*.py,
     via checar_aprovacoes.carregar_fontes) e `legado` (distribuicao_legado.json; `arq_legado` troca o arquivo) são
     injetáveis para o auto-teste; por padrão vêm do disco. O marcador de EPISÓDIO é cobrado aqui pela fila (o
-    episódio de onde vem cada item novo): rascunho fora da fila não derruba a publicação (ci-testes o cobra)."""
+    episódio de onde vem cada item novo): rascunho fora da fila não derruba a publicação (ci-testes o cobra).
+    Fonte que chama sys.exit no import, item ilegível e chave de marcador repetida viram PROBLEMA, nunca exit 0 nem
+    traceback (revisão 2, 09/12/2026)."""
     import distribuicao as D
-    if eps is None:
-        from episodios_entretenimento import EPISODIOS_ENTRETENIMENTO as eps
-    if reels is None:
-        reels = json.load(open(os.path.join(ROOT, "reels.json"), encoding="utf-8-sig"))
     probs = []
+    if eps is None:
+        try:
+            from episodios_entretenimento import EPISODIOS_ENTRETENIMENTO as eps
+        except KeyboardInterrupt:
+            raise
+        except BaseException as e:                    # noqa: BLE001 — sys.exit no import não encerra o portão com 0
+            probs.append(f"episodios_entretenimento.py não importou ({type(e).__name__}: {e}) — portão fechado")
+            eps = []
+    if reels is None:
+        reels = _ler_fila("reels.json", probs)
+    reels = _itens_legiveis(reels, "reels.json", probs)
     if legado is None:
         try:
             legado = D.carregar_legado(arq_legado)
@@ -411,7 +451,10 @@ def conferir(eps=None, reels=None, verbose=True, publicados=None, forcar="", pos
     for e in eps:
         probs += [f"{e.get('id')}: {x}" for x in checar_episodio(e, legado=legado, distribuicao=False)]
     if posts is None:
-        posts = json.load(open(os.path.join(ROOT, "posts.json"), encoding="utf-8-sig"))
+        posts = _ler_fila("posts.json", probs)
+    if not isinstance(posts, list):
+        probs.append("posts.json não é uma lista de itens — portão fechado")
+        posts = []
     if fontes is None:
         fontes, erros = D.carregar_copias(ROOT)
         probs += [f"distribuição: fonte de episódio não importou ({x}) — o marcador dela não pôde ser conferido"
@@ -434,7 +477,8 @@ def conferir(eps=None, reels=None, verbose=True, publicados=None, forcar="", pos
         por_id = {e.get("id"): e for e in eps}
         n_novos = (sum(1 for r in reels if D.motivo_item_novo(r, legado, "reels.json", por_id.get(r.get("id")),
                                                               r.get("id") in por_id))
-                   + sum(1 for x in posts if D.motivo_item_novo(x, legado, "posts.json")))
+                   + sum(1 for x in posts if isinstance(x, dict) and isinstance(x.get("id"), str)
+                         and D.motivo_item_novo(x, legado, "posts.json")))
         print(f"episódios: {len(eps)} | na fila da geração nova: {len(novos)} | distribuição: {n_novos} item(ns) "
               f"novo(s) em reels+posts; legado congelado: {legado.contagens()} | problemas: {len(probs)}")
         for x in probs:
@@ -798,4 +842,14 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # revisão 2 (09/12/2026): sys.exit(0) de um módulo importado (episodios*.py sem a guarda de __main__) no meio
+    # do portão NÃO é aprovação — o exit 0 só sai do veredito; o resto vira REPROVADO (falha fechado)
+    try:
+        _rc = main()
+    except SystemExit as _e:
+        if _e.code in (0, None):
+            print("REPROVADO: o portão foi encerrado por sys.exit(0) de um módulo importado ANTES do veredito — sem "
+                  "veredito não há aprovação (trava só-Instagram)")
+            sys.exit(1)
+        raise
+    sys.exit(_rc)

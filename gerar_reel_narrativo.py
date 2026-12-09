@@ -17,6 +17,7 @@ def main():
     out=sys.argv[2] if len(sys.argv)>2 else f"/tmp/preview_{ep_id}.mp4"
     epi=get(ep_id)
     D.exigir_episodio_para_render(epi,"gerar_reel_narrativo")  # trava só-Instagram (09/12/2026): antes do 1º quadro
+    D.recusar_saida_em_reels(out,epi["id"],"gerar_reel_narrativo")  # revisão 2: em reels/, só _preview_<id próprio>.mp4
     n=len(epi["scenes"])
     durs=[]
     for i,s in enumerate(epi["scenes"]):

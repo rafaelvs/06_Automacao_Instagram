@@ -44,7 +44,7 @@ def main():
         rid="pnc_"+epi["id"]
         if rid in existing: print("pulando (existe):",rid); continue
         marca=D.marcador_do_episodio(epi)
-        D.exigir_item_da_fila({"id":rid,**marca},epi)   # ANTES do render: falha ALTO, sem render perdido
+        D.exigir_item_da_fila({"id":rid,**marca},epi,so_legado="publicar_narrativos")   # ANTES do render: falha ALTO, sem render perdido
         video,dur,music=render_ep(epi)
         novos.append({"id":rid,"video":video,"caption":epi["caption"],"music":music,"dur":dur,"serie":"Pé no Chão",**marca})
         print("ok",rid,dur,"s |",music)

@@ -171,6 +171,7 @@ REELS=[
 ]
 
 def run():
+    D.exigir_fonte_sem_chave_repetida(__file__, "reels_batch")  # trava só-Instagram: spec com chave repetida
     os.makedirs(REELS_DIR, exist_ok=True)
     rj=os.path.join(ROOT,"reels.json")
     lib=json.load(open(rj,encoding="utf-8")) if os.path.exists(rj) else []
@@ -185,7 +186,7 @@ def run():
         # valor padrão; id novo sem formato/so_instagram é recusado ANTES do render (o portão o reprovaria). Os
         # reel04-reel30 saíram da fila em 13/09 (reels_legado_mudos.json) e NÃO são legado de fila: voltar = id novo.
         marca=D.marcador_do_episodio(spec)
-        D.exigir_item_da_fila({"id":rid,**marca},spec)
+        D.exigir_item_da_fila({"id":rid,**marca},spec,so_legado="reels_batch")
         scenes=build_scenes(spec)
         out=os.path.join(REELS_DIR,rid+".mp4")
         music=tracks[len(lib) % len(tracks)] if tracks else None

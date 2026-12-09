@@ -135,6 +135,7 @@ POSTS=[
 ]
 
 def run():
+    D.exigir_fonte_sem_chave_repetida(__file__, "posts_batch2")  # trava só-Instagram: spec com chave repetida
     posts=json.load(open(os.path.join(ROOT,"posts.json"),encoding="utf-8"))
     pids={p["id"] for p in posts}; made=0
     for pid,slides,caption,*marcador in POSTS:
@@ -142,8 +143,11 @@ def run():
         # trava só-Instagram (09/12/2026, distribuicao.py): post NOVO declara formato e so_instagram no 4º elemento da
         # tupla (ex.: {"formato":"carrossel","so_instagram":False}); o item COPIA o marcador (nunca valor padrão) e é
         # recusado ANTES do render se o portão do publish o reprovaria
-        marca=D.marcador_do_post(marcador[0] if marcador else {})
-        D.exigir_item_da_fila({"id":pid,**marca},fila="posts.json")
+        # revisão 2 (09/12/2026): a especificação INTEIRA passa pela regra (origem) e chave torta nela é recusada —
+        # antes a cópia descartava 'família' e o post de regenerativa entrava com so_instagram false e sem rótulo
+        spec=marcador[0] if marcador else None
+        marca=D.marcador_do_post(spec)
+        D.exigir_item_da_fila({"id":pid,**marca},spec,fila="posts.json")
         imgs=[]
         for i,s in enumerate(slides,1):
             fn=f"{pid}_{i}.jpg"; pslide(s,fn); imgs.append("images/"+fn)

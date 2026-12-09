@@ -92,7 +92,11 @@ jobs:
         # + hash (lista congelada, sha256 fixado no codigo; id a mais = VERMELHO), escritores copiam o marcador e
         # recusam ANTES do render, variante do YouTube, gate_youtube e render de serie recusam peca so-do-IG (todas as
         # copias do id, item da fila). Controles POSITIVOS e NEGATIVOS; offline, sem skia/numpy. Fica no fim do job
-        # para nao pular os passos de cima quando ficar vermelho.
+        # para nao pular os passos de cima quando ficar vermelho, e roda MESMO se um passo de cima falhar (revisao 2,
+        # 09/12/2026: sem o if, um vermelho em checar_stories pulava o autoteste da trava em silencio).
+        # Revisao 2: a CHAVE tambem e normalizada ('familia' acentuada, 'Formato', homoglifo, chave repetida = duvida
+        # que prende), fonte com sys.exit no import reprova, hash do episodio legado sem o layout posicional.
+        if: ${{ !cancelled() }}
         run: python test_distribuicao.py
       - name: "Trava so-Instagram: todo episodio de toda serie declara o marcador (--conferir)"
         # O publish cobra o marcador so do episodio de peca que esta na fila (rascunho nao derruba a publicacao do

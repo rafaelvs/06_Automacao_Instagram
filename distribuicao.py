@@ -7,27 +7,35 @@ UMA regra, usada por todo mundo que decide se uma peça pode sair do Instagram o
   * `so_instagram` é BOOLEANO EXPLÍCITO no episódio NOVO e no item de reels.json/posts.json escrito para ele.
     Não declarar NÃO é poder sair do Instagram; valor que não é true/false reprova.
   * familia "regenerativa" ou formato "gravado"  =>  so_instagram TEM de ser true (vale até para legado). A grafia não
-    abre furo: a comparação é NORMALIZADA (caixa, espaço, acento, pontuação) e pelo RADICAL ("regenerativ" na
-    familia; "gravad" ou "rosto" no formato), e familia/formato são LISTA FECHADA — valor fora de FAMILIAS/FORMATOS
-    reprova (e, para quem leva peça para fora do Instagram, PRENDE: dúvida prende). Chave parecida com so_instagram
-    escrita de outro jeito ("so_Instagram", "só_instagram") também reprova/prende.
-  * LEGADO É POR LISTA, e EPISÓDIO É POR CONTEÚDO (revisão de 09/12/2026 — a união das listas deixava um id legado
-    numa lista valer como legado em outra):
+    abre furo: a comparação do VALOR é NORMALIZADA (caixa, espaço, acento, pontuação) e pelo RADICAL ("regenerativ"
+    na familia; "gravad" ou "rosto" no formato), e familia/formato são LISTA FECHADA — valor fora de FAMILIAS/FORMATOS
+    reprova (e, para quem leva peça para fora do Instagram, PRENDE: dúvida prende).
+  * A CHAVE também (revisão 2, 09/12/2026: 'família' com acento desligava a trava de ponta a ponta): a trava só lê
+    'familia', 'formato' e 'so_instagram', e toda chave que se pareça com elas sem ser elas é DÚVIDA — reprova e
+    prende: a que, normalizada (acento NFC/NFD, caixa, espaço, pontuação, largura), vira uma das três ('família',
+    'Formato', 'familia ', 'so_Instagram'); a que tem letra fora do alfabeto latino depois de normalizada (homóglifo:
+    'о' cirílico em 'fоrmato'); a que não é texto. Chave de marcador REPETIDA no mesmo objeto (JSON das filas,
+    seo_*.json, irmão _yt_; dict literal de episodios*.py e da especificação dos escritores) também: o leitor ficaria
+    com a última em silêncio.
+  * LEGADO É POR LISTA, e EPISÓDIO É POR CONTEÚDO:
       - item de posts.json: legado só se id ∈ legado.posts;
       - item de reels.json: legado se id ∈ legado.reels, ou se é o item AMARRADO ao episódio LEGADO INTACTO de mesmo id
         em episodios_entretenimento.py (episódio aprovado ainda não anexado: entra sem marcador; o
         checar_entretenimento amarra o item ao episódio por vídeo, legenda, `scenes` e hash do irmão);
       - item cujo conteúdo VEM de um episódio (o escritor o gera dele; no portão, o do entretenimento) é NOVO se esse
         episódio está fora da lista ou foi reescrito — qualquer que seja o id do item;
-      - episódio (qualquer série, seo_*.json, irmão _yt_): legado só se id ∈ legado.episodios E hash_canonico igual ao
-        congelado. Episódio legado REESCRITO no lugar vira peça NOVA e passa a exigir so_instagram explícito.
+      - episódio (qualquer série, seo_*.json, irmão _yt_): legado só se id ∈ legado.episodios E o hash do CONTEÚDO
+        (hash_episodio: o JSON canônico da aprovação SEM `layout`, que 5 módulos atribuem pela POSIÇÃO na lista) igual
+        ao congelado. Episódio legado REESCRITO no lugar vira peça NOVA e passa a exigir so_instagram explícito.
       - o pulo de "lâmina antiga" do checar_entretenimento vale só para id ∈ legado.reels.
   * id repetido reprova: em reels.json, em posts.json, nas DUAS filas ao mesmo tempo e entre episódios (cópias com
-    conteúdo diferente). Quem leva peça para fora do Instagram olha TODAS as cópias, os metadados e os itens de fila de
-    mesmo id: qualquer um preso prende.
+    conteúdo diferente, ou ids que só diferem na CAIXA — no Windows, onde se sobe o vídeo, são o mesmo arquivo
+    reels/_preview_<id>.mp4). Quem leva peça para fora do Instagram olha TODAS as cópias, os metadados e os itens de
+    fila de mesmo id: qualquer um preso prende.
   * O escritor da fila COPIA `familia` e `so_instagram` do episódio (marcador_do_episodio), nunca de valor padrão, e o
     portão confere: item novo com so_instagram/familia diferente do episódio reprova; episódio só-do-IG com item que
-    não diz so_instagram: true reprova (a fila nunca afrouxa o episódio).
+    não diz so_instagram: true reprova (a fila nunca afrouxa o episódio). Especificação com chave torta é RECUSADA
+    (antes a cópia descartava a chave e lavava o rótulo).
 
 ONDE CADA PARTE É COBRADA
   publish.yml (checar_entretenimento, sem mudar os passos): TODO item de reels.json e posts.json, o episódio de onde
@@ -37,26 +45,34 @@ ONDE CADA PARTE É COBRADA
   checar_aprovacoes.py: o lote isento LEGADO-PRE-GATE está congelado aqui — id novo posto nele reprova, e só se isenta
     id do lote que JÁ estava em reels.json no congelamento (os reel04–reel30 do lote, fora da fila desde 13/09, não).
   escritores (animado/anexar, anexar_lote_julho, publicar_narrativos, gerar_reels, reels_batch, gerar_conteudo,
-    posts_batch1, posts_batch2): exigir_item_da_fila ANTES de renderizar ou escrever.
-  consumidores fora do IG (animado/variante_youtube, gate_youtube, gerar_reel_voz, gerar_reel_narrativo).
+    posts_batch1, posts_batch2): exigir_item_da_fila ANTES de renderizar ou escrever. Os 4 de lâmina (anexar_lote_julho,
+    publicar_narrativos, gerar_reels, reels_batch) só REGENERAM lâmina legada: peça nova é recusada sempre.
+  consumidores fora do IG (animado/variante_youtube, gate_youtube, gerar_reel_voz, gerar_reel_narrativo; o vídeo
+    gravado em reels/ só com o nome da própria peça).
 
 LISTA LEGADA CONGELADA
   distribuicao_legado.json fica na raiz, ordenado, e o sha256 do conteúdo (EOL normalizado a \\n, como em
   checar_aprovacoes.sha256_arquivo) está fixado em SHA256_LEGADO, abaixo. Mexer na lista sem mudar esta constante
   REPROVA todos os portões: a lista não cresce sem mudar código (e mudar código é revisão, não acidente).
-  "episodios" guarda {id: hash_canonico} de cada episódio no congelamento. Gerada por `--recongelar` (abaixo) a partir
-  de reels.json, posts.json, checar_aprovacoes.carregar_fontes(".") e do lote LEGADO-PRE-GATE de aprovacoes.json.
-  Recongelar é DECISÃO, não manutenção: só depois de conferir que nenhuma peça só-do-IG entrou sem marcador.
+  "episodios" guarda {id: hash_episodio} de cada episódio no congelamento. Gerada por `--recongelar` a partir de
+  reels.json, posts.json, checar_aprovacoes.carregar_fontes(".") e do lote LEGADO-PRE-GATE de aprovacoes.json.
+  Recongelar é DECISÃO, não manutenção: o comando compara com a lista vigente, LISTA o que entraria (id novo nas
+  filas ou nos episódios, episódio legado reescrito) e só congela o que vier em --aceitar; peça só-do-Instagram (ou em
+  dúvida) fica sempre de fora; o lote LEGADO-PRE-GATE não cresce; --base é resolvido pelo git (SHA completo gravado) e
+  tem de ter as MESMAS entradas do HEAD, commitadas; --criado-em fixa a data (a lista se regenera byte a byte).
 
 Uso:
-  python distribuicao.py --conferir                     # lista congelada (sha256 + forma) + TODOS os episódios (CI)
-  python distribuicao.py --recongelar --base <commit>   # reescreve a lista e imprime o sha256 a pôr em SHA256_LEGADO
+  python distribuicao.py --conferir     # lista congelada (sha256 + forma) + TODOS os episódios (CI)
+  python distribuicao.py --pre-merge    # o que entrou depois do congelamento (antes de subir o branch: §14 do runbook)
+  python distribuicao.py --recongelar --base <commit> --criado-em AAAA-MM-DD [--aceitar id1,id2]
 """
+import ast
 import datetime as dt
 import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 import unicodedata
 
@@ -67,7 +83,7 @@ if ROOT not in sys.path:
 import regra_reels  # noqa: E402  (fonte única dos nomes dos formatos de vídeo; não importa nada pesado)
 
 ARQ_LEGADO = os.path.join(ROOT, "distribuicao_legado.json")
-SHA256_LEGADO = "sha256:ba9a2e9aefe17c7dcb6b3f2add60b4a262b97a7f890d54f0c2f8df001f7df27e"
+SHA256_LEGADO = "sha256:b6ec99e8b988587e4f0b12aae0ed0fcd0df03b26097c554708cbdf925995efad"
 CHAVES_LEGADO = ("reels", "posts", "episodios", "lote_legado_pre_gate")
 LOTE_LEGADO_PRE_GATE = "LEGADO-PRE-GATE"
 # séries de episódios que o caminho do YouTube lê (pos-op = seo_episodios.json; alongamento = seo_alongamento.json;
@@ -79,12 +95,19 @@ FAMILIAS = frozenset({"pediatria", "reconstrucao", "regenerativa"})
 FORMATOS = frozenset({"conversa", "como_funciona", *regra_reels.FORMATOS_NOVOS,   # vídeo (geração nova)
                       "carrossel", "imagem",                                     # post
                       "gravado"})                                                # rosto gravado (só Instagram)
-# RADICAIS (texto normalizado): casam a grafia que escapa da lista ("Regenerativa", "rosto_gravado", "video_gravado")
+# RADICAIS (texto normalizado): casam a grafia que escapa da lista ("Regenerativa", "rosto_gravado", "video_gravado").
+# Soltos DE PROPÓSITO (falha fechado): formato NOVO cujo nome tenha "gravad" ou "rosto" (voz_gravada, rosto_animado)
+# nasce preso ao Instagram — incluí-lo em FORMATOS sem prender é decisão registrada (runbook §14), não ajuste.
 RADICAIS_FAMILIA_SO_IG = ("regenerativ",)
 RADICAIS_FORMATO_SO_IG = ("gravad", "rosto")
+# esqueleto da chave -> a ÚNICA grafia que a trava lê
+CHAVES_MARCADOR = {"familia": "familia", "formato": "formato", "soinstagram": "so_instagram"}
+# fora do hash do CONTEÚDO do episódio legado: atribuído no import pela POSIÇÃO na lista (ganchos_layout)
+CAMPOS_FORA_DO_HASH_LEGADO = ("layout",)
 DECISAO = "decisão do Dr. de 08/12/2026: regenerativa e rosto gravado só no Instagram"
 _AUSENTE = object()
 _SHA = re.compile(r"^sha256:[0-9a-f]{64}$")
+_DATA = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 class LegadoInvalido(Exception):
@@ -95,21 +118,39 @@ class FilaIlegivel(Exception):
     """reels.json/posts.json ausente ou ilegível: quem leva peça para fora do Instagram não consegue ler a marca."""
 
 
+class ChaveRepetida(ValueError):
+    """JSON com chave de marcador repetida no mesmo objeto (o json comum ficaria com a última em silêncio)."""
+
+
 def hash_episodio(ep):
-    """O MESMO hash da aprovação clínica (checar_aprovacoes.hash_canonico: JSON canônico do dict inteiro)."""
+    """Hash do CONTEÚDO do episódio na lista legada: o JSON canônico da aprovação clínica
+    (checar_aprovacoes.hash_canonico) do dict SEM `layout` (CAMPOS_FORA_DO_HASH_LEGADO). O layout é composição visual
+    que 5 módulos atribuem NO IMPORT pela POSIÇÃO na lista (ganchos_layout.layout_para_sequencia balanceia por uso e
+    proíbe repetir o vizinho): incluir um episódio novo, marcado, mudava o layout — e o hash — de 9 a 17 legados que
+    ninguém tocou (falso 'REESCRITO' em cascata; revisão 2, 09/12/2026). O hash da aprovação clínica e o do irmão do
+    vídeo seguem cobrindo o dict INTEIRO."""
+    from checar_aprovacoes import hash_canonico
+    if not isinstance(ep, dict):
+        return hash_canonico(ep)
+    return hash_canonico({k: v for k, v in ep.items() if k not in CAMPOS_FORA_DO_HASH_LEGADO})
+
+
+def _hash_v1(ep):
+    """Definição da 1ª lista (26dd7f3): hash_canonico do dict INTEIRO (layout incluído). Só para o --recongelar
+    reconhecer como NÃO reescrito o episódio cujo hash antigo foi gravado nessa definição."""
     from checar_aprovacoes import hash_canonico
     return hash_canonico(ep)
 
 
 class Legado:
     """O que JÁ EXISTIA no commit da trava, POR LISTA (nunca a união): `reels` e `posts` (ids de cada fila),
-    `episodios` ({id: hash_canonico} — legado é o id E o conteúdo) e `lote_legado_pre_gate` (congelamento da ISENÇÃO
+    `episodios` ({id: hash_episodio} — legado é o id E o conteúdo) e `lote_legado_pre_gate` (congelamento da ISENÇÃO
     de aprovação, não de fila). Não tem `in`: cada pergunta diz de que lista fala."""
 
     def __init__(self, reels=(), posts=(), episodios=None, lote_legado_pre_gate=()):
         episodios = {} if episodios is None else episodios
         if not isinstance(episodios, dict):
-            raise TypeError("Legado.episodios é {id: hash_canonico} — legado de episódio é o id E o conteúdo")
+            raise TypeError("Legado.episodios é {id: hash_episodio} — legado de episódio é o id E o conteúdo")
         self.reels = frozenset(reels)
         self.posts = frozenset(posts)
         self.episodios = dict(episodios)
@@ -185,8 +226,16 @@ def legado_ou_sair(caminho=None):
 
 # ------------------------------------------------------------------ a regra
 def _norm(v):
-    """Texto comparável: sem acento, sem caixa, só letras e números ('Rosto Gravado' -> 'rostogravado')."""
+    """VALOR comparável: sem acento, sem caixa, só letras e números ('Rosto Gravado' -> 'rostogravado')."""
     s = unicodedata.normalize("NFKD", str(v)).encode("ascii", "ignore").decode("ascii").casefold()
+    return "".join(c for c in s if c.isalnum())
+
+
+def _esqueleto(k):
+    """CHAVE comparável SEM apagar o que não é latino: NFKD, sem diacrítico, casefold, só letras e números ('Família '
+    -> 'familia'; o 'а' cirílico de 'fаmilia' continua lá — e é pego como não-ASCII, em vez de sumir como no _norm)."""
+    s = unicodedata.normalize("NFKD", k)
+    s = "".join(c for c in s if not unicodedata.combining(c)).casefold()
     return "".join(c for c in s if c.isalnum())
 
 
@@ -205,25 +254,43 @@ def _por_que_exige(d):
         f"formato {d.get('formato')!r}" if _tem_radical(d.get("formato"), RADICAIS_FORMATO_SO_IG) else "") if x)
 
 
-def valores_desconhecidos(d):
-    """LISTA FECHADA: familia/formato fora de FAMILIAS/FORMATOS e chave so_instagram mal escrita ([] = ok)."""
+def problemas_chaves(d):
+    """Chave SUSPEITA no dict (episódio, item de fila, especificação, metadado, irmão de vídeo) — a trava só lê
+    'familia', 'formato' e 'so_instagram', e o que se parece com elas sem ser elas é DÚVIDA (reprova e prende):
+    chave que não é texto; chave com letra fora do alfabeto latino depois de normalizada (homóglifo); chave que,
+    normalizada (acento NFC/NFD, caixa, espaço, pontuação, largura), vira uma das três sem ser a canônica — inclusive
+    DUAS chaves que viram a mesma (repetida/conflitante: a não canônica é acusada). ([] = ok)"""
     p = []
+    for k in d:
+        if not isinstance(k, str):
+            p.append(f"chave {k!r} não é texto — a trava só lê 'familia', 'formato' e 'so_instagram' (dúvida prende)")
+            continue
+        e = _esqueleto(k)
+        if not e.isascii():
+            p.append(f"chave {k!r} tem letra fora do alfabeto latino (homóglifo?) — a trava só lê 'familia', 'formato' "
+                     "e 'so_instagram' (dúvida prende)")
+        elif e in CHAVES_MARCADOR and k != CHAVES_MARCADOR[e]:
+            p.append(f"chave {k!r} parece {CHAVES_MARCADOR[e]} escrita de outro jeito — a trava só lê "
+                     f"{CHAVES_MARCADOR[e]!r} (dúvida prende)")
+    return p
+
+
+def valores_desconhecidos(d):
+    """LISTA FECHADA: chave suspeita (problemas_chaves), familia/formato fora de FAMILIAS/FORMATOS ([] = ok)."""
+    p = problemas_chaves(d)
     for campo, aceitos in (("familia", FAMILIAS), ("formato", FORMATOS)):
         v = d.get(campo)
         if v in (None, ""):
             continue
         if not (isinstance(v, str) and v in aceitos):
             p.append(f"{campo} {v!r} fora da lista fechada {sorted(aceitos)} — grafia diferente não escapa da trava")
-    torta = sorted(k for k in d if isinstance(k, str) and k != "so_instagram" and _norm(k) == "soinstagram")
-    if torta:
-        p.append(f"chave {torta[0]!r} parece so_instagram escrita de outro jeito — a trava só lê 'so_instagram'")
     return p
 
 
 def so_instagram(d):
     """True se ESTE dict (episódio, item de fila, metadado, irmão de vídeo) prende a peça ao Instagram:
     so_instagram true, familia regenerativa, formato gravado — ou so_instagram com valor que não é booleano, ou
-    familia/formato fora da lista fechada, ou chave so_instagram torta (dúvida prende: falha fechado)."""
+    familia/formato fora da lista fechada, ou chave suspeita (dúvida prende: falha fechado)."""
     v = d.get("so_instagram", _AUSENTE)
     return (exige_so_instagram(d) or v is True or (v is not _AUSENTE and not isinstance(v, bool))
             or bool(valores_desconhecidos(d)))
@@ -254,7 +321,7 @@ def problemas_marcador(d, novo, exige_formato=False):
 
 
 def motivo_episodio_novo(ep, legado):
-    """None = episódio LEGADO INTACTO (id em legado.episodios E hash_canonico igual ao congelado). Senão: True (id
+    """None = episódio LEGADO INTACTO (id em legado.episodios E hash_episodio igual ao congelado). Senão: True (id
     fora da lista) ou o motivo (texto) — episódio legado reescrito no lugar é peça NOVA."""
     if not isinstance(ep, dict):
         return "sem episódio"
@@ -262,7 +329,7 @@ def motivo_episodio_novo(ep, legado):
     if iid not in legado.episodios:
         return True
     if hash_episodio(ep) != legado.episodios[iid]:
-        return "episódio legado REESCRITO: o hash_canonico não é o congelado"
+        return "episódio legado REESCRITO: o hash do conteúdo não é o congelado"
     return None
 
 
@@ -338,24 +405,42 @@ def problemas_episodios_da_peca(item, legado, fila="reels.json", origem=None, ep
     return p
 
 
+def _recusar_chaves(d, oque):
+    p = problemas_chaves(d)
+    if p:
+        raise SystemExit(f"ABORTADO (trava só-Instagram): {oque}: " + "; ".join(p)
+                         + " — o escritor não copia nem descarta chave torta (descartar lavava o rótulo): corrija a "
+                           "especificação")
+
+
 def marcador_do_episodio(ep):
     """Campos que o ESCRITOR copia do episódio para o item da fila: familia e so_instagram, só os que o episódio
-    tiver — nunca valor padrão (episódio legado sem o campo gera item sem o campo)."""
+    tiver — nunca valor padrão (episódio legado sem o campo gera item sem o campo). Episódio com chave suspeita
+    ('família', 'Formato', homóglifo) é RECUSADO (SystemExit): copiar só a chave exata descartava a torta em silêncio."""
+    _recusar_chaves(ep, f"episódio {ep.get('id')!r}")
     return {k: ep[k] for k in ("familia", "so_instagram") if k in ep}
 
 
 def marcador_do_post(spec):
     """Para os escritores de posts.json: formato, familia e so_instagram COPIADOS da especificação do post (dict),
-    só os que ela tiver — nunca valor padrão."""
-    return {k: spec[k] for k in ("formato", "familia", "so_instagram") if isinstance(spec, dict) and k in spec}
+    só os que ela tiver — nunca valor padrão. Especificação que não é dict, ou com chave suspeita, é RECUSADA
+    (SystemExit) em vez de virar marcador vazio (o post de regenerativa entrava com so_instagram false e sem rótulo)."""
+    if spec is None:
+        return {}
+    if not isinstance(spec, dict):
+        raise SystemExit(f"ABORTADO (trava só-Instagram): especificação do post não é um dict ({str(spec)[:60]!r}) — "
+                         "o marcador não pode ser lido")
+    _recusar_chaves(spec, "especificação do post")
+    return {k: spec[k] for k in ("formato", "familia", "so_instagram") if k in spec}
 
 
 def exigir_item_da_fila(item, origem=None, legado=None, fila="reels.json", exige_formato=True, amarrado=False,
-                        episodios=None):
+                        episodios=None, so_legado=None):
     """Para os ESCRITORES: recusa (SystemExit) o item que o portão reprovaria pela regra de distribuição — antes de
     renderizar ou de mexer na fila (um item ruim na fila derrubaria o publish inteiro). `origem`: o episódio (ou a
-    especificação) de onde o escritor gera o item. `episodios`: as cópias de episódio de mesmo id (None = lê TODAS
-    de episodios*.py, como o portão; fonte que não importa = recusa)."""
+    especificação) de onde o escritor gera o item — passa pela mesma regra. `episodios`: as cópias de episódio de
+    mesmo id (None = lê TODAS de episodios*.py, como o portão; fonte que não importa = recusa). `so_legado`: nome do
+    escritor de LÂMINA, que só regenera peça legada (a recusa de peça nova diz isso em vez de só 'sem formato')."""
     legado = legado_ou_sair() if legado is None else legado
     if episodios is None:
         copias, erros = carregar_copias()
@@ -367,17 +452,91 @@ def exigir_item_da_fila(item, origem=None, legado=None, fila="reels.json", exige
     probs = (problemas_item(item, legado, fila, exige_formato=exige_formato, **kw)
              + [f"episódio: {x}" for x in problemas_episodios_da_peca(item, legado, fila, **kw)])
     if probs:
-        raise SystemExit(f"ABORTADO (trava só-Instagram): {item.get('id')!r} não entra em {fila}: " + "; ".join(probs))
+        aviso = ""
+        if so_legado and motivo_item_novo(item, legado, fila, origem, amarrado):
+            aviso = (f"{so_legado} só regenera lâmina LEGADA e não anexa peça nova (vídeo novo entra pelo "
+                     "animado/anexar; post novo, pelos escritores de posts com formato e so_instagram na "
+                     "especificação) — ")
+        raise SystemExit(f"ABORTADO (trava só-Instagram): {item.get('id')!r} não entra em {fila}: {aviso}"
+                         + "; ".join(probs))
+
+
+# ------------------------------------------------------------------ chave repetida (JSON e dict literal)
+def _sem_marcador_repetido(pares):
+    conta = {}
+    for k, _v in pares:
+        if isinstance(k, str):
+            e = _esqueleto(k)
+            if e in CHAVES_MARCADOR:
+                conta[e] = conta.get(e, 0) + 1
+    rep = sorted(CHAVES_MARCADOR[e] for e, n in conta.items() if n > 1)
+    if rep:
+        raise ChaveRepetida(f"chave {rep[0]!r} REPETIDA (ou em duas grafias) no mesmo objeto — o JSON ficaria com a "
+                            "última em silêncio")
+    return dict(pares)
+
+
+def ler_json_estrito(caminho):
+    """json (utf-8-sig) que NÃO aceita chave de marcador repetida no mesmo objeto ('so_instagram': true … 'so_instagram':
+    false sairia false em silêncio): ChaveRepetida (é ValueError — quem lê trata como arquivo ilegível: falha fechado)."""
+    with open(caminho, encoding="utf-8-sig") as f:
+        return json.load(f, object_pairs_hook=_sem_marcador_repetido)
+
+
+_CACHE_AST = {}
+
+
+def chaves_repetidas_no_fonte(caminho):
+    """Dict LITERAL do arquivo .py com chave de marcador repetida ({'so_instagram': True, …, 'so_instagram': False} —
+    o Python fica com a última em silêncio; 'familia' e 'família' no mesmo dict também). -> ['arquivo:linha: …']"""
+    nome = os.path.basename(caminho)
+    try:
+        st = os.stat(caminho)
+        chave = (os.path.abspath(caminho), st.st_mtime_ns, st.st_size)
+        if chave in _CACHE_AST:
+            return list(_CACHE_AST[chave])
+        with open(caminho, encoding="utf-8-sig") as f:
+            arv = ast.parse(f.read(), filename=nome)
+    except (OSError, SyntaxError, ValueError) as e:
+        return [f"{nome}: não pôde ser lido para conferir chave repetida ({type(e).__name__}: {e})"]
+    out = []
+    for no in ast.walk(arv):
+        if isinstance(no, ast.Dict):
+            try:
+                _sem_marcador_repetido([(k.value, None) for k in no.keys
+                                        if isinstance(k, ast.Constant) and isinstance(k.value, str)])
+            except ChaveRepetida as e:
+                out.append(f"{nome}:{no.lineno}: {e} (dict literal: o Python fica com a última)")
+    _CACHE_AST[chave] = tuple(out)
+    return out
+
+
+def chaves_repetidas_nas_fontes(raiz=None):
+    """chaves_repetidas_no_fonte de TODO episodios*.py/episodio_*.py da raiz (a mesma varredura de carregar_fontes)."""
+    raiz = raiz or ROOT
+    out = []
+    for nome in sorted(n for n in os.listdir(raiz) if n.startswith(("episodios", "episodio_")) and n.endswith(".py")):
+        out += chaves_repetidas_no_fonte(os.path.join(raiz, nome))
+    return out
+
+
+def exigir_fonte_sem_chave_repetida(caminho, quem):
+    """Para os escritores cuja ESPECIFICAÇÃO mora no próprio arquivo (POSTS, REELS): dict literal com chave de marcador
+    repetida = SystemExit antes de escrever."""
+    p = chaves_repetidas_no_fonte(caminho)
+    if p:
+        raise SystemExit(f"ABORTADO (trava só-Instagram): {quem}: " + "; ".join(p))
 
 
 # ------------------------------------------------------------------ fontes (todas as cópias)
 def carregar_copias(raiz=None):
     """({id: [cópias com conteúdo distinto]}, erros) de TODO episodios*.py/episodio_*.py — a MESMA varredura de
-    checar_aprovacoes.carregar_fontes, guardando todas as cópias (a primeira não esconde a segunda)."""
+    checar_aprovacoes.carregar_fontes, guardando todas as cópias (a primeira não esconde a segunda). Dict literal com
+    chave de marcador repetida entra nos erros (a fonte não se lê sem dúvida)."""
     from checar_aprovacoes import carregar_fontes
     copias = {}
     _fontes, _dup, erros = carregar_fontes(raiz or ROOT, copias=copias)
-    return copias, erros
+    return copias, list(erros) + chaves_repetidas_nas_fontes(raiz or ROOT)
 
 
 def normalizar_fontes(fontes):
@@ -385,40 +544,59 @@ def normalizar_fontes(fontes):
     return {k: _unicos(_lista(v)) for k, v in (fontes or {}).items()}
 
 
+def colisoes_de_caixa(ids):
+    """Grupos de ids que só diferem na CAIXA ('Gesso_pos_op' x 'gesso_pos_op'): no Windows, onde se sobe o vídeo, são o
+    MESMO arquivo reels/_preview_<id>.mp4 — um sobrescreve o outro."""
+    grupos = {}
+    for i in ids:
+        if isinstance(i, str):
+            grupos.setdefault(i.casefold(), set()).add(i)
+    return [sorted(g) for _k, g in sorted(grupos.items()) if len(g) > 1]
+
+
 def checar_ambiguas(fontes, prefixo="distribuição"):
-    """id com mais de uma cópia de CONTEÚDO DIFERENTE: não dá para saber qual marcador vale -> reprova."""
-    return [f"{iid}: {prefixo}: fonte AMBÍGUA — {len(eps)} episódios com este id e conteúdo diferente (a primeira cópia "
-            "esconderia a outra; qualquer uma presa ao Instagram prende)"
-            for iid, eps in sorted(normalizar_fontes(fontes).items()) if len(eps) > 1]
+    """id com mais de uma cópia de CONTEÚDO DIFERENTE (não dá para saber qual marcador vale) e ids de episódio que só
+    diferem na caixa (o mesmo arquivo de vídeo no Windows) -> reprova."""
+    fontes = normalizar_fontes(fontes)
+    p = [f"{iid}: {prefixo}: fonte AMBÍGUA — {len(eps)} episódios com este id e conteúdo diferente (a primeira cópia "
+         "esconderia a outra; qualquer uma presa ao Instagram prende)"
+         for iid, eps in sorted(fontes.items(), key=lambda kv: str(kv[0])) if len(eps) > 1]
+    p += [f"{' x '.join(g)}: {prefixo}: ids que só diferem na CAIXA — no Windows são o mesmo arquivo "
+          "reels/_preview_<id>.mp4 (o vídeo de um sobrescreve o do outro)" for g in colisoes_de_caixa(fontes)]
+    return p
 
 
 def itens_das_filas(raiz=None):
-    """{id: [itens de reels.json e posts.json com esse id]}. Arquivo ausente ou ilegível = FilaIlegivel."""
+    """{id: [itens de reels.json e posts.json com esse id]}. Arquivo ausente ou ilegível, item que não é objeto ou sem
+    id de texto, chave de marcador repetida = FilaIlegivel (a marca não pôde ser lida: dúvida prende)."""
     raiz = raiz or ROOT
     out = {}
     for nome in FILAS:
         try:
-            with open(os.path.join(raiz, nome), encoding="utf-8-sig") as f:
-                itens = json.load(f)
+            itens = ler_json_estrito(os.path.join(raiz, nome))
         except (OSError, ValueError) as e:
             raise FilaIlegivel(f"{nome} ilegível ({e})")
         if not isinstance(itens, list):
             raise FilaIlegivel(f"{nome} não é uma lista de itens")
-        for it in itens:
-            if isinstance(it, dict):
-                out.setdefault(it.get("id"), []).append(it)
+        for i, it in enumerate(itens):
+            iid = it.get("id") if isinstance(it, dict) else None
+            if not (isinstance(iid, str) and iid):
+                raise FilaIlegivel(f"{nome} ilegível: item na posição {i} não é objeto com 'id' de texto")
+            out.setdefault(iid, []).append(it)
     return out
 
 
 def series_youtube(series=None):
-    """({id: [(módulo, episódio)]}, problemas) das séries que o caminho do YouTube lê. Módulo que não importa ou sem
-    episódio = problema (a trava não fica cega em silêncio)."""
+    """({id: [(módulo, episódio)]}, problemas) das séries que o caminho do YouTube lê. Módulo que não importa (sys.exit
+    no import inclusive) ou sem episódio = problema (a trava não fica cega em silêncio)."""
     import importlib
     pecas, probs = {}, []
     for nome in (SERIES_YOUTUBE if series is None else series):
         try:
             mod = importlib.import_module(nome)
-        except Exception as e:                     # noqa: BLE001 — fonte que não importa = série cega = reprova
+        except KeyboardInterrupt:
+            raise
+        except BaseException as e:                 # noqa: BLE001 — SystemExit no import também: série cega = reprova
             probs.append(f"série {nome}.py não importou ({type(e).__name__}: {e}) — a trava só-Instagram ficaria cega")
             continue
         n = 0
@@ -434,10 +612,11 @@ def series_youtube(series=None):
 # ------------------------------------------------------------------ checagens de lote (portões)
 def checar_episodios(fontes, legado):
     """CI (distribuicao.py --conferir) — TODO episódio de TODA série (fontes = {id: dict | [cópias]}): episódio NOVO
-    ou REESCRITO declara so_instagram; regenerativa/gravado exige true; lista fechada; cópia ambígua reprova."""
+    ou REESCRITO declara so_instagram; regenerativa/gravado exige true; lista fechada e chave suspeita; cópia ambígua e
+    id que só difere na caixa reprovam."""
     fontes = normalizar_fontes(fontes)
     p = checar_ambiguas(fontes, prefixo="(episódio)")
-    for iid in sorted(fontes):
+    for iid in sorted(fontes, key=str):
         for e in fontes[iid]:
             p += [f"{iid} (episódio): {x}" for x in problemas_marcador(e, motivo_episodio_novo(e, legado))]
     return p
@@ -464,12 +643,15 @@ def checar_posts(posts, fontes, legado):
     return p
 
 
+def _ids_texto(itens):
+    return {it.get("id") for it in itens if isinstance(it, dict) and isinstance(it.get("id"), str)}
+
+
 def checar_filas_cruzadas(reels, posts):
-    """O mesmo id nas DUAS filas: outro motor que lê as duas veria duas peças com um id só -> reprova."""
-    r = {it.get("id") for it in reels if isinstance(it, dict)}
+    """O mesmo id nas DUAS filas: outro motor que lê as duas veria duas peças com um id só -> reprova. (Item que não
+    é objeto, ou id que não é texto, é acusado por checar_posts/conferir — aqui não derruba com traceback.)"""
     return [f"{iid}: id nas DUAS filas (reels.json e posts.json) — cada peça tem um id só"
-            for iid in sorted(i for i in {it.get("id") for it in posts if isinstance(it, dict)} & r
-                              if isinstance(i, str))]
+            for iid in sorted(_ids_texto(posts) & _ids_texto(reels))]
 
 
 # ------------------------------------------------------------------ consumidores fora do Instagram
@@ -520,48 +702,106 @@ def recusar_fora_do_instagram(ep, destino, legado=None, raiz=None):
 def exigir_episodio_para_render(ep, quem, legado=None, raiz=None):
     """Para quem RENDERIZA episódio de qualquer série (gerar_reel_voz, gerar_reel_narrativo): episódio de série do
     caminho YouTube passa pela trava de quem leva peça para FORA do Instagram (recusar_fora_do_instagram); os demais,
-    pela regra do marcador (episódio NOVO ou REESCRITO declara so_instagram; regenerativa/gravado exige true)."""
+    pela regra do marcador (episódio NOVO ou REESCRITO declara so_instagram; regenerativa/gravado exige true). Id que só
+    difere na CAIXA de outro episódio é recusado: o vídeo dele (reels/_preview_<id>.mp4) sobrescreveria, no Windows, o
+    da outra peça — inclusive o Short de uma série do YouTube."""
     legado = legado_ou_sair() if legado is None else legado
     yt, probs = series_youtube()
     if probs:
         raise SystemExit(f"ABORTADO (trava só-Instagram): {probs[0]} — {quem} não renderiza às cegas.")
-    if ep.get("id") in yt:
+    recusar_colisao_de_caixa(ep.get("id"), quem, raiz=raiz, outros_ids=yt)
+    iid = ep.get("id")
+    if iid in yt:
         return recusar_fora_do_instagram(ep, f"YouTube ({quem}: episódio de série do caminho YouTube)", legado=legado,
                                          raiz=raiz)
     probs = problemas_marcador(ep, motivo_episodio_novo(ep, legado))
     if probs:
-        raise SystemExit(f"ABORTADO (trava só-Instagram): {ep.get('id')!r} não renderiza em {quem}: " + "; ".join(probs))
+        raise SystemExit(f"ABORTADO (trava só-Instagram): {iid!r} não renderiza em {quem}: " + "; ".join(probs))
 
 
-# ------------------------------------------------------------------ lista congelada: conferir e (re)congelar
+def recusar_colisao_de_caixa(iid, quem, raiz=None, outros_ids=()):
+    """Para quem RENDERIZA reels/_preview_<id>.mp4: id que só difere na CAIXA de outro episódio (de qualquer
+    episodios*.py) = SystemExit — no Windows, onde se sobe o vídeo, os dois nomes são o MESMO arquivo, e a peça
+    sobrescreveria o vídeo da outra (uma só-do-IG no lugar do Short do YouTube). Fonte que não importa = recusa."""
+    copias, erros = carregar_copias(raiz)
+    if erros:
+        raise SystemExit(f"ABORTADO (trava só-Instagram): fonte de episódio não importou ({erros[0]}) — {quem} não "
+                         "renderiza às cegas.")
+    caixa = sorted({i for i in list(copias) + list(outros_ids) if isinstance(i, str) and isinstance(iid, str)
+                    and i != iid and i.casefold() == iid.casefold()})
+    if caixa:
+        raise SystemExit(f"ABORTADO (trava só-Instagram): {iid!r} só difere na CAIXA de {caixa} — no Windows o vídeo "
+                         f"reels/_preview_{iid}.mp4 seria o mesmo arquivo; {quem} não renderiza.")
+
+
+def recusar_saida_em_reels(saida, iid, quem, raiz=None, so_padrao=False):
+    """O que se sobe ao YouTube é o ARQUIVO reels/_preview_<id>.mp4, escolhido pelo NOME: vídeo gravado DENTRO de
+    reels/ só com o nome da própria peça, _preview_<id>.mp4, comparado sem caixa — outro nome sobrescreveria o vídeo
+    de outra peça (uma só-do-IG no lugar do Short). `so_padrao`: quem só grava o arquivo-irmão no caminho padrão
+    (animado/render) recusa QUALQUER saída escolhida à mão dentro de reels/. SystemExit antes do 1º quadro."""
+    raiz = raiz or ROOT
+    pasta = os.path.normcase(os.path.realpath(os.path.join(raiz, "reels"))).casefold()
+    alvo = os.path.normcase(os.path.realpath(saida)).casefold()
+    if not (alvo == pasta or alvo.startswith(pasta.rstrip(os.sep) + os.sep)):
+        return
+    if so_padrao:
+        raise SystemExit(f"ABORTADO (trava só-Instagram): {quem}: saída {saida!r} dentro de reels/ escolhida à mão — "
+                         "só o caminho padrão grava o arquivo-irmão (prova de qual texto gerou o vídeo); tire a opção.")
+    if os.path.dirname(alvo) != pasta or os.path.basename(alvo) != f"_preview_{iid}.mp4".casefold():
+        raise SystemExit(f"ABORTADO (trava só-Instagram): {quem}: saída {saida!r} dentro de reels/ com nome de OUTRA "
+                         f"peça — o vídeo de {iid!r} só pode ser reels/_preview_{iid}.mp4 (o upload do YouTube escolhe "
+                         "o arquivo pelo nome).")
+
+
+# ------------------------------------------------------------------ lista congelada: conferir, pré-merge e (re)congelar
 DOC_LEGADO = ("O que JÁ EXISTIA quando a trava só-Instagram nasceu (decisão do Dr. de 08/12/2026, p1796784743445: a "
               "frente regenerativa e o rosto gravado entram SÓ no Instagram). Congelado: o sha256 deste arquivo está "
               "fixado em distribuicao.SHA256_LEGADO; mexer aqui sem mudar o código reprova os portões. Legado é POR "
-              "LISTA: reels (ids de reels.json), posts (ids de posts.json), episodios ({id: hash_canonico} de todos os "
-              "episodios*.py — episódio reescrito deixa de ser legado). Fora disso é NOVO: exige `formato` (item de "
-              "fila) e `so_instagram` explícito (distribuicao.py). lote_legado_pre_gate = ids do lote isento "
-              "LEGADO-PRE-GATE de aprovacoes.json: id novo posto nesse lote reprova, e só se isenta o que estava em "
-              "reels (checar_aprovacoes). Gerado por: python distribuicao.py --recongelar --base <commit>.")
+              "LISTA: reels (ids de reels.json), posts (ids de posts.json), episodios ({id: hash_episodio} de todos os "
+              "episodios*.py, o JSON canônico SEM layout — episódio reescrito deixa de ser legado). Fora disso é NOVO: "
+              "exige `formato` (item de fila) e `so_instagram` explícito (distribuicao.py). lote_legado_pre_gate = ids "
+              "do lote isento LEGADO-PRE-GATE de aprovacoes.json: id novo posto nesse lote reprova, e só se isenta o "
+              "que estava em reels (checar_aprovacoes). Gerado por: python distribuicao.py --recongelar --base "
+              "<commit> --criado-em <data> [--aceitar ids].")
 
 
-def gerar_legado(raiz, base, criado_em=None):
-    """O objeto da lista congelada a partir do repo em `raiz` (para --recongelar). Fonte ambígua, fonte que não
-    importa ou id repetido numa fila = LegadoInvalido: não se congela o que não se consegue ler sem dúvida."""
-    from checar_aprovacoes import carregar_fontes, carregar_json
+def gerar_legado(raiz, base, criado_em=None, arquivos=None):
+    """O objeto da lista congelada a partir do repo em `raiz`. Fonte ambígua, fonte que não importa, chave de marcador
+    repetida ou id repetido numa fila = LegadoInvalido: não se congela o que não se consegue ler sem dúvida.
+    `arquivos` (lista, opcional): recebe os arquivos de `raiz` que decidiram o conteúdo (as filas, o registro e todo
+    .py carregado para ler os episódios) — o --recongelar exige que estejam commitados e iguais aos de --base."""
+    from checar_aprovacoes import carregar_fontes
+    raiz = os.path.abspath(raiz)
     ids = {}
     for nome, chave in (("reels.json", "reels"), ("posts.json", "posts")):
-        lista = [it.get("id") for it in carregar_json(os.path.join(raiz, nome))]
-        if len(lista) != len(set(lista)) or any(not (isinstance(i, str) and i) for i in lista):
+        try:
+            itens = ler_json_estrito(os.path.join(raiz, nome))
+        except (OSError, ValueError) as e:
+            raise LegadoInvalido(f"{nome} ilegível ({e}) — não se congela")
+        lista = [it.get("id") if isinstance(it, dict) else None for it in (itens if isinstance(itens, list) else [None])]
+        if len(lista) != len(set(map(str, lista))) or any(not (isinstance(i, str) and i) for i in lista):
             raise LegadoInvalido(f"{nome} com id repetido ou ilegível — não se congela")
         ids[chave] = sorted(lista)
     fontes, dups, erros = carregar_fontes(raiz)
-    if dups or erros:
-        raise LegadoInvalido(f"fontes de episódio ambíguas {dups} ou que não importam {erros} — não se congela")
-    reg = carregar_json(os.path.join(raiz, "aprovacoes.json"))
+    rep = chaves_repetidas_nas_fontes(raiz)
+    if dups or erros or rep:
+        raise LegadoInvalido(f"fontes de episódio ambíguas {dups}, que não importam {erros} ou com chave repetida "
+                             f"{rep} — não se congela")
+    reg = ler_json_estrito(os.path.join(raiz, "aprovacoes.json"))
     lote = next((l for l in reg.get("lotes", []) if l.get("lote") == LOTE_LEGADO_PRE_GATE), {"episodios": []})
     lote_ids = [e.get("id") for e in lote.get("episodios", [])]
-    if len(lote_ids) != len(set(lote_ids)) or any(not (isinstance(i, str) and i) for i in lote_ids):
+    if len(lote_ids) != len(set(map(str, lote_ids))) or any(not (isinstance(i, str) and i) for i in lote_ids):
         raise LegadoInvalido(f"lote {LOTE_LEGADO_PRE_GATE} com id repetido ou ilegível — não se congela")
+    if arquivos is not None:
+        proprios = {os.path.normcase(os.path.join(ROOT, n)) for n in ("distribuicao.py", "checar_aprovacoes.py")}
+        for m in list(sys.modules.values()):
+            f = getattr(m, "__file__", None)
+            if not f or not f.endswith(".py"):
+                continue
+            f = os.path.abspath(f)
+            if os.path.normcase(f).startswith(os.path.normcase(raiz) + os.sep) and os.path.normcase(f) not in proprios:
+                arquivos.append(os.path.relpath(f, raiz).replace(os.sep, "/"))
+        arquivos += ["reels.json", "posts.json", "aprovacoes.json"]
     return {"_doc": DOC_LEGADO, "base_commit": base, "criado_em": criado_em or dt.date.today().isoformat(),
             "reels": ids["reels"], "posts": ids["posts"],
             "episodios": {k: hash_episodio(fontes[k]) for k in sorted(fontes)},
@@ -570,6 +810,167 @@ def gerar_legado(raiz, base, criado_em=None):
 
 def texto_legado(obj):
     return json.dumps(obj, ensure_ascii=False, indent=1) + "\n"
+
+
+def _git(raiz, *args):
+    try:
+        r = subprocess.run(["git", *args], cwd=raiz, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    except OSError as e:
+        return 127, "", str(e)
+    return r.returncode, (r.stdout or "").strip(), (r.stderr or "").strip()
+
+
+def recongelar(raiz, base, criado_em, aceitar=(), anterior=None):
+    """--recongelar: (objeto da lista nova, linhas do relatório). LegadoInvalido (nada se escreve) quando:
+    --criado-em não é AAAA-MM-DD; não há lista vigente válida para comparar; --base não é um commit (git rev-parse);
+    as ENTRADAS da lista (filas, registro, episodios*.py e o que eles importam) têm mudança não commitada, ou não são as
+    mesmas em --base e no HEAD; o lote LEGADO-PRE-GATE cresceria; ou algum id ENTRARIA sem decisão. Entra = id novo
+    em reels.json/posts.json/episódios ou episódio legado reescrito no lugar; cada um precisa vir em `aceitar`, e
+    peça só-do-Instagram (ou em dúvida) fica SEMPRE de fora — continua cobrada como peça nova (aceitá-la reprova)."""
+    rel = []
+    if not (isinstance(criado_em, str) and _DATA.match(criado_em)):
+        raise LegadoInvalido("--criado-em AAAA-MM-DD é obrigatório: a lista só se regenera byte a byte com a mesma data")
+    try:
+        dt.date.fromisoformat(criado_em)
+    except ValueError:
+        raise LegadoInvalido(f"--criado-em {criado_em!r} não é uma data")
+    if anterior is None:
+        raise LegadoInvalido("sem a lista vigente válida não há com o que comparar: restaure distribuicao_legado.json "
+                             "(git checkout) antes de recongelar")
+    rc, sha, err = _git(raiz, "rev-parse", "--verify", "--quiet", f"{base}^{{commit}}")
+    if rc != 0 or not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise LegadoInvalido(f"--base {base!r} não é um commit deste repositório (git rev-parse: {err or rc})")
+    arquivos = []
+    obj = gerar_legado(raiz, sha, criado_em, arquivos=arquivos)
+    specs = sorted(set(arquivos)) + [":(glob)episodios*.py", ":(glob)episodio_*.py"]
+    rc, out, err = _git(raiz, "status", "--porcelain", "--untracked-files=all", "--", *specs)
+    if rc != 0:
+        raise LegadoInvalido(f"git status falhou ({err or rc}) — sem provar a árvore limpa não se congela")
+    if out:
+        raise LegadoInvalido(f"árvore SUJA nas entradas da lista (git status): {out.splitlines()[:5]} — congele só o que "
+                             "está commitado")
+    rc, _out, err = _git(raiz, "diff", "--quiet", sha, "HEAD", "--", *specs)
+    if rc == 1:
+        raise LegadoInvalido(f"as entradas da lista (filas, registro, episódios) em --base {sha[:12]} não são as do HEAD "
+                             "— use como --base o commit cujas filas e episódios são os desta árvore (o main do "
+                             "momento, depois do rebase)")
+    if rc != 0:
+        raise LegadoInvalido(f"git diff falhou ({err or rc})")
+    copias, _erros = carregar_copias(raiz)
+    filas = {}
+    for nome in FILAS:
+        for it in ler_json_estrito(os.path.join(raiz, nome)):
+            filas.setdefault(it["id"], []).append(it)
+    novos = {"reels.json": sorted(set(obj["reels"]) - anterior.reels),
+             "posts.json": sorted(set(obj["posts"]) - anterior.posts),
+             "episódios novos": sorted(set(obj["episodios"]) - set(anterior.episodios))}
+    reescritos, so_definicao = [], 0
+    for i in sorted(set(obj["episodios"]) & set(anterior.episodios)):
+        velho = anterior.episodios[i]
+        if velho == obj["episodios"][i]:
+            continue
+        if velho == _hash_v1(copias[i][0]):
+            so_definicao += 1                        # mesmo conteúdo: só a definição do hash mudou (layout fora)
+        else:
+            reescritos.append(i)
+    novos["episódios legados REESCRITOS"] = reescritos
+    lote_novo = sorted(set(obj["lote_legado_pre_gate"]) - anterior.lote_legado_pre_gate)
+    if lote_novo:
+        raise LegadoInvalido(f"o lote {LOTE_LEGADO_PRE_GATE} cresceria com {lote_novo} — ele é a ISENÇÃO de aprovação "
+                             "clínica do legado e não cresce (nem recongelando)")
+    entram = set().union(*novos.values())
+    presas = sorted(i for i in entram if any(so_instagram(d) for d in copias.get(i, []) + filas.get(i, [])))
+    aceitar = {a for a in aceitar if a}
+    if aceitar & set(presas):
+        raise LegadoInvalido(f"--aceitar com peça só-do-Instagram (ou em dúvida) {sorted(aceitar & set(presas))}: ela "
+                             "não entra na lista legada — fica cobrada como peça nova, com o marcador dela")
+    sobra = sorted(aceitar - entram)
+    if sobra:
+        raise LegadoInvalido(f"--aceitar com id que não entra na lista: {sobra} — a lista de aceite tem de ser a exata")
+    sem_decisao = sorted(entram - set(presas) - aceitar)
+    if sem_decisao:
+        detalhe = "; ".join(f"{k}: {[i for i in v if i in sem_decisao]}" for k, v in novos.items()
+                            if any(i in sem_decisao for i in v))
+        raise LegadoInvalido(f"estes ids ENTRARIAM na lista legada sem decisão — {detalhe}. Confira cada peça (o TEXTO "
+                             "não é regenerativa nem rosto gravado) e repita com --aceitar " + ",".join(sem_decisao))
+    for i in presas:                                 # só-do-IG: fica de fora (o reescrito guarda o hash velho)
+        if i in obj["reels"]:
+            obj["reels"] = [x for x in obj["reels"] if x != i or x in anterior.reels]
+        if i in obj["posts"]:
+            obj["posts"] = [x for x in obj["posts"] if x != i or x in anterior.posts]
+        if i in obj["episodios"]:
+            if i in anterior.episodios:
+                obj["episodios"][i] = anterior.episodios[i]
+            else:
+                del obj["episodios"][i]
+    saem = sorted((anterior.reels - set(obj["reels"])) | (anterior.posts - set(obj["posts"]))
+                  | (set(anterior.episodios) - set(obj["episodios"])))
+    rel.append(f"base: {sha} | criado_em: {criado_em} | entradas commitadas e iguais às do HEAD ({len(set(arquivos))} "
+               "arquivo(s))")
+    rel.append(f"lista vigente: {anterior.contagens()}")
+    for k, v in novos.items():
+        rel.append(f"entram ({k}): {[i for i in v if i not in presas] or 'nenhum'}")
+    rel.append(f"ficam FORA (só do Instagram ou em dúvida; seguem cobradas como peça nova): {presas or 'nenhuma'}")
+    rel.append(f"saem (não estão mais nas filas/episódios): {saem or 'nenhum'}")
+    if so_definicao:
+        rel.append(f"episódios com o MESMO conteúdo cujo hash mudou só de definição (layout fora do hash): {so_definicao}")
+    return obj, rel
+
+
+def divergencias(raiz=None, legado=None):
+    """--pre-merge: o que entrou depois do congelamento — id novo em reels.json/posts.json, episódio novo e episódio
+    legado REESCRITO no lugar (correção de texto, como d9e1afd e ee7a7ab). -> (linhas, n_sem_marcador). Cada peça vem
+    com os problemas de marcador que os portões cobrariam dela (o 1º publish depois do merge pararia a fila inteira)."""
+    raiz = raiz or ROOT
+    legado = carregar_legado() if legado is None else legado
+    copias, erros = carregar_copias(raiz)
+    linhas, n_ruins = [], 0
+    for x in erros:
+        linhas.append(f"  [ERRO] fonte de episódio não importou ({x})"); n_ruins += 1
+    try:
+        from episodios_entretenimento import EPISODIOS_ENTRETENIMENTO as entret
+    except KeyboardInterrupt:
+        raise
+    except BaseException as e:                       # noqa: BLE001
+        linhas.append(f"  [ERRO] episodios_entretenimento.py não importou ({type(e).__name__}: {e})"); n_ruins += 1
+        entret = []
+    por_id = {e.get("id"): e for e in entret if isinstance(e, dict)}
+    for nome in FILAS:
+        try:
+            itens = ler_json_estrito(os.path.join(raiz, nome))
+        except (OSError, ValueError) as e:
+            linhas.append(f"  [ERRO] {nome} ilegível ({e})"); n_ruins += 1
+            continue
+        novos = []
+        for it in itens if isinstance(itens, list) else []:
+            iid = it.get("id") if isinstance(it, dict) else None
+            if not isinstance(iid, str):
+                linhas.append(f"  [ERRO] {nome}: item sem id legível ({str(it)[:60]})"); n_ruins += 1
+                continue
+            kw = (dict(origem=por_id.get(iid), amarrado=iid in por_id) if nome == "reels.json" else {})
+            if not motivo_item_novo(it, legado, nome, **kw):
+                continue
+            eps = copias.get(iid, [])
+            p = (problemas_item(it, legado, nome, episodios=eps, **kw)
+                 + [f"episódio: {x}" for x in problemas_episodios_da_peca(it, legado, nome, episodios=eps, **kw)])
+            novos.append((iid, p))
+        linhas.append(f"ids NOVOS em {nome}: {len(novos)}")
+        for iid, p in novos:
+            n_ruins += bool(p)
+            linhas.append(f"  {iid}: " + ("; ".join(p) if p else "marcado (os portões aceitam)"))
+    for rotulo, cond in (("episódios NOVOS (id fora da lista)", lambda m: m is True),
+                         ("episódios legados REESCRITOS no lugar", lambda m: isinstance(m, str))):
+        achados = []
+        for iid in sorted(copias, key=str):
+            for e in copias[iid]:
+                m = motivo_episodio_novo(e, legado)
+                if m is not None and cond(m):
+                    achados.append((iid, problemas_marcador(e, m)))
+        linhas.append(f"{rotulo}: {len(achados)}")
+        for iid, p in achados:
+            n_ruins += bool(p)
+            linhas.append(f"  {iid}: " + ("; ".join(p) if p else "marcado (os portões aceitam)"))
+    return linhas, n_ruins
 
 
 def conferir_tudo(raiz=None):
@@ -585,6 +986,11 @@ def conferir_tudo(raiz=None):
                    f"conferidos: {sum(len(v) for v in copias.values())} cópia(s) de {len(copias)} id(s)")
 
 
+def _uso():
+    print("\n".join(l.strip() for l in __doc__.strip().split("Uso:")[1].strip().splitlines()))
+    return 2
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv == ["--conferir"]:
@@ -596,8 +1002,42 @@ def main(argv=None):
             return 1
         print(f"OK: {resumo}")
         return 0
-    if len(argv) == 3 and argv[0] == "--recongelar" and argv[1] == "--base" and argv[2]:
-        obj = gerar_legado(ROOT, argv[2])
+    if argv == ["--pre-merge"]:
+        try:
+            leg = carregar_legado()
+        except LegadoInvalido as e:
+            print(f"REPROVADO: {e}")
+            return 1
+        linhas, n_ruins = divergencias(legado=leg)
+        print(f"PRÉ-MERGE da trava só-Instagram — o que entrou depois do congelamento (legado: {leg.contagens()})")
+        for x in linhas:
+            print(x)
+        if n_ruins:
+            print(f"REPROVADO: {n_ruins} peça(s) sem o marcador que os portões cobram — o 1º publish depois do merge "
+                  "pararia a fila INTEIRA. Ver docs/02_RUNBOOK.md §14: antes da aprovação, marcar; já aprovada e "
+                  "renderizada (ou legado corrigido no lugar), conferir o texto e recongelar com --aceitar.")
+            return 1
+        print("OK: nada sem marcador (o que entrou já declara so_instagram, ou nada entrou).")
+        return 0
+    if argv and argv[0] == "--recongelar":
+        opts, i = {}, 1
+        while i < len(argv):
+            if argv[i] in ("--base", "--criado-em", "--aceitar") and i + 1 < len(argv) and argv[i] not in opts:
+                opts[argv[i]] = argv[i + 1]
+                i += 2
+            else:
+                return _uso()
+        if "--base" not in opts or not opts["--base"]:
+            return _uso()
+        try:
+            obj, rel = recongelar(ROOT, opts["--base"], opts.get("--criado-em"),
+                                  aceitar=[a.strip() for a in opts.get("--aceitar", "").split(",")],
+                                  anterior=carregar_legado())
+        except LegadoInvalido as e:
+            print(f"NÃO RECONGELADO (nada foi escrito): {e}")
+            return 1
+        for x in rel:
+            print(x)
         with open(ARQ_LEGADO, "w", encoding="utf-8", newline="\n") as f:
             f.write(texto_legado(obj))
         with open(ARQ_LEGADO, "rb") as f:
@@ -605,14 +1045,23 @@ def main(argv=None):
         print(f"{os.path.basename(ARQ_LEGADO)} reescrito: {len(obj['reels'])} reels, {len(obj['posts'])} posts, "
               f"{len(obj['episodios'])} episódios, lote {len(obj['lote_legado_pre_gate'])}.\n"
               f"Ponha em distribuicao.SHA256_LEGADO: {sha}\n"
-              "Até a constante mudar, TODOS os portões ficam vermelhos (de propósito).")
+              + ("(igual à constante atual: nada muda.)" if sha == SHA256_LEGADO else
+                 "Até a constante mudar, TODOS os portões ficam vermelhos (de propósito)."))
         return 0
-    print(__doc__.strip().splitlines()[-2].strip())
-    print(__doc__.strip().splitlines()[-1].strip())
-    return 2
+    return _uso()
 
 
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    sys.exit(main())
+    # revisão 2 (09/12/2026): sys.exit(0) de um módulo importado (episodios*.py sem a guarda de __main__) no meio
+    # do portão NÃO é aprovação — o exit 0 só sai do veredito; o resto vira REPROVADO (falha fechado)
+    try:
+        _rc = main()
+    except SystemExit as _e:
+        if _e.code in (0, None):
+            print("REPROVADO: encerrado por sys.exit(0) de um módulo importado ANTES do veredito — sem veredito não há "
+                  "aprovação (trava só-Instagram)")
+            sys.exit(1)
+        raise
+    sys.exit(_rc)

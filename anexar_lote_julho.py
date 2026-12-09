@@ -39,7 +39,7 @@ def main():
         if rid in existing:
             print("pulando (ja no reels.json):", rid); continue
         marca = D.marcador_do_episodio(ep)
-        D.exigir_item_da_fila({"id": rid, **marca}, ep)   # antes de medir/anexar: falha ALTO
+        D.exigir_item_da_fila({"id": rid, **marca}, ep, so_legado="anexar_lote_julho")   # antes de medir/anexar: falha ALTO
         video = "reels/_preview_" + rid + ".mp4"
         path = os.path.join(ROOT, video)
         if not os.path.exists(path):

@@ -74,6 +74,13 @@ def main():
     tmp = a.tmp or os.path.join(ROOT, ".animado_tmp", ep["id"])
     os.makedirs(tmp, exist_ok=True)
     mp4 = a.saida or os.path.join(ROOT, "reels", f"_preview_{ep['id']}.mp4")
+    # trava só-Instagram (revisão 2, 09/12/2026): o upload do YouTube escolhe reels/_preview_<id>.mp4 pelo NOME —
+    # --saida dentro de reels/ gravaria vídeo sem o arquivo-irmão (ou sobre o de outra peça), e id que só difere na
+    # caixa de outro episódio é o MESMO arquivo no Windows. Antes do 1º quadro.
+    import distribuicao as D
+    if a.saida:
+        D.recusar_saida_em_reels(a.saida, ep["id"], "animado/render", so_padrao=True)
+    D.recusar_colisao_de_caixa(ep["id"], "animado/render")
     import regra_reels
     if ep["formato"] == "conversa":
         from animado import conversa as mod

@@ -27,8 +27,17 @@ DA trava — não "algum problema") e NEGATIVO (o certo TEM de passar).
      item de fila marcado, fila ilegível também) e deixa passar o que pode sair; gate_youtube reprova peça só-do-IG
      em seo_*.json, irmão _yt_, séries (TODAS as cópias), item de fila e episódio legado reescrito (o CLI fica
      vermelho com e sem filtro de ids); gerar_reel_voz/gerar_reel_narrativo passam pela trava logo depois do get().
-Teste de mutação (09/12/2026): 74 mutações, cada uma desliga UMA trava ou reabre um furo da revisão; as 74 derrubam
-este arquivo (ver o rodapé do commit).
+  G. revisão 2 (09/12/2026): a CHAVE ('família' NFC/NFD, 'Formato', espaço, homóglifo, não-texto) reprova e prende
+     no publish, no CI, na variante e no gate_youtube; chave de marcador REPETIDA (JSON e dict literal) reprova; o
+     escritor recusa marcador torto (e a especificação inteira passa pela regra); sys.exit() no import vira erro nos
+     três CLIs (exit 0 só sai do veredito); hash do episódio legado sem o layout posicional (cascata provada);
+     --recongelar (lista quem entra, --aceitar, só-do-IG fica fora, rev-parse, árvore limpa, entradas = HEAD, data
+     fixa, lote não cresce) e --pre-merge em repositórios sintéticos; caixa do id e nome do vídeo em reels/; item
+     ilegível sem traceback; auto-teste do checar_aprovacoes com lote vazio; o `if` do ci-testes; escritor de lâmina
+     não anexa peça nova.
+Os controles NEGATIVOS não dependem da fila do dia: comparam com o veredito dos dados reais (o que a adição sintética
+trouxe A MAIS) ou usam fila sintética. O veredito dos dados reais é checagem à parte, rotulada "dados reais".
+Teste de mutação: ver o rodapé dos commits (26dd7f3: 74 mutações; revisão 2: MUTACOES_R2).
 Uso: python test_distribuicao.py   (exit 0 = todas as travas provadas; 1 = trava morta ou portão reprovando o certo)
 """
 import ast
@@ -189,7 +198,9 @@ def bloco_regra():
     checa("negativo: familia/formato da lista com so_instagram false não prendem",
           not D.so_instagram({"familia": "pediatria", "formato": "como_funciona", "so_instagram": False})
           and not D.so_instagram({"familia": "reconstrucao"}) and not D.so_instagram({}))
-    checa("negativo: todos os formatos e famílias da fila real estão na lista fechada",
+    checa("negativo: todo valor da LISTA FECHADA (FAMILIAS x FORMATOS) passa em valores_desconhecidos",
+          not [x for f in D.FAMILIAS for fo in D.FORMATOS for x in D.valores_desconhecidos({"familia": f, "formato": fo})])
+    checa("dados reais: todos os formatos e famílias da fila real estão na lista fechada",
           not [x for r in carregar("reels.json") + carregar("posts.json") for x in D.valores_desconhecidos(r)])
 
     # legado POR LISTA (revisão 09/12/2026: a união deixava id legado numa lista valer como legado em outra)
@@ -401,9 +412,14 @@ def bloco_portao():
     vivos = ids_vivos()
     pend_r = sum(1 for r in reels if r["id"] not in publicados)
     pend_p = sum(1 for p in posts if p["id"] not in publicados)
-    pr = ce.conferir(verbose=False)
-    checa(f"negativo: fila REAL passa — {len(reels)} reels ({pend_r} pendentes) + {len(posts)} posts ({pend_p} pendentes)",
-          pr == [], pr[:3])
+    # revisão 2 (A8): o veredito dos dados reais é UMA checagem rotulada "dados reais"; os controles negativos abaixo
+    # comparam com ele (o que a adição sintética trouxe A MAIS), para um defeito da fila do dia não ser atribuído a eles
+    base = ce.conferir(verbose=False)
+    checa(f"dados reais: fila REAL passa — {len(reels)} reels ({pend_r} pendentes) + {len(posts)} posts ({pend_p} "
+          "pendentes)", base == [], base[:3])
+
+    def novos(pr):
+        return [x for x in pr if x not in base]
     lam = {"id": "t_lamina_nova", "video": "reels/t.mp4", "caption": "x", "voz_ia": False}
     pr = ce.conferir(reels=reels + [lam], verbose=False)
     checa("positivo: lâmina NOVA (sem formato) na fila real reprova — o pulo de lâmina antiga é só do legado",
@@ -436,7 +452,7 @@ def bloco_portao():
           tem(pr, "t_post_regen (posts.json): id NOVO sem `so_instagram`") and tem(pr, "t_post_regen (posts.json): familia"),
           pr[:3])
     pr = ce.conferir(posts=posts + [dict(post, so_instagram=True)], verbose=False)
-    checa("negativo: post NOVO regenerativa com so_instagram true passa", pr == [], pr[:3])
+    checa("negativo: post NOVO regenerativa com so_instagram true passa", novos(pr) == [], novos(pr)[:3])
     pr = ce.conferir(posts=posts + [dict(post, familia="Regenerativa ", so_instagram=False)], verbose=False)
     checa("positivo: post NOVO com familia 'Regenerativa ' (grafia trocada) e so_instagram false reprova",
           tem(pr, "t_post_regen (posts.json): familia 'Regenerativa ' exige so_instagram: true"), pr[:3])
@@ -499,7 +515,7 @@ def bloco_portao():
     f_rasc = dict(copias, t_rascunho_pos_op=[rasc])
     pr = ce.conferir(fontes=f_rasc, verbose=False)
     checa("negativo: RASCUNHO novo de OUTRA série (pos-op) sem so_instagram, FORA da fila, não derruba o publish",
-          pr == [], pr[:3])
+          novos(pr) == [], novos(pr)[:3])
     pr = ce.conferir(fontes=f_rasc, posts=posts + [{"id": "t_rascunho_pos_op", "formato": "carrossel",
                                                      "so_instagram": False, "images": ["images/a.jpg"], "caption": "x"}],
                      verbose=False)
@@ -511,7 +527,7 @@ def bloco_portao():
     rasc_e = dict(copy.deepcopy(cf), id="t_rascunho_entret")
     pr = ce.conferir(eps=list(episodios_reais()) + [rasc_e], verbose=False)
     checa("negativo: RASCUNHO novo em episodios_entretenimento (cópia válida, id novo, sem so_instagram), fora da fila, "
-          "não derruba o publish", pr == [], pr[:3])
+          "não derruba o publish", novos(pr) == [], novos(pr)[:3])
     p = D.checar_episodios(dict(copias, t_rascunho_entret=[rasc_e]), leg)
     checa("positivo: o mesmo rascunho do entretenimento reprova no CI e no render (checar_episodio acima)",
           tem(p, "t_rascunho_entret (episódio): id NOVO sem `so_instagram`"), p[:3])
@@ -566,7 +582,8 @@ def bloco_portao():
     checa(f"positivo: episódio de outra série ({nome_alvo}) só-do-IG e item LEGADO da fila sem true reprova",
           tem(pr, f"{nome_alvo}: distribuição (fila): o episódio é SÓ do Instagram"), pr[:3])
     pr = ce.conferir(fontes=copias, verbose=False)
-    checa("negativo: as fontes reais (todas as cópias) passam", pr == [], pr[:3])
+    checa("negativo: as fontes reais injetadas (todas as cópias) dão o mesmo veredito que o disco",
+          novos(pr) == [] and [x for x in base if x not in pr] == [], novos(pr)[:3])
 
 
 # ------------------------------------------------------------------ D. checar_aprovacoes
@@ -602,10 +619,20 @@ def bloco_aprovacoes():
            "--isentar-lote", LOTE]
     r = subprocess.run(cmd + ["--fila", "reels.json", "--aprovacoes", "aprovacoes.json"], cwd=ROOT, capture_output=True,
                        text=True, encoding="utf-8", env=env_utf8())
-    checa("negativo: o passo do publish.yml (checar_aprovacoes … --isentar-lote LEGADO-PRE-GATE) passa com a fila real",
-          r.returncode == 0, ultima(r))
+    checa("dados reais: o passo do publish.yml (checar_aprovacoes … --isentar-lote LEGADO-PRE-GATE) passa com a fila "
+          "real", r.returncode == 0, ultima(r))
     tmp = tempfile.mkdtemp(prefix="test_distrib_aprov_")
     try:
+        isentos_reais, _p, _a = ca.ids_isentos(reg, [LOTE])
+        fila_iso = [it for it in carregar("reels.json") if it.get("id") in isentos_reais]
+        if fila_iso:
+            r = subprocess.run(cmd + ["--fila", escreve(tmp, "fila_isentos.json", fila_iso), "--aprovacoes",
+                                      "aprovacoes.json"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                               env=env_utf8())
+            checa(f"negativo: o mesmo passo com fila SINTÉTICA só de itens isentos pelo lote congelado ({len(fila_iso)}) "
+                  "passa", r.returncode == 0, ultima(r))
+        else:
+            print(f"    (nenhum item da fila isento pelo lote {LOTE}: sem controle negativo sintético do --isentar-lote)")
         r = subprocess.run(cmd + ["--fila", "reels.json", "--aprovacoes", escreve(tmp, "aprovacoes.json", reg2)], cwd=ROOT,
                            capture_output=True, text=True, encoding="utf-8", env=env_utf8())
         checa("positivo: o mesmo passo, com id novo no lote congelado, sai VERMELHO (exit 1) e nomeia o id",
@@ -881,6 +908,23 @@ def bloco_escritores():
             m = sai(run)
             checa(f"positivo: {nome} recusa post NOVO regenerativa com so_instagram false",
                   m and "exige so_instagram: true" in m and not slides, m)
+            # revisão 2 (A2): a chave torta na especificação é recusada — e, mesmo que o marcador voltasse a lavá-la, a
+            # especificação INTEIRA passa pela regra (origem=spec)
+            mod.POSTS = [("t_post_" + nome, [{"variant": "dark"}], "Peça nova",
+                          {"formato": "carrossel", "família": "regenerativa", "so_instagram": False})]
+            m = sai(run)
+            checa(f"positivo: {nome} recusa especificação com 'família' (chave torta) ANTES do render, sem mexer em "
+                  "posts.json", m and "parece familia" in m and not slides and ler_json(pj) == posts0, m)
+            s_mp = D.marcador_do_post
+            try:
+                D.marcador_do_post = lambda spec: {k: spec[k] for k in ("formato", "familia", "so_instagram")
+                                                   if k in (spec or {})}
+                m = sai(run)
+            finally:
+                D.marcador_do_post = s_mp
+            checa(f"positivo: {nome} — mesmo com o marcador lavando a chave (a cópia antiga), a especificação INTEIRA "
+                  "passa pela regra e o post é recusado", m and "parece familia" in m and not slides
+                  and ler_json(pj) == posts0, m)
             mod.POSTS = [("t_post_" + nome, [{"variant": "dark"}], "Peça nova", {"formato": "carrossel", "so_instagram": False})]
             m = sai(run)
             novo = next((p for p in ler_json(pj) if p["id"] == "t_post_" + nome), {})
@@ -928,9 +972,15 @@ print("SEM_DESFECHO"); sys.exit(4)
 DRIVER_GATE_YT = r'''
 import sys
 sys.path.insert(0, sys.argv[1])
+import checar_cfm, _lint_seo
 import gate_youtube as gy
-gy.checar_distribuicao = lambda *a, **k: (["t_semeado [seo_t.json]: é SÓ do Instagram (semeado pelo teste)"], 1)
-sys.argv = ["gate_youtube.py"] + sys.argv[2:]
+modo = sys.argv[2]
+# [1/3] e [2/3] neutros (dublês com a assinatura real): o que se testa é o [3/3], sem depender da fila do dia
+checar_cfm.auditar_seo_youtube = lambda caminho=None: ([], [])
+_lint_seo.lint_entry = lambda eid, e: (100, [], False)
+_so_ig = ["t_semeado [seo_t.json]: é SÓ do Instagram (semeado pelo teste)"] if modo == "semeado" else []
+gy.checar_distribuicao = lambda raiz=None, fontes=None, legado=None, ids_series=None, filas=None: (list(_so_ig), 1)
+sys.argv = ["gate_youtube.py"] + sys.argv[3:]
 gy.main()
 '''
 
@@ -1018,9 +1068,9 @@ def bloco_consumidores():
           sai(D.recusar_fora_do_instagram, cf, "YouTube") is None)
 
     import gate_youtube as gy
-    probs, n = gy.checar_distribuicao()
-    checa(f"negativo: gate_youtube — as {n} peças reais do caminho YouTube (séries + seo_*.json + _yt_ + filas) passam",
-          probs == [] and n > 0, probs[:3])
+    base_yt, n = gy.checar_distribuicao()
+    checa(f"dados reais: gate_youtube — as {n} peças reais do caminho YouTube (séries + seo_*.json + _yt_ + filas) "
+          "passam", base_yt == [] and n > 0, base_yt[:3])
     tmp = tempfile.mkdtemp(prefix="test_distrib_yt_")
     try:
         os.makedirs(os.path.join(tmp, "reels"))
@@ -1113,15 +1163,21 @@ def bloco_consumidores():
     finally:
         del PO.POS_OP[n0:]
     probs, _n = gy.checar_distribuicao()
-    checa("negativo: POS_OP restaurado, gate_youtube real volta a passar", probs == [], probs[:3])
+    checa("negativo: POS_OP restaurado, gate_youtube volta ao veredito de antes (a mudança em memória não vaza)",
+          probs == base_yt, probs[:3])
 
     r = subprocess.run([sys.executable, "gate_youtube.py"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
                        env=env_utf8())
-    checa("negativo: gate_youtube.py (CLI) com os dados reais sai verde", r.returncode == 0 and "PASS" in r.stdout, ultima(r))
+    checa("dados reais: gate_youtube.py (CLI) com os dados reais sai verde", r.returncode == 0 and "PASS" in r.stdout,
+          ultima(r))
     um_id = sorted(carregar("seo_episodios.json"))[0]
+    r = subprocess.run([sys.executable, "-c", DRIVER_GATE_YT, ROOT, "limpo"], cwd=ROOT, capture_output=True, text=True,
+                       encoding="utf-8", env=env_utf8())
+    checa("negativo: gate_youtube.py (CLI) com [1/3], [2/3] e [3/3] limpos (dublês) sai verde — independe da fila do dia",
+          r.returncode == 0 and ">>> PASS" in r.stdout, ultima(r))
     for filtro in ([], [um_id]):
-        r = subprocess.run([sys.executable, "-c", DRIVER_GATE_YT, ROOT] + filtro, cwd=ROOT, capture_output=True, text=True,
-                           encoding="utf-8", env=env_utf8())
+        r = subprocess.run([sys.executable, "-c", DRIVER_GATE_YT, ROOT, "semeado"] + filtro, cwd=ROOT, capture_output=True,
+                           text=True, encoding="utf-8", env=env_utf8())
         checa(f"positivo: gate_youtube.py (CLI{' com filtro ' + um_id if filtro else ''}) com peça só-do-IG semeada sai "
               "VERMELHO — o passo [3/3] entra nos bloqueios e independe do filtro",
               r.returncode == 1 and "[SO-IG] t_semeado" in r.stdout and ">>> FAIL" in r.stdout, ultima(r))
@@ -1166,6 +1222,571 @@ def bloco_consumidores():
               prox.startswith("D.exigir_episodio_para_render(epi"), prox)
 
 
+# ------------------------------------------------------------------ G. revisão 2 (09/12/2026)
+DRIVER_SYSEXIT = r'''
+import importlib, os, runpy, sys
+raiz, alvo, script = sys.argv[1], sys.argv[2], sys.argv[3]
+sys.path.insert(0, raiz)
+if alvo.startswith("import:"):
+    # o episodios*.py `alvo` chama sys.exit(0) ao ser importado (script sem a guarda de __main__)
+    _nome, _real = alvo[len("import:"):], importlib.import_module
+    def _import_module(name, package=None):
+        if name == _nome:
+            raise SystemExit(0)
+        return _real(name, package)
+    importlib.import_module = _import_module
+elif alvo.startswith("funcao:"):
+    # sys.exit(0) no MEIO do portão, fora das guardas de import: só a guarda do __main__ segura (o dublê levanta na
+    # 1ª chamada, qualquer que seja a assinatura; se a função não for chamada, o run sai 0 e o controle FALHA)
+    _mod, _fn = alvo[len("funcao:"):].rsplit(".", 1)
+    _m = importlib.import_module(_mod)
+    def _sai(*_a, **_k):
+        raise SystemExit(0)
+    setattr(_m, _fn, _sai)
+os.chdir(raiz)
+sys.argv = [script] + sys.argv[4:]
+runpy.run_path(os.path.join(raiz, script), run_name="__main__")
+'''
+
+
+DRIVER_AUTOTESTE_LOTE_VAZIO = r'''
+import os, runpy, sys
+raiz = sys.argv[1]
+sys.path.insert(0, raiz)
+import distribuicao as D
+_real = D.carregar_legado
+def _sem_lote_na_fila(caminho=None, sha_esperado=None):
+    leg = _real(caminho, sha_esperado)            # a lista REAL, sem os ids do lote que estavam na fila
+    return D.Legado(reels=leg.reels, posts=leg.posts, episodios=leg.episodios,
+                    lote_legado_pre_gate=leg.lote_legado_pre_gate - leg.reels)
+D.carregar_legado = _sem_lote_na_fila
+os.chdir(raiz)
+sys.argv = ["checar_aprovacoes.py", "--auto-teste"]
+runpy.run_path(os.path.join(raiz, "checar_aprovacoes.py"), run_name="__main__")
+'''
+
+
+def roda_cli(script, alvo="nenhum", *args):
+    r = subprocess.run([sys.executable, "-c", DRIVER_SYSEXIT, ROOT, alvo, script, *args], cwd=ROOT,
+                       capture_output=True, text=True, encoding="utf-8", env=env_utf8())
+    return r.returncode, (r.stdout or "") + (r.stderr or "")
+
+
+def modulo_tmp(pasta, nome, texto):
+    """Escreve `pasta/nome.py` e tira `nome` do cache de imports (o teste reescreve o mesmo módulo)."""
+    with open(os.path.join(pasta, nome + ".py"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(texto)
+    sys.modules.pop(nome, None)
+    import importlib
+    importlib.invalidate_caches()
+
+
+def git_tmp(pasta, *args):
+    r = subprocess.run(["git", "-c", "user.email=teste@local", "-c", "user.name=teste", *args], cwd=pasta,
+                       capture_output=True, text=True, encoding="utf-8")
+    return r.stdout.strip()
+
+
+def erro_de(fn, *a, **k):
+    try:
+        fn(*a, **k)
+    except (D.LegadoInvalido, D.FilaIlegivel, ValueError) as e:
+        return str(e)
+    return None
+
+
+def passo_do_yml(texto, run):
+    """O bloco de um passo do workflow (do '- name:' ao próximo) que roda `run`."""
+    import re
+    blocos = re.split(r"\n(?=\s*- name:)", texto.replace("\r\n", "\n"))
+    return next((b for b in blocos if f"run: {run}" in b), "")
+
+
+def roda_mesmo_se_falhar(bloco):
+    import re
+    return re.search(r"^\s*if:\s*\$\{\{\s*!cancelled\(\)\s*\}\}\s*$", bloco, re.M) is not None
+
+
+def bloco_revisao2():
+    print("\nG) revisão 2 (09/12/2026): chave torta e repetida, sys.exit no import, hash sem layout, --recongelar, "
+          "--pre-merge, caixa e nome do vídeo, item ilegível, yml")
+    import types
+    import unicodedata
+    import checar_entretenimento as ce
+    import checar_aprovacoes as ca
+    import gate_youtube as gy
+    leg = D.carregar_legado()
+    reels, posts = carregar("reels.json"), carregar("posts.json")
+    base = ce.conferir(verbose=False)
+
+    def novos(pr):                                 # o que a adição sintética trouxe além do veredito dos dados reais
+        return [x for x in pr if x not in base]
+
+    # G1. a CHAVE (A1): 'família' NFC/NFD, 'Formato', espaço, homóglifo e não-texto desligavam a trava com exit 0
+    nfc, nfd = unicodedata.normalize("NFC", "família"), unicodedata.normalize("NFD", "família")
+    tortas = (("'família' (acento composto, NFC)", nfc, "regenerativa", "parece familia"),
+              ("'família' (acento decomposto, NFD)", nfd, "regenerativa", "parece familia"),
+              ("'Formato'", "Formato", "gravado", "parece formato"),
+              ("'familia ' (espaço no fim)", "familia ", "regenerativa", "parece familia"),
+              ("'fоrmato' (о cirílico)", "fоrmato", "gravado", "homóglifo"),
+              ("'so_instagrаm' (а cirílico)", "so_instagrаm", True, "homóglifo"),
+              ("'so_Instagram'", "so_Instagram", True, "parece so_instagram"))
+    for rot, k, v, msg in tortas + (("1 (chave que não é texto)", 1, "x", "não é texto"),):
+        p = D.problemas_chaves({k: v})
+        checa(f"positivo: chave {rot} é DÚVIDA — acusada e PRENDE ao Instagram",
+              tem(p, msg) and D.so_instagram({k: v, "so_instagram": False}), p)
+    comuns = {"id": "x", "familia": "pediatria", "formato": "carrossel", "so_instagram": False, "caption": "c",
+              "layout": "l", "scenes": [], "motif_family": "m", "hash_motor_ig": "h", "_teste": 1, "title_alt": "t"}
+    checa("negativo: as chaves canônicas e as comuns do repo não são acusadas nem prendem",
+          D.problemas_chaves(comuns) == [] and not D.so_instagram(comuns), D.problemas_chaves(comuns))
+    reais = [x for d in reels + posts if isinstance(d, dict) for x in D.problemas_chaves(d)]
+    checa("dados reais: nenhuma chave de reels.json/posts.json é acusada", reais == [], reais[:3])
+
+    # ponta a ponta no portão do publish, com peça LEGADA sintética (sem marcador, nada é exigido dela — antes a chave
+    # torta passava calada) e com peça NOVA
+    kw_l = dict(legado=legado_mais(leg, posts={"t_post_legado"}, reels={"t_reel_legado"}))
+    p_leg = {"id": "t_post_legado", "images": ["images/t.jpg"], "caption": "x"}
+    r_leg = {"id": "t_reel_legado", "caption": "x", "voz_ia": False}
+    pr = ce.conferir(posts=posts + [p_leg], reels=reels + [r_leg], verbose=False, **kw_l)
+    checa("negativo: post e lâmina LEGADOS (sintéticos) sem marcador passam no portão do publish (nada além da base)",
+          not [x for x in novos(pr) if "t_post_legado" in x or "t_reel_legado: distribuição" in x], novos(pr)[:3])
+    for rot, k, v, msg in tortas:
+        pr = ce.conferir(posts=posts + [dict(p_leg, **{k: v})], reels=reels + [dict(r_leg, **{k: v})], verbose=False,
+                         **kw_l)
+        checa(f"positivo: portão do publish — post e lâmina LEGADOS com a chave {rot} reprovam",
+              tem(pr, f"t_post_legado (posts.json): chave") and tem(pr, msg)
+              and tem(pr, "t_reel_legado: distribuição (fila): chave"), novos(pr)[:3])
+    p_novo = {"id": "t_post_chave", "formato": "carrossel", "familia": "pediatria", "so_instagram": False,
+              "images": ["images/t.jpg"], "caption": "x"}
+    pr = ce.conferir(posts=posts + [p_novo], verbose=False)
+    checa("negativo: post NOVO com as chaves canônicas passa no portão do publish", novos(pr) == [], novos(pr)[:3])
+    pr = ce.conferir(posts=posts + [dict({k: v for k, v in p_novo.items() if k != "familia"}, **{nfd: "regenerativa"})],
+                     verbose=False)
+    checa("positivo: post NOVO com 'família' (NFD) regenerativa e so_instagram false reprova (antes: exit 0)",
+          tem(pr, "t_post_chave (posts.json): chave") and tem(pr, "parece familia"), novos(pr)[:3])
+    # CI (--conferir) e consumidores fora do IG
+    p = D.checar_episodios({"t_ep_torta": [{"id": "t_ep_torta", "so_instagrаm": True, "so_instagram": False}],
+                            "t_ep_limpo": [{"id": "t_ep_limpo", "so_instagram": False}]}, leg)
+    checa("positivo: CI (--conferir) — episódio com 'so_instagrаm' (а cirílico) reprova",
+          tem(p, "t_ep_torta (episódio): chave") and tem(p, "homóglifo"), p)
+    checa("negativo: CI — episódio NOVO com a chave canônica passa", not tem(p, "t_ep_limpo"), p)
+    m = D.motivo_fora_do_instagram("t_v", [{"id": "t_v", "so_instagram": False}], leg,
+                                   extras=[{"id": "t_v", nfd: "regenerativa"}])
+    checa("positivo: variante do YouTube — item de fila com 'família' (NFD) PRENDE a peça", m and "SÓ do Instagram" in m, m)
+    m = D.motivo_fora_do_instagram("t_v", [{"id": "t_v", "so_instagram": False}], leg,
+                                   extras=[{"id": "t_v", "familia": "pediatria"}])
+    checa("negativo: variante do YouTube — a mesma peça com 'familia' canônica sai", m is None, m)
+    tmp = tempfile.mkdtemp(prefix="test_distrib_r2_yt_")
+    try:
+        escreve(tmp, "seo_t.json", {"t_seo_torta": {"title": "x", "fоrmato": "gravado"},
+                                    "t_seo_limpa": {"title": "y", "formato": "conversa"}})
+        fontes = {"t_seo_torta": {"id": "t_seo_torta", "so_instagram": False},
+                  "t_seo_limpa": {"id": "t_seo_limpa", "so_instagram": False}}
+        probs, _n = gy.checar_distribuicao(raiz=tmp, fontes=fontes, legado=leg, ids_series={}, filas={})
+        checa("positivo: gate_youtube — seo_*.json com 'fоrmato' (о cirílico) PRENDE a peça",
+              tem(probs, "t_seo_torta [seo_t.json]: é SÓ do Instagram"), probs)
+        checa("negativo: gate_youtube — a peça com 'formato' canônico sai", not tem(probs, "t_seo_limpa"), probs)
+        with open(os.path.join(tmp, "seo_t.json"), "w", encoding="utf-8") as f:
+            f.write('{"t_seo_dup": {"title": "x", "so_instagram": true, "so_instagram": false}}\n')
+        probs, _n = gy.checar_distribuicao(raiz=tmp, fontes={"t_seo_dup": {"id": "t_seo_dup", "so_instagram": False}},
+                                           legado=leg, ids_series={}, filas={})
+        checa("positivo: gate_youtube — seo_*.json com so_instagram REPETIDO (true, depois false) é ilegível e bloqueia",
+              tem(probs, "seo_t.json ilegível") and tem(probs, "REPETIDA"), probs)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # G2. escritores (A2): marcador torto é RECUSADO (antes a cópia descartava a chave e lavava o rótulo)
+    m = sai(D.marcador_do_episodio, {"id": "t_w", nfd: "regenerativa", "so_instagram": False})
+    checa("positivo: marcador_do_episodio RECUSA 'família' (NFD)", m and "parece familia" in m, m)
+    checa("negativo: marcador_do_episodio copia só familia/so_instagram canônicos",
+          D.marcador_do_episodio({"id": "t_w", "familia": "pediatria", "so_instagram": False, "caption": "c"})
+          == {"familia": "pediatria", "so_instagram": False})
+    m = sai(D.marcador_do_post, {"Formato": "gravado", "so_instagram": False})
+    checa("positivo: marcador_do_post RECUSA 'Formato'", m and "parece formato" in m, m)
+    m = sai(D.marcador_do_post, "carrossel")
+    checa("positivo: marcador_do_post RECUSA especificação que não é dict", m and "não é um dict" in m, m)
+    checa("negativo: marcador_do_post copia formato/familia/so_instagram canônicos; sem especificação, {}",
+          D.marcador_do_post({"formato": "carrossel", "so_instagram": False, "x": 1})
+          == {"formato": "carrossel", "so_instagram": False} and D.marcador_do_post(None) == {})
+    for rel in ("gerar_conteudo.py", "posts_batch1.py", "posts_batch2.py"):
+        fn = funcao(rel, "run")
+        chamadas = [n for n in ast.walk(fn) if isinstance(n, ast.Call) and getattr(n.func, "attr", "") == "exigir_item_da_fila"] if fn else []
+        checa(f"{rel}: a especificação INTEIRA vai como origem para a regra (exigir_item_da_fila(item, spec, fila=…))",
+              len(chamadas) == 1 and len(chamadas[0].args) == 2 and ast.unparse(chamadas[0].args[1]) == "spec",
+              [ast.unparse(c) for c in chamadas])
+
+    # G3. chave REPETIDA no mesmo objeto (JSON e dict literal)
+    tmp = tempfile.mkdtemp(prefix="test_distrib_r2_dup_")
+    mods = [f"episodios_t_r2dup_{os.getpid()}"]
+    salvo_root = ce.ROOT
+    try:
+        def arq(nome, texto):
+            p_ = os.path.join(tmp, nome)
+            with open(p_, "w", encoding="utf-8", newline="\n") as f:
+                f.write(texto)
+            return p_
+        for rot, texto in (("so_instagram true e depois false", '[{"id": "x", "so_instagram": true, "so_instagram": false}]'),
+                           ("'familia' e 'família'", '[{"id": "x", "familia": "pediatria", "família": "regenerativa"}]')):
+            m = erro_de(D.ler_json_estrito, arq("dup.json", texto))
+            checa(f"positivo: JSON com chave de marcador repetida ({rot}) é recusado", m and "REPETIDA" in m, m)
+        ok = D.ler_json_estrito(arq("ok.json", '[{"id": "x", "so_instagram": false, "caption": "a", "caption": "b"}]'))
+        checa("negativo: JSON com o marcador uma vez só (e outra chave repetida qualquer) é lido", ok[0]["so_instagram"] is False)
+        arq("reels.json", '[{"id": "r", "so_instagram": true, "so_instagram": false}]')
+        arq("posts.json", '[{"id": "p"}]')
+        m = erro_de(D.itens_das_filas, tmp)
+        checa("positivo: fila com so_instagram repetido é ILEGÍVEL para quem leva peça para fora do IG", m and "REPETIDA" in m, m)
+        probs_ = []
+        ce.ROOT = tmp
+        lida = ce._ler_fila("reels.json", probs_)
+        checa("positivo: portão do publish — reels.json com so_instagram repetido vira problema da trava",
+              tem(probs_, "reels.json") and tem(probs_, "REPETIDA") and isinstance(lida, list), probs_)
+        arq("reels.json", '[{"id": "r", "so_instagram": true}]')
+        probs_ = []
+        ce._ler_fila("reels.json", probs_)
+        checa("negativo: portão do publish — reels.json sem repetição não acusa nada", probs_ == [], probs_)
+        ce.ROOT = salvo_root
+        checa("negativo: a mesma fila sem repetição é lida por quem leva peça para fora do IG",
+              erro_de(D.itens_das_filas, tmp) is None)
+        modulo_tmp(tmp, mods[0], 'EPS = [{"id": "t_d1", "so_instagram": True, "so_instagram": False}]\n')
+        _c, erros = D.carregar_copias(tmp)
+        checa("positivo: episodios*.py com dict literal de so_instagram REPETIDO é fonte com erro (o Python fica com a "
+              "última)", tem(erros, "REPETIDA"), erros)
+        modulo_tmp(tmp, mods[0], 'EPS = [{"id": "t_d1", "so_instagram": True}]\n')
+        _c, erros = D.carregar_copias(tmp)
+        checa("negativo: o mesmo episodios*.py sem repetição carrega sem erro", erros == [], erros)
+        p_spec = arq("spec_t.py", 'POSTS = [("p", [], "c", {"formato": "carrossel", "so_instagram": True, '
+                                  '"so_instagram": False})]\n')
+        m = sai(D.exigir_fonte_sem_chave_repetida, p_spec, "teste")
+        checa("positivo: escritor com especificação de so_instagram REPETIDO no próprio arquivo é recusado",
+              m and "REPETIDA" in m, m)
+    finally:
+        ce.ROOT = salvo_root
+        for n in mods:
+            sys.modules.pop(n, None)
+        shutil.rmtree(tmp, ignore_errors=True)
+    for rel in ("gerar_reels.py", "reels_batch.py", "gerar_conteudo.py", "posts_batch1.py", "posts_batch2.py"):
+        fn = funcao(rel, "run")
+        primeiro = ast.unparse(fn.body[0]) if fn and fn.body else ""
+        checa(f"{rel}: o 1º comando do run() recusa especificação com chave repetida, e a real não tem",
+              primeiro.startswith("D.exigir_fonte_sem_chave_repetida(__file__")
+              and D.chaves_repetidas_no_fonte(os.path.join(ROOT, rel)) == [], primeiro)
+
+    # G4. sys.exit() no import (A3): era exit 0 em silêncio no publish, no --conferir e no gate_youtube
+    tmp = tempfile.mkdtemp(prefix="test_distrib_r2_exit_")
+    n_exit, n_ok = f"episodios_t_r2exit_{os.getpid()}", f"episodios_t_r2ok_{os.getpid()}"
+    try:
+        modulo_tmp(tmp, n_exit, "import sys\nsys.exit(0)\n")
+        _f, _d, erros = ca.carregar_fontes(tmp)
+        checa("positivo: carregar_fontes — episodios*.py que chama sys.exit(0) no import vira ERRO (não encerra o portão)",
+              tem(erros, "SystemExit(0) no import"), erros)
+        sys.path.insert(0, tmp)
+        try:
+            _p, probs = D.series_youtube((n_exit,))
+        finally:
+            sys.path.remove(tmp)
+        checa("positivo: série do YouTube que chama sys.exit no import vira problema (a trava não fica cega)",
+              tem(probs, "SystemExit"), probs)
+        os.remove(os.path.join(tmp, n_exit + ".py"))
+        sys.modules.pop(n_exit, None)
+        modulo_tmp(tmp, n_ok, 'EPS = [{"id": "t_ok_import"}]\n')
+        _f, _d, erros = ca.carregar_fontes(tmp)
+        checa("negativo: carregar_fontes — episodios*.py comum importa sem erro", erros == [] and "t_ok_import" in _f, erros)
+    finally:
+        for n in (n_exit, n_ok):
+            sys.modules.pop(n, None)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    class _SaiNoImport(types.ModuleType):
+        def __getattr__(self, nome):
+            raise SystemExit(0)
+    salvo_mod = sys.modules.get("episodios_entretenimento")
+    try:
+        sys.modules["episodios_entretenimento"] = _SaiNoImport("episodios_entretenimento")
+        pr = ce.conferir(verbose=False)
+    finally:
+        if salvo_mod is not None:
+            sys.modules["episodios_entretenimento"] = salvo_mod
+        else:
+            sys.modules.pop("episodios_entretenimento", None)
+    checa("positivo: portão do publish — episodios_entretenimento que chama sys.exit no import vira problema",
+          tem(pr, "episodios_entretenimento.py não importou (SystemExit"), pr[:3])
+    for script, args in (("checar_entretenimento.py", ()), ("distribuicao.py", ("--conferir",)), ("gate_youtube.py", ())):
+        rc, out = roda_cli(script, "import:episodios_teste_curto", *args)
+        checa(f"positivo: {script} {' '.join(args)} (CLI) — episodios_teste_curto.py com sys.exit(0) no import sai "
+              "VERMELHO e diz por quê (antes: exit 0 em silêncio)", rc == 1 and "SystemExit" in out, out[-400:])
+    for script, args, fn_ in (("checar_entretenimento.py", (), "distribuicao.checar_posts"),
+                              ("distribuicao.py", ("--conferir",), "checar_aprovacoes.carregar_fontes"),
+                              ("gate_youtube.py", (), "checar_cfm.auditar_seo_youtube")):
+        rc, out = roda_cli(script, "funcao:" + fn_, *args)
+        checa(f"positivo: {script} {' '.join(args)} (CLI) — sys.exit(0) no meio ({fn_}) não vira aprovação: exit 0 só "
+              "sai do veredito", rc == 1 and "sys.exit(0)" in out, out[-400:])
+        rc, out = roda_cli(script, "nenhum", *args)
+        checa(f"dados reais: {script} {' '.join(args)} (CLI) pelo mesmo driver, sem sys.exit semeado, sai verde",
+              rc == 0, out[-400:])
+    rc, out = roda_cli("gate_youtube.py", "funcao:distribuicao.itens_das_filas")
+    checa("positivo: gate_youtube.py (CLI) — sys.exit(0) DENTRO da trava [3/3] vira bloqueio com nome ('a trava "
+          "só-Instagram caiu'), sem pular o RESULTADO", rc == 1 and "a trava só-Instagram caiu" in out
+          and "RESULTADO" in out, out[-400:])
+
+    # G5. hash do episódio legado SEM o layout posicional (A4): incluir um episódio mudava o layout de 9 a 17 legados
+    from episodios_novos_2026 import NEW_EPISODES
+    import ganchos_layout as gl
+    sem_lay = [{k: v for k, v in copy.deepcopy(e).items() if k != "layout"} for e in NEW_EPISODES[:40]]
+
+    def com_layout(eps):
+        out = [dict(e) for e in eps]
+        for e, lay in zip(out, gl.layout_para_sequencia([e["id"] for e in out])):
+            e["layout"] = lay
+        return {e["id"]: e for e in out}
+    antes = com_layout(sem_lay)
+    depois = com_layout([dict(sem_lay[0], id="t_ep_novo_cascata")] + sem_lay)
+    invertida = com_layout(list(reversed(sem_lay)))
+    mudou = [i for i in antes if antes[i]["layout"] != depois[i]["layout"]]
+    if checa(f"controle: incluir 1 episódio no começo troca o layout de {len(mudou)} legado(s) (a cascata existe)",
+             len(mudou) > 0):
+        checa("controle: na definição antiga (layout no hash) a cascata faria legados INTOCADOS parecerem reescritos",
+              all(D._hash_v1(antes[i]) != D._hash_v1(depois[i]) for i in mudou))
+    checa("negativo: hash_episodio (sem layout) de NENHUM legado muda com a cascata nem com a lista invertida",
+          all(D.hash_episodio(antes[i]) == D.hash_episodio(depois[i]) == D.hash_episodio(invertida[i]) for i in antes))
+    checa("positivo: mudar o TEXTO muda hash_episodio (só o layout sai do hash)",
+          D.hash_episodio(dict(antes[sem_lay[0]["id"]], caption="outra legenda")) != D.hash_episodio(antes[sem_lay[0]["id"]]))
+
+    # G6. --recongelar (A5): lista quem entra, exige --aceitar, recusa só-do-IG, rev-parse, árvore limpa, SHA completo
+    tmp = tempfile.mkdtemp(prefix="test_distrib_r2_recong_")
+    mod = f"episodios_t_r2rc_{os.getpid()}"
+    sys.dont_write_bytecode, salvo_dwb = True, sys.dont_write_bytecode
+    try:
+        escreve(tmp, "reels.json", [{"id": "r1"}])
+        escreve(tmp, "posts.json", [{"id": "p1"}])
+        escreve(tmp, "aprovacoes.json", {"lotes": [{"lote": LOTE, "episodios": [{"id": "r1"}]}]})
+        modulo_tmp(tmp, mod, 'EPS = [{"id": "e1", "texto": "a", "layout": "x"}]\n')
+        git_tmp(tmp, "init", "-q")
+        git_tmp(tmp, "add", "reels.json", "posts.json", "aprovacoes.json", mod + ".py")
+        git_tmp(tmp, "commit", "-q", "-m", "base")
+        c1 = git_tmp(tmp, "rev-parse", "HEAD")
+        o1 = D.gerar_legado(tmp, c1, "2026-12-09")
+        ant = D.Legado(reels=o1["reels"], posts=o1["posts"], episodios=o1["episodios"],
+                       lote_legado_pre_gate=o1["lote_legado_pre_gate"])
+        rec = D.recongelar
+        obj, rel = rec(tmp, c1[:7], "2026-12-09", anterior=ant)
+        obj2, _rel = rec(tmp, c1[:7], "2026-12-09", anterior=ant)
+        checa("negativo: nada novo = recongela igual, BYTE A BYTE, com o SHA COMPLETO de --base (rev-parse)",
+              D.texto_legado(obj) == D.texto_legado(obj2) == D.texto_legado(o1) and obj["base_commit"] == c1
+              and len(c1) == 40, (obj["base_commit"], c1))
+        checa("positivo: --base que não é commit é recusado", "não é um commit" in (erro_de(rec, tmp, "nao_existe", "2026-12-09", anterior=ant) or ""))
+        for data in (None, "09/12/2026", "2026-13-45"):
+            m = erro_de(rec, tmp, c1, data, anterior=ant)
+            checa(f"positivo: --criado-em {data!r} é recusado (sem data fixa a lista não se regenera byte a byte)",
+                  m and "criado-em" in m, m)
+        checa("positivo: sem a lista vigente para comparar, não recongela",
+              "lista vigente" in (erro_de(rec, tmp, c1, "2026-12-09", anterior=None) or ""))
+        escreve(tmp, "reels.json", [{"id": "r1"}, {"id": "r2"}])
+        m = erro_de(rec, tmp, c1, "2026-12-09", anterior=ant)
+        checa("positivo: árvore SUJA nas entradas (reels.json não commitado) é recusada", m and "SUJA" in m, m)
+        git_tmp(tmp, "commit", "-q", "-am", "r2")
+        c2 = git_tmp(tmp, "rev-parse", "HEAD")
+        m = erro_de(rec, tmp, c1, "2026-12-09", anterior=ant)
+        checa("positivo: --base com entradas diferentes das do HEAD é recusado", m and "não são as do HEAD" in m, m)
+        m = erro_de(rec, tmp, c2, "2026-12-09", anterior=ant)
+        checa("positivo: id NOVO na fila sem --aceitar: recusa e LISTA quem entraria",
+              m and "ENTRARIAM" in m and "r2" in m and "--aceitar r2" in m, m)
+        obj, rel = rec(tmp, c2, "2026-12-09", aceitar=["r2"], anterior=ant)
+        checa("negativo: com --aceitar r2 entra só r2, e o relatório diz quem entrou",
+              obj["reels"] == ["r1", "r2"] and tem(rel, "entram (reels.json): ['r2']"), rel)
+        m = erro_de(rec, tmp, c2, "2026-12-09", aceitar=["r2", "zz"], anterior=ant)
+        checa("positivo: --aceitar com id que não entra é recusado (a lista de aceite é a exata)", m and "zz" in m, m)
+        modulo_tmp(tmp, mod, 'EPS = [{"id": "e1", "texto": "a", "layout": "x"}, '
+                             '{"id": "e_ig", "familia": "regenerativa", "so_instagram": True}]\n')
+        git_tmp(tmp, "commit", "-q", "-am", "e_ig")
+        c3 = git_tmp(tmp, "rev-parse", "HEAD")
+        obj, rel = rec(tmp, c3, "2026-12-09", aceitar=["r2"], anterior=ant)
+        checa("negativo: peça só-do-IG nova não trava o recongelar e fica FORA da lista (segue cobrada como nova)",
+              "e_ig" not in obj["episodios"] and tem(rel, "e_ig"), rel)
+        m = erro_de(rec, tmp, c3, "2026-12-09", aceitar=["r2", "e_ig"], anterior=ant)
+        checa("positivo: --aceitar com peça só-do-IG é recusado", m and "só-do-Instagram" in m, m)
+        modulo_tmp(tmp, mod, 'EPS = [{"id": "e1", "texto": "b", "layout": "x"}, '
+                             '{"id": "e_ig", "familia": "regenerativa", "so_instagram": True}]\n')
+        git_tmp(tmp, "commit", "-q", "-am", "e1 corrigido no lugar")
+        c4 = git_tmp(tmp, "rev-parse", "HEAD")
+        m = erro_de(rec, tmp, c4, "2026-12-09", aceitar=["r2"], anterior=ant)
+        checa("positivo: episódio legado CORRIGIDO no lugar sem --aceitar: recusa e o lista como REESCRITO",
+              m and "REESCRITOS" in m and "e1" in m, m)
+        obj, rel = rec(tmp, c4, "2026-12-09", aceitar=["r2", "e1"], anterior=ant)
+        checa("negativo: com --aceitar e1 a correção entra com o hash NOVO",
+              obj["episodios"]["e1"] == D.hash_episodio({"id": "e1", "texto": "b", "layout": "x"}), rel)
+        ant_v1 = D.Legado(reels=["r1", "r2"], posts=["p1"], lote_legado_pre_gate=["r1"],
+                          episodios={"e1": D._hash_v1({"id": "e1", "texto": "b", "layout": "x"})})
+        obj, rel = rec(tmp, c4, "2026-12-09", anterior=ant_v1)
+        checa("negativo: hash gravado na definição ANTIGA (com layout) e mesmo conteúdo: não pede --aceitar",
+              tem(rel, "só de definição") and obj["episodios"]["e1"] == D.hash_episodio({"id": "e1", "texto": "b", "layout": "x"}), rel)
+        escreve(tmp, "aprovacoes.json", {"lotes": [{"lote": LOTE, "episodios": [{"id": "r1"}, {"id": "r2"}]}]})
+        git_tmp(tmp, "commit", "-q", "-am", "lote cresce")
+        c5 = git_tmp(tmp, "rev-parse", "HEAD")
+        m = erro_de(rec, tmp, c5, "2026-12-09", aceitar=["r2", "e1"], anterior=ant)
+        checa("positivo: o lote LEGADO-PRE-GATE não cresce nem recongelando", m and "não cresce" in m, m)
+    finally:
+        sys.dont_write_bytecode = salvo_dwb
+        sys.modules.pop(mod, None)
+        shutil.rmtree(tmp, ignore_errors=True)
+    antes_arq = open(D.ARQ_LEGADO, "rb").read()
+    rcs = [quieto(D.main, a) for a in (["--recongelar"], ["--recongelar", "--base", "HEAD", "--base", "HEAD"],
+                                       ["--recongelar", "--base", "HEAD"])]
+    checa("positivo: CLI --recongelar sem --base, com opção repetida ou sem --criado-em não escreve nada",
+          rcs == [2, 2, 1] and open(D.ARQ_LEGADO, "rb").read() == antes_arq, rcs)
+
+    # G7. --pre-merge (A7): o que entrou depois do congelamento, com o que os portões cobrariam
+    tmp = tempfile.mkdtemp(prefix="test_distrib_r2_pm_")
+    mod = f"episodios_t_r2pm_{os.getpid()}"
+    try:
+        modulo_tmp(tmp, mod, 'EPS = [{"id": "t_pm_ep", "so_instagram": False}, {"id": "t_pm_leg", "texto": "a"}]\n')
+        escreve(tmp, "reels.json", [{"id": "t_pm_r", "formato": "como_funciona", "so_instagram": False}])
+        escreve(tmp, "posts.json", [{"id": "t_pm_p"}])
+        leg_pm = D.Legado(posts={"t_pm_p"}, episodios={"t_pm_leg": D.hash_episodio({"id": "t_pm_leg", "texto": "a"})})
+        linhas, n = D.divergencias(tmp, leg_pm)
+        checa("negativo: pré-merge — id novo MARCADO (fila e episódio) é listado e aceito (0 sem marcador)",
+              n == 0 and tem(linhas, "ids NOVOS em reels.json: 1") and tem(linhas, "t_pm_r: marcado")
+              and tem(linhas, "t_pm_ep: marcado"), linhas)
+        modulo_tmp(tmp, mod, 'EPS = [{"id": "t_pm_ep", "so_instagram": False}, {"id": "t_pm_leg", "texto": "b"}]\n')
+        escreve(tmp, "reels.json", [{"id": "t_pm_r", "formato": "como_funciona"}])
+        linhas, n = D.divergencias(tmp, leg_pm)
+        checa("positivo: pré-merge — episódio legado CORRIGIDO no lugar e item novo sem so_instagram são acusados",
+              n == 2 and tem(linhas, "episódios legados REESCRITOS no lugar: 1")
+              and tem(linhas, "t_pm_leg: peça NOVA (episódio legado REESCRITO")
+              and tem(linhas, "t_pm_r: id NOVO sem `so_instagram`"), linhas)
+    finally:
+        sys.modules.pop(mod, None)
+        shutil.rmtree(tmp, ignore_errors=True)
+    checa("dados reais: distribuicao.py --pre-merge sai 0 (nada sem marcador entrou depois do congelamento)",
+          quieto(D.main, ["--pre-merge"]) == 0)
+    lam = next((r for r in reels if isinstance(r, dict) and r.get("id") in leg.reels and "so_instagram" not in r
+                and not r.get("formato")), None)
+    if lam is not None:
+        s_cl = D.carregar_legado
+        try:
+            D.carregar_legado = lambda caminho=None, sha_esperado=None: D.Legado(
+                reels=leg.reels - {lam["id"]}, posts=leg.posts, episodios=leg.episodios,
+                lote_legado_pre_gate=leg.lote_legado_pre_gate)
+            saida = io.StringIO()
+            with contextlib.redirect_stdout(saida):
+                rc = D.main(["--pre-merge"])
+        finally:
+            D.carregar_legado = s_cl
+        checa(f"positivo: --pre-merge (CLI) sai 1 e nomeia a lâmina ({lam['id']}) que, fora da lista, seria peça nova "
+              "sem marcador", rc == 1 and f"{lam['id']}: id NOVO sem `formato`" in saida.getvalue(),
+              saida.getvalue()[-300:])
+    else:
+        print("    (nenhuma lâmina legada sem marcador na fila: sem controle positivo do exit do --pre-merge)")
+
+    # G8. caixa do id e nome do vídeo (A6, mitigação): reels/_preview_<id>.mp4 é escolhido pelo NOME no upload
+    p = D.checar_ambiguas({"Gesso_t": [{"id": "Gesso_t"}], "gesso_t": [{"id": "gesso_t"}], "outro_t": [{"id": "outro_t"}]})
+    checa("positivo: ids que só diferem na CAIXA reprovam (no Windows são o mesmo _preview_<id>.mp4)",
+          tem(p, "Gesso_t x gesso_t") and tem(p, "CAIXA"), p)
+    checa("negativo: ids distintos não acusam caixa", D.checar_ambiguas({"a_t": [{"id": "a_t"}], "b_t": [{"id": "b_t"}]}) == [])
+    tmp = tempfile.mkdtemp(prefix="test_distrib_r2_caixa_")
+    mod = f"episodios_t_r2cx_{os.getpid()}"
+    try:
+        modulo_tmp(tmp, mod, 'EPS = [{"id": "t_caixa"}]\n')
+        m = sai(D.recusar_colisao_de_caixa, "T_Caixa", "teste", raiz=tmp)
+        checa("positivo: render recusa id que só difere na caixa de outro episódio", m and "CAIXA" in m, m)
+        checa("negativo: render aceita id sem colisão de caixa", sai(D.recusar_colisao_de_caixa, "t_outro", "teste", raiz=tmp) is None)
+    finally:
+        sys.modules.pop(mod, None)
+        shutil.rmtree(tmp, ignore_errors=True)
+    rp = os.path.join(ROOT, "reels")
+    m = sai(D.recusar_saida_em_reels, os.path.join(rp, "_preview_outra_peca.mp4"), "minha_peca", "teste")
+    checa("positivo: vídeo gravado em reels/ com o nome de OUTRA peça é recusado", m and "OUTRA" in m, m)
+    m = sai(D.recusar_saida_em_reels, os.path.join(rp, "sub", "_preview_minha_peca.mp4"), "minha_peca", "teste")
+    checa("positivo: vídeo gravado em subpasta de reels/ é recusado", m and "OUTRA" in m, m)
+    m = sai(D.recusar_saida_em_reels, os.path.join(rp, "_preview_minha_peca.mp4"), "minha_peca", "teste", so_padrao=True)
+    checa("positivo: --saida do animado/render dentro de reels/ é recusada (só o caminho padrão grava o irmão)",
+          m and "escolhida à mão" in m, m)
+    checa("negativo: o nome da própria peça em reels/ e qualquer caminho fora de reels/ passam",
+          sai(D.recusar_saida_em_reels, os.path.join(rp, "_preview_minha_peca.mp4"), "minha_peca", "teste") is None
+          and sai(D.recusar_saida_em_reels, os.path.join(tempfile.gettempdir(), "x.mp4"), "minha_peca", "teste") is None)
+    from episodios_pos_op import POS_OP
+    m = sai(D.exigir_episodio_para_render, dict(POS_OP[0], id=POS_OP[0]["id"].upper()), "teste")
+    checa("positivo: render de episódio com id que só difere na caixa de um episódio real é recusado", m and "CAIXA" in m, m)
+    fn = funcao("gerar_reel_narrativo.py", "main")
+    prox = proximo_apos(fn.body, "epi = get(ep_id)") if fn else ""
+    i_trava = next((k for k, n in enumerate(fn.body) if ast.unparse(n).startswith("D.exigir_episodio_para_render")), None) if fn else None
+    seguinte = ast.unparse(fn.body[i_trava + 1]) if i_trava is not None else ""
+    checa("gerar_reel_narrativo.py: logo depois da trava, recusa saída em reels/ com nome de outra peça",
+          seguinte.startswith("D.recusar_saida_em_reels(out, epi['id']"), seguinte)
+    fn = funcao("animado/render.py", "main")
+    src = ast.unparse(fn) if fn else ""
+    checa("animado/render.py: recusa --saida em reels/ e id com colisão de caixa ANTES do 1º quadro",
+          "D.recusar_saida_em_reels(a.saida, ep['id'], 'animado/render', so_padrao=True)" in src
+          and "D.recusar_colisao_de_caixa(ep['id'], 'animado/render')" in src
+          and src.index("recusar_colisao_de_caixa") < src.index("os.replace(parcial, mp4)"), src[:0])
+
+    # G9. item ilegível (A11): mensagem da trava, sem traceback, e reprova
+    pr = quieto(ce.conferir, posts=posts + ["texto solto", {"id": ["x"]}], verbose=True)
+    checa("positivo: posts.json com item que não é objeto e id que não é texto reprova sem traceback",
+          sum(1 for x in pr if "posts.json: item sem 'id' legível" in x) == 2, novos(pr)[:3])
+    pr = quieto(ce.conferir, reels=reels + [["lista"], {"id": {"a": 1}}], verbose=True)
+    checa("positivo: reels.json com item que não é objeto e id que não é texto reprova sem traceback",
+          tem(pr, "não é objeto JSON") and tem(pr, "com id ilegível"), novos(pr)[:3])
+    checa("negativo: sem item ilegível o portão volta ao veredito dos dados reais",
+          quieto(ce.conferir, posts=posts, reels=reels, verbose=True) == base)
+    checa("negativo: checar_filas_cruzadas não cai com id que não é texto",
+          D.checar_filas_cruzadas([{"id": ["x"]}, "y"], [{"id": {"a": 1}}, {"id": "z"}]) == [])
+    tmp = tempfile.mkdtemp(prefix="test_distrib_r2_ileg_")
+    try:
+        escreve(tmp, "reels.json", [{"id": "r"}])
+        escreve(tmp, "posts.json", [{"id": "p"}, "texto solto"])
+        m = erro_de(D.itens_das_filas, tmp)
+        checa("positivo: fila com item que não é objeto é ILEGÍVEL para quem leva peça para fora do IG", m and "posição 1" in m, m)
+        escreve(tmp, "posts.json", [{"id": "p"}])
+        checa("negativo: a mesma fila só com objetos é lida", erro_de(D.itens_das_filas, tmp) is None)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # G10. auto-teste do checar_aprovacoes com o lote congelado sem id da fila (A10): mensagem clara, sem traceback
+    prova = os.path.join(ROOT, "checar_aprovacoes.selftest.json")
+    antes_p = open(prova, "rb").read()
+    r = subprocess.run([sys.executable, "-c", DRIVER_AUTOTESTE_LOTE_VAZIO, ROOT], cwd=ROOT, capture_output=True,
+                       text=True, encoding="utf-8", env=env_utf8())
+    out = (r.stdout or "") + (r.stderr or "")
+    checa("positivo: auto-teste com o lote congelado sem nenhum id que estava na fila ABORTA com mensagem, sem "
+          "traceback e sem gravar prova", r.returncode == 1 and "auto-teste ABORTADO" in out and "Traceback" not in out
+          and open(prova, "rb").read() == antes_p, out[-400:])
+    checa("dados reais: o lote congelado tem id que estava na fila (o auto-teste monta T12–T14 com ele)",
+          bool(leg.lote_legado_pre_gate & leg.reels))
+
+    # G11. ci-testes.yml (A9): o autoteste da trava roda mesmo se um passo de cima falhar
+    with open(os.path.join(ROOT, ".github", "workflows", "ci-testes.yml"), encoding="utf-8") as f:
+        yml = f.read()
+    for run in ("python test_distribuicao.py", "python distribuicao.py --conferir"):
+        checa(f"negativo: ci-testes.yml — o passo `{run}` tem if: ${{{{ !cancelled() }}}}",
+              roda_mesmo_se_falhar(passo_do_yml(yml, run)), passo_do_yml(yml, run)[:200])
+    sem_if = passo_do_yml(yml, "python test_distribuicao.py").replace("if: ${{ !cancelled() }}", "")
+    checa("positivo: o detector acusa o passo sem o if (seria pulado em silêncio)",
+          bool(sem_if) and not roda_mesmo_se_falhar(sem_if))
+
+    # G12. escritores de lâmina (A12): não anexam peça nova, só devolvem lâmina legada à fila
+    spec = {"id": "t_lam_nova", "familia": "pediatria", "so_instagram": False, "formato": "como_funciona"}
+    m = sai(D.exigir_item_da_fila, {"id": "t_lam_nova", **D.marcador_do_episodio(spec)}, spec, episodios=[],
+            so_legado="publicar_narrativos")
+    checa("positivo: escritor de lâmina recusa peça NOVA mesmo com o marcador todo declarado e diz o porquê",
+          m and "só regenera lâmina LEGADA" in m and "sem `formato`" in m, m)
+    ep_s = {"id": "t_lam_leg", "caption": "x"}
+    leg_s = legado_mais(leg, reels={"t_lam_leg"}, episodios={"t_lam_leg": D.hash_episodio(ep_s)})
+    checa("negativo: escritor de lâmina devolve à fila a lâmina LEGADA com o episódio intacto",
+          sai(D.exigir_item_da_fila, {"id": "t_lam_leg", **D.marcador_do_episodio(ep_s)}, ep_s, legado=leg_s,
+              episodios=[], so_legado="anexar_lote_julho") is None)
+    for rel, nome in (("anexar_lote_julho.py", "anexar_lote_julho"), ("publicar_narrativos.py", "publicar_narrativos"),
+                      ("gerar_reels.py", "gerar_reels"), ("reels_batch.py", "reels_batch")):
+        with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+            src = f.read()
+        checa(f"{rel}: a recusa diz que o escritor só regenera lâmina legada", f'so_legado="{nome}"' in src)
+
+    # A15: os radicais soltos ficam (falha fechado) — formato futuro com "gravad"/"rosto" nasce preso
+    checa("positivo: formato futuro 'voz_gravada' ou 'rosto_animado' PRENDE ao Instagram (falso positivo DOCUMENTADO no "
+          "runbook §14: falha fechado)", D.so_instagram({"formato": "voz_gravada", "so_instagram": False})
+          and D.so_instagram({"formato": "rosto_animado", "so_instagram": False}))
+
+
+
 def rodar_bloco(fn):
     """Bloco que cai (exceção ou SystemExit fora de `sai`) é FALHA registrada, nunca silêncio."""
     try:
@@ -1183,7 +1804,7 @@ def main():
     if rodar_bloco(bloco_legado) is None:
         print("\nAUTOTESTE: REPROVOU — a lista legada real não confere; nada mais vale até ela conferir.")
         return 1
-    for bloco in (bloco_portao, bloco_aprovacoes, bloco_escritores, bloco_consumidores):
+    for bloco in (bloco_portao, bloco_aprovacoes, bloco_escritores, bloco_consumidores, bloco_revisao2):
         rodar_bloco(bloco)
     falhas = [n for n, ok in RESULTADOS if not ok]
     n_pos = sum(1 for n, _ in RESULTADOS if n.startswith("positivo"))

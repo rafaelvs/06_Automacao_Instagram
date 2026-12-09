@@ -344,7 +344,7 @@ uma reprovada, ordem girada) e calibrar com peças publicadas de alcance conheci
 cronômetro e chips 1×/0,25× como "player travado" e o elástico verde na panturrilha como órtese — conferir se a
 leitura muda a mensagem antes de acatar.
 
-## 14. Trava só-Instagram: regenerativa e rosto gravado (09/12/2026)
+## 14. Trava só-Instagram: regenerativa e rosto gravado (09/12/2026; revisão 2 no mesmo dia)
 
 Decisão do Dr. de 08/12/2026 (p1796784743445): a frente REGENERATIVA e o ROSTO GRAVADO entram SÓ no Instagram. Regra
 única em `distribuicao.py`; o que já existia está congelado em `distribuicao_legado.json` (sha256 fixado em
@@ -352,44 +352,98 @@ Decisão do Dr. de 08/12/2026 (p1796784743445): a frente REGENERATIVA e o ROSTO 
 
 **Toda peça nova declara `so_instagram` (true/false)**, no episódio e no item de `reels.json`/`posts.json` escrito
 para ele (o escritor COPIA `familia` e `so_instagram` do episódio, nunca de valor padrão). `familia` regenerativa ou
-`formato` gravado exigem `true`, com qualquer grafia ("Regenerativa", "rosto_gravado"…). `familia` e `formato` são
-lista fechada (`distribuicao.FAMILIAS`/`FORMATOS`): valor novo entra primeiro na lista. O `checar_entretenimento`
-ainda não aceita familia regenerativa nem formato gravado: ampliar ANTES de comitar a primeira peça dessas, senão ela
-derruba o publish inteiro (falha fechado).
+`formato` gravado exigem `true`, com qualquer grafia do VALOR ("Regenerativa", "rosto_gravado"…). `familia` e
+`formato` são lista fechada (`distribuicao.FAMILIAS`/`FORMATOS`): valor novo entra primeiro na lista. O
+`checar_entretenimento` ainda não aceita familia regenerativa nem formato gravado: ampliar ANTES de comitar a primeira
+peça dessas, senão ela derruba o publish inteiro (falha fechado).
+
+**A CHAVE também tem uma grafia só** (revisão 2): a trava lê só `familia`, `formato` e `so_instagram`. Chave que se
+parece com elas sem ser elas — `família` (acento composto ou decomposto), `Formato`, `familia ` (espaço), `so_Instagram`,
+`fоrmato` com "о" cirílico — reprova em todo portão e PRENDE a peça ao Instagram (dúvida prende); o escritor recusa a
+especificação em vez de descartar a chave. Também reprova: chave com letra fora do alfabeto latino em QUALQUER campo do
+episódio/item (regra larga de propósito: campo novo com acento ou emoji no NOME da chave é recusado — escreva o nome do
+campo sem acento), chave que não é texto, e chave de marcador REPETIDA no mesmo objeto (JSON das filas, `seo_*.json`,
+irmão `_yt_`; dict literal de `episodios*.py` e das especificações de `gerar_reels`/`reels_batch`/`gerar_conteudo`/
+`posts_batch1`/`posts_batch2`), porque o leitor ficaria com a última em silêncio.
 
 **Legado é por lista e por conteúdo:** id de `posts.json` só é legado se estava em posts no congelamento, e o mesmo
-para reels; episódio só é legado se o id E o `hash_canonico` batem com o congelado. Editar um episódio legado no lugar
-o torna peça NOVA, que passa a exigir `so_instagram` (e, como sempre, nova aprovação e re-render). Para prender ao IG
-uma peça legada SEM mexer no episódio: `so_instagram: true` no item da fila de mesmo id (a variante do YouTube, o
-`gate_youtube` e o render de série leem a fila). id com duas cópias de conteúdo diferente em `episodios*.py` reprova.
+para reels; episódio só é legado se o id E o hash do conteúdo (`distribuicao.hash_episodio`: o JSON canônico da
+aprovação SEM o campo `layout`, que 5 módulos atribuem pela POSIÇÃO na lista — incluir um episódio novo trocava o layout
+de 9 a 17 legados e os fazia parecer reescritos) batem com o congelado. Editar o TEXTO de um episódio legado no lugar o
+torna peça NOVA (ver o procedimento de merge abaixo). Para prender ao IG uma peça legada SEM mexer no episódio:
+`so_instagram: true` no item da fila de mesmo id (a variante do YouTube, o `gate_youtube` e o render de série leem a
+fila). id com duas cópias de conteúdo diferente em `episodios*.py`, ou dois ids que só diferem na caixa (no Windows são
+o mesmo `reels/_preview_<id>.mp4`), reprova.
 
 **Onde cada coisa é cobrada:**
 - publish (`checar_entretenimento`): itens de reels/posts, o episódio de onde vem cada item novo, cópia ambígua, id
-  repetido em posts e id nas duas filas. Rascunho fora da fila NÃO derruba o publish.
-- ci-testes: `python test_distribuicao.py` (controles positivos e negativos) e `python distribuicao.py --conferir`
-  (TODO episódio de TODA série). Rascunho sem `so_instagram` fica vermelho AQUI: é o aviso para marcar o episódio
-  antes de ele entrar na fila.
+  repetido em posts e id nas duas filas, item que não é objeto. Rascunho fora da fila NÃO derruba o publish.
+- ci-testes: `python test_distribuicao.py` (controles positivos e negativos; roda mesmo se um passo de cima falhar) e
+  `python distribuicao.py --conferir` (TODO episódio de TODA série). Rascunho sem `so_instagram` fica vermelho AQUI: é
+  o aviso para marcar o episódio antes de ele entrar na fila. Quem PROVA a trava é o `test_distribuicao.py`: das 47
+  mutações das travas em distribuicao/checar_entretenimento do 1º commit (26dd7f3), 27 morrem no
+  `checar_entretenimento --auto-teste`, e 20 (M07, M08, M10, M12, M18, M19, M23, M24, M25, M26, M28, M29, M30, M31,
+  M32, M33, M34, M35, M47, M51) só morrem no `test_distribuicao` — a mensagem do 26dd7f3 dizia mais do que isso.
 - escritores (`animado/anexar`, `anexar_lote_julho`, `publicar_narrativos`, `gerar_reels`, `reels_batch`,
   `gerar_conteudo`, `posts_batch1`, `posts_batch2`), render (`animado/render`, `gerar_reel_voz`,
   `gerar_reel_narrativo`) e caminho do YouTube (`animado/variante_youtube`, `gate_youtube`): recusam ANTES de
-  renderizar ou escrever.
+  renderizar ou escrever. Vídeo gravado dentro de `reels/` só com o nome da própria peça (`_preview_<id>.mp4`); o
+  `--saida` do `animado/render` não aceita pasta `reels/`.
+- Fonte que chama `sys.exit()` ao ser importada (script sem a guarda de `__main__`) é fonte que NÃO importou: reprova
+  no publish, no `--conferir` e no `gate_youtube` (antes saía com exit 0 em silêncio). Nos três, exit 0 só sai do
+  veredito.
+
+**Escritores de lâmina não anexam peça nova** (correção da revisão 2: o texto anterior dizia que anexavam com o
+marcador declarado). O item que `anexar_lote_julho`, `publicar_narrativos`, `gerar_reels` e `reels_batch` montam não
+leva `formato`, que todo id novo de `reels.json` exige — então toda peça nova é recusada antes do render, com a
+mensagem "só regenera lâmina LEGADA". O que eles ainda fazem: devolver à fila uma lâmina legada (id da lista congelada,
+episódio intacto) que saiu dela — `gerar_reels`/`reels_batch` nem isso, porque a especificação deles não é episódio
+congelado (por isso o `reels_batch` recusa os reel04–reel30, fora da fila desde 13/09). Peça nova entra por:
+vídeo, `animado/anexar` (episódio com `formato` e `so_instagram`); post, `gerar_conteudo`/`posts_batch1`/`posts_batch2`
+com `{"formato": "carrossel", "so_instagram": False}` (ou `True`) no 4º elemento da tupla — a especificação inteira
+passa pela regra.
 
 **Efeitos conhecidos (não são defeito):**
 - `render-reel-narrativo.yml` (`publicar_narrativos`) para, sem renderizar, no primeiro dos 142 episódios Pé no Chão
-  que ainda não estão na fila: lâmina nova não entra sem `formato` e `so_instagram`.
-- `gerar_reels`/`reels_batch` tratam toda especificação como peça NOVA (ela não é episódio congelado): só anexam com
-  `formato` e `so_instagram` declarados nela. Por isso o `reels_batch` recusa os reel04–reel30 (fora da fila desde
-  13/09). Na prática, os dois estão aposentados para lâmina; nenhum é caminho diário.
-- `gerar_conteudo`/`posts_batch1`/`posts_batch2`: post novo leva, no 4º elemento da tupla,
-  `{"formato": "carrossel", "so_instagram": False}` (ou `True`); sem isso, é recusado antes do render.
+  que ainda não estão na fila (peça nova).
 - O lote isento LEGADO-PRE-GATE só isenta os 18 ids que estavam em reels.json no congelamento; um reel04–reel30 de
   volta à fila exige aprovação clínica.
+- Os radicais "gravad" e "rosto" no `formato` são soltos de propósito (falha fechado): um formato futuro com essas
+  letras (`voz_gravada`, `rosto_animado`) nasce preso ao Instagram. Pôr um desses em `FORMATOS` sem prender exige
+  decisão registrada e mudança dos radicais com teste — não é ajuste.
 
-**Recongelar a lista é DECISÃO, não manutenção** (só depois de conferir que nenhuma peça só-do-IG entrou sem
-marcador): `python distribuicao.py --recongelar --base <commit>` reescreve a lista e imprime o sha256 a pôr em
-`SHA256_LEGADO`; até a constante mudar, todos os portões ficam vermelhos, de propósito. Antes de subir o branch da
-trava: fetch e rebase; se o main ganhou id novo depois de 97c144c, recongelar ou marcar a peça.
+**Procedimento de merge (antes de subir o branch da trava e a cada rebase sobre o main):**
+1. `git fetch` e `git rebase origin/main`. Conflito em `distribuicao_legado.json` ou em `SHA256_LEGADO`: fique com a
+   versão do branch; o passo 4 regenera as duas.
+2. `python distribuicao.py --pre-merge`: lista o que entrou depois do congelamento — id novo em reels.json/posts.json,
+   episódio novo e episódio legado REESCRITO no lugar — e o que os portões cobrariam de cada um. Exit 1 = o 1º
+   publish depois do merge pararia a fila INTEIRA.
+3. Para cada peça listada, uma das duas saídas:
+   - **id NOVO ainda não aprovado/renderizado:** marque o episódio e o item (`so_instagram`, e `formato` no item). Ela
+     segue cobrada como peça nova; não entra na lista.
+   - **id NOVO já aprovado/publicado, ou episódio legado CORRIGIDO no lugar** (correção de texto, como d9e1afd e
+     ee7a7ab): confira o TEXTO (não é regenerativa nem rosto gravado) e aceite no passo 4. Não marque o episódio só
+     para passar: mudar o episódio muda o hash da aprovação clínica (reaprovação e re-render).
+4. `python distribuicao.py --recongelar --base <SHA do origin/main> --criado-em <AAAA-MM-DD> --aceitar id1,id2`. O
+   comando recusa (e não escreve nada) se: algum id entraria sem estar no `--aceitar` (ele lista quais); o `--aceitar`
+   tem id que não entra ou peça só-do-IG (essa fica sempre de fora, cobrada como nova); as entradas (filas,
+   `aprovacoes.json`, `episodios*.py` e o que eles importam) têm mudança não commitada ou diferem entre `--base` e o
+   HEAD; o lote LEGADO-PRE-GATE cresceria. Grava o SHA completo de `--base`; com a mesma data, a lista sai byte a byte
+   igual. Ponha o sha256 impresso em `SHA256_LEGADO`.
+5. `python distribuicao.py --pre-merge` (tem de dar OK), `python distribuicao.py --conferir`,
+   `python checar_aprovacoes.py --auto-teste` e `python test_distribuicao.py`; commit da lista e da constante JUNTOS.
 
-**Fora deste repo:** os motores das outras redes (`Presenca_Online/11_Motores_Redes/_comum/biblioteca.py`) leem
-reels.json/posts.json e ainda não filtram `so_instagram`. Cabe à Coordenação e aos donos dos motores, antes de a
-primeira peça só-do-IG entrar na fila.
+**Conferir como o runner do CI:** clone limpo com fim de linha LF —
+`git clone -c core.autocrlf=false -c core.eol=lf <repo>` e `git ls-files --eol` (tudo `i/lf w/lf`) antes de rodar.
+O sha256 da lista é calculado com EOL normalizado (CRLF passa), mas teste de mutação, diff byte a byte e regeneração
+da lista são comparados no que o runner vê.
+
+**Fora deste repo / adiado:**
+- Os motores das outras redes (`Presenca_Online/11_Motores_Redes/_comum/biblioteca.py`) leem reels.json/posts.json e
+  ainda não filtram `so_instagram`. Cabe à Coordenação e aos donos dos motores, antes de a primeira peça só-do-IG entrar
+  na fila.
+- Prova de origem do vídeo do YouTube (adiado): o upload escolhe `reels/_preview_<id>.mp4` pelo id. As travas cobrem o
+  id (a peça e todas as cópias) e o nome do arquivo gravado pelos renders, não o CONTEÚDO de um mp4 posto ali por outro
+  meio. Proposta: `gerar_reel_voz`/`gerar_reel_narrativo` gravam um irmão `reels/_preview_<id>.json` com
+  `hash_episodio` e sha256 do mp4 (como o `animado/render`), e o upload recusa mp4 sem irmão que bata. Exige
+  re-renderizar os 59 vídeos atuais das séries do YouTube (nenhum tem irmão): decisão do dono do motor do YouTube.

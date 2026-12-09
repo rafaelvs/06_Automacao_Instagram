@@ -153,6 +153,7 @@ REELS=[
 ]
 
 def run():
+    D.exigir_fonte_sem_chave_repetida(__file__, "gerar_reels")  # trava só-Instagram: spec com chave repetida
     os.makedirs(REELS_DIR, exist_ok=True)
     reels_json=os.path.join(ROOT,"reels.json")
     lib=json.load(open(reels_json,encoding="utf-8")) if os.path.exists(reels_json) else []
@@ -166,7 +167,7 @@ def run():
         # trava só-Instagram (09/12/2026, distribuicao.py): familia/so_instagram COPIADOS do episódio (spec), nunca
         # valor padrão; id novo sem formato/so_instagram é recusado ANTES do render (o portão o reprovaria)
         marca=D.marcador_do_episodio(spec)
-        D.exigir_item_da_fila({"id":rid,**marca},spec)
+        D.exigir_item_da_fila({"id":rid,**marca},spec,so_legado="gerar_reels")
         scenes=build_scenes(spec)
         out=os.path.join(REELS_DIR,rid+".mp4")
         music=tracks[i % len(tracks)] if tracks else None
