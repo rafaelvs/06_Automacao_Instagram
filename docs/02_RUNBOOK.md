@@ -363,14 +363,45 @@ parece com elas sem ser elas — `família` (acento composto ou decomposto), `Fo
 `format`, `so_ig`; `distribuicao.PREFIXOS_MARCADOR`) reprova em todo portão e PRENDE a peça ao Instagram (dúvida
 prende); o escritor recusa a especificação em vez de descartar a chave. Chave de outro nome (`ig_only`, `motif_family`)
 a trava não lê: a defesa da peça nova continua sendo o `so_instagram` explícito. O mesmo vale para marcador ANINHADO
-(`meta.familia`, `scenes[0].formato`) e para o tema escrito em outro campo (`tema`, `serie`, `tags` com "regenerativa"):
-a trava lê só o 1º nível (09/12/2026: nenhum valor de 1º nível de episódio ou de item de fila tem "regenerativ",
-"gravad" ou "rosto"). Também reprova: chave com letra fora do alfabeto latino em QUALQUER campo do episódio/item (regra
+de formato (`meta.formato`, `scenes[0].formato`): o `formato` (e os radicais "gravad"/"rosto") a trava lê só no 1º
+nível. O TEMA regenerativa, não: ver "Revisão 2b" abaixo. Também reprova: chave com letra fora do alfabeto latino em QUALQUER campo do episódio/item (regra
 larga de propósito: campo novo com acento ou emoji no NOME da chave é recusado — escreva o nome do campo sem acento),
 chave que não é texto, e chave de marcador REPETIDA no mesmo objeto (JSON das filas, `seo_*.json`, irmão `_yt_`; dict
 literal de `episodios*.py` e das especificações de
 `gerar_reels`/`reels_batch`/`gerar_conteudo`/`posts_batch1`/`posts_batch2`), porque o leitor ficaria com a última em
 silêncio.
+
+**Revisão 2b (09/12/2026, mesmo dia):**
+- **Tema escrito fora do campo:** "regenerativ" em QUALQUER texto do episódio, item de fila, metadado ou irmão — chave
+  ou valor, em qualquer profundidade (`serie: "Medicina Regenerativa"`, `tags`, a legenda dentro de `scenes`,
+  `meta.familia`), com acento, caixa ou letra estrangeira parecida ("е" cirílico) — exige `so_instagram: true` e prende
+  a peça ao Instagram. Aninhamento além de 64 níveis não se lê e prende. Hoje nenhum dos 569 dicts reais com o radical
+  está sem `so_instagram: true` (o teste confere).
+- **Chave com erro de digitação:** chave de 1º nível a até 2 edições de `familia`/`formato`/`so_instagram`, depois de
+  juntar as letras ASCII que se confundem (I/l/1, 0/o, rn/m, vv/w) — `famlia`, `fomrato`, `famiIia`, `fami1ia`,
+  `f0rmato`, `so_lnstagram` — é dúvida: reprova e prende (`distribuicao.DISTANCIA_MAX_MARCADOR`). Nenhuma das 44 chaves
+  de 1º nível dos dados de hoje (episódios, filas, `seo_*.json`, irmãos `_yt_`) cai nisso.
+- **id é nome de arquivo:** só `[a-z0-9_]+` (`distribuicao.ID_VALIDO`; os 339 ids reais conferem). O id
+  `/../_preview_gesso_pos_op` era "marcado" e aceito, e o `gerar_reel_voz` gravava o vídeo dele em
+  `reels/_preview_gesso_pos_op.mp4`, sobre o Short de outra peça. Agora reprova no `--conferir`, no publish e no
+  `gate_youtube` (em QUALQUER `episodios*.py`), não sai do Instagram, e o render recusa antes da 1ª voz/quadro; o
+  `gerar_reel_voz` e o `animado/render` conferem o caminho padrão RESOLVIDO (`..` e link simbólico desfeitos) contra
+  `reels/_preview_<id>.mp4`.
+- **Fontes num processo FILHO:** os `episodios*.py` são importados por `checar_aprovacoes.importar_fontes_isolado`
+  (`python -I -B`, sem .pyc da árvore), que devolve as listas como literal Python e termina com uma linha-sentinela com
+  o nonce que o pai mandou pela entrada padrão. Filho que morre sem a sentinela, sai com código diferente de 0, passa de
+  120 s ou devolve saída que não se lê = NENHUMA fonte conferida: o portão reprova. Antes, `os._exit(0)` num
+  `episodios*.py` fazia o `gate_youtube`, o `checar_entretenimento` e o `--conferir` saírem 0 e mudos (regressão medida
+  contra 97c144c), e `atexit`, `sys.exit` trocado ou thread viva zeravam ou prendiam o portão. Nenhum portão
+  (`checar_entretenimento`, `checar_aprovacoes`, `--conferir`, `--pre-merge`, `gate_youtube`) importa `episodios*.py`
+  no próprio processo: o `test_distribuicao` prova com um "veneno" no import (exit 97 se importar; na 8d76005 os
+  cinco davam 97). O `checar_cfm` ainda importa 4 módulos e o EPISODES no `main()` (anterior à trava; é o 1º passo do
+  publish, e os passos seguintes leem pelo filho). O `checar_aprovacoes --auto-teste` ganhou T15 (`os._exit(0)` no
+  import) e T16 (lista mista).
+- **Lista mista e episódio que some:** lista que mistura episódio (dict com `id`) com elemento fora do padrão (dict sem
+  `id`, texto) é erro de fonte — a varredura antiga pulava a lista INTEIRA em silêncio (o `--conferir` dava OK com 186
+  de 220). Todo id da lista congelada tem de estar nas fontes: episódio que some reprova o `--conferir` (saída de
+  propósito é `--recongelar`). Episódio com `id` que não é texto também é erro de fonte.
 
 **Legado é por lista e por conteúdo:** id de `posts.json` só é legado se estava em posts no congelamento, e o mesmo
 para reels; episódio só é legado se o id E o hash do conteúdo (`distribuicao.hash_episodio`: o JSON canônico da
@@ -402,7 +433,8 @@ o mesmo `reels/_preview_<id>.mp4`), reprova.
 - Fonte que chama `sys.exit()` ao ser importada (script sem a guarda de `__main__`) é fonte que NÃO importou: reprova
   no publish (`checar_entretenimento` e `checar_aprovacoes`), no `--conferir`, no `gate_youtube` e no `checar_cfm`
   (passo BLOQUEIA do publish.yml, que importa 4 módulos de episódios e o EPISODES) — antes saíam com exit 0 em
-  silêncio. Nesses CLIs, exit 0 só sai do veredito.
+  silêncio. Nesses CLIs, exit 0 só sai do veredito. Revisão 2b: o mesmo para `os._exit`, `atexit`, `sys.exit` trocado
+  e thread num `episodios*.py` (processo filho, acima).
 
 **Escritores de lâmina não anexam peça nova** (correção da revisão 2: o texto anterior dizia que anexavam com o
 marcador declarado). O item que `anexar_lote_julho`, `publicar_narrativos`, `gerar_reels` e `reels_batch` montam não
@@ -458,3 +490,5 @@ da lista são comparados no que o runner vê.
   meio. Proposta: `gerar_reel_voz`/`gerar_reel_narrativo` gravam um irmão `reels/_preview_<id>.json` com
   `hash_episodio` e sha256 do mp4 (como o `animado/render`), e o upload recusa mp4 sem irmão que bata. Exige
   re-renderizar os 59 vídeos atuais das séries do YouTube (nenhum tem irmão): decisão do dono do motor do YouTube.
+  Segue adiado na revisão 2b (o id agora não escapa de `reels/_preview_<id>.mp4`, mas o conteúdo do mp4 posto ali por
+  outro meio continua sem prova).

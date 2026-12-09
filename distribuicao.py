@@ -17,6 +17,20 @@ UMA regra, usada por todo mundo que decide se uma peça pode sair do Instagram o
     'о' cirílico em 'fоrmato'); a que não é texto. Chave de marcador REPETIDA no mesmo objeto (JSON das filas,
     seo_*.json, irmão _yt_; dict literal de episodios*.py e da especificação dos escritores) também: o leitor ficaria
     com a última em silêncio.
+  * REVISÃO 2b (09/12/2026):
+      - o TEMA escrito fora do campo: "regenerativ" em QUALQUER texto do dict — chave ou valor, em qualquer
+        profundidade ('serie': 'Medicina Regenerativa', 'tags', legenda dentro de 'scenes', 'famlia': 'regenerativa'),
+        com acento, caixa ou letra estrangeira parecida — exige so_instagram: true e prende; aninhamento além de
+        PROFUNDIDADE_MAX_TEXTO níveis não se lê e prende. ("gravad"/"rosto" seguem lidos só no `formato`.)
+      - chave a até DISTANCIA_MAX_MARCADOR edições de um marcador, depois de juntar as letras ASCII parecidas
+        (I/l/1, 0/o, rn/m, vv/w): 'famlia', 'fomrato', 'famiIia', 'fami1ia', 'f0rmato', 'so_lnstagram' — dúvida, prende.
+      - id é NOME DE ARQUIVO (reels/_preview_<id>.mp4): só [a-z0-9_]+ (ID_VALIDO). '/../_preview_gesso_pos_op' gravava
+        o vídeo de uma peça só-do-IG sobre o Short de outra; agora reprova em todo portão, não sai do Instagram e não
+        renderiza, e o render confere o caminho padrão RESOLVIDO (recusar_saida_em_reels, padrao=True).
+      - as fontes (episodios*.py) são importadas num processo FILHO (checar_aprovacoes.importar_fontes_isolado):
+        os._exit, atexit, sys.exit trocado ou thread num episodios*.py não encerram mais portão nenhum com exit 0;
+        lista que mistura episódio com elemento fora do padrão é erro de fonte (a varredura pulava a lista inteira);
+        episódio da lista congelada que some das fontes reprova o --conferir.
   * LEGADO É POR LISTA, e EPISÓDIO É POR CONTEÚDO:
       - item de posts.json: legado só se id ∈ legado.posts;
       - item de reels.json: legado se id ∈ legado.reels, ou se é o item AMARRADO ao episódio LEGADO INTACTO de mesmo id
@@ -49,6 +63,9 @@ ONDE CADA PARTE É COBRADA
     publicar_narrativos, gerar_reels, reels_batch) só REGENERAM lâmina legada: peça nova é recusada sempre.
   consumidores fora do IG (animado/variante_youtube, gate_youtube, gerar_reel_voz, gerar_reel_narrativo; o vídeo
     gravado em reels/ só com o nome da própria peça).
+  nenhum portão (checar_entretenimento, checar_aprovacoes, --conferir, --pre-merge, gate_youtube) importa episodios*.py
+    no próprio processo (revisão 2b; o test_distribuicao prova com um "veneno" no import). O checar_cfm importa 4
+    módulos e o EPISODES no main() (anterior à trava; é o 1º passo do publish, e os seguintes leem pelo filho).
 
 LISTA LEGADA CONGELADA
   distribuicao_legado.json fica na raiz, ordenado, e o sha256 do conteúdo (EOL normalizado a \\n, como em
@@ -68,6 +85,7 @@ Uso:
 """
 import ast
 import datetime as dt
+import functools
 import hashlib
 import json
 import os
@@ -100,6 +118,20 @@ FORMATOS = frozenset({"conversa", "como_funciona", *regra_reels.FORMATOS_NOVOS, 
 # nasce preso ao Instagram — incluí-lo em FORMATOS sem prender é decisão registrada (runbook §14), não ajuste.
 RADICAIS_FAMILIA_SO_IG = ("regenerativ",)
 RADICAIS_FORMATO_SO_IG = ("gravad", "rosto")
+# TEXTO (revisão 2b, 09/12/2026): o tema escrito em QUALQUER campo do dict — 'serie': 'Medicina Regenerativa', ou a
+# familia numa chave com erro de digitação ('famlia': 'regenerativa') — também prende e exige so_instagram: true.
+# Vale para chave e valor, em qualquer profundidade (0 ocorrências nos dados de 09/12/2026, em episódios, filas,
+# seo_*.json e irmãos _yt_); comparação normalizada (acento, caixa, largura, pontuação, letra cirílica/grega parecida).
+RADICAIS_TEXTO_SO_IG = ("regenerativ",)
+# chave a até 2 edições de um marcador ('famlia', 'fomrato', 'famiIia', 'fami1ia', 'f0rmato', 'so_lnstagram'), depois de
+# juntar as letras ASCII que se confundem (I/l/1, 0/o, rn/m, vv/w): dúvida, prende (revisão 2b; nas chaves de 1º nível
+# dos dados de 09/12/2026, nenhuma fica a 2 edições — 'formado', 'forma' e 'formar' só existem nos dicionários de
+# palavras das cenas de animado/, que a trava não lê como marcador)
+DISTANCIA_MAX_MARCADOR = 2
+# id vira NOME DE ARQUIVO (reels/_preview_<id>.mp4, o irmão .json, reels/_yt_<id>.mp4): só minúscula, dígito e "_"
+# (revisão 2b: o id '/../_preview_gesso_pos_op' fazia o render gravar o vídeo de uma peça só-do-IG sobre o Short do
+# YouTube reels/_preview_gesso_pos_op.mp4; os 339 ids reais de 09/12/2026 conformam)
+ID_VALIDO = re.compile(r"[a-z0-9_]+")
 # esqueleto da chave -> a ÚNICA grafia que a trava lê
 CHAVES_MARCADOR = {"familia": "familia", "formato": "formato", "soinstagram": "so_instagram"}
 # chave que COMEÇA como um marcador sem ser ele ('formato_video', 'family', 'format', 'so_instagram_ok', 'so_ig'):
@@ -246,15 +278,116 @@ def _tem_radical(v, radicais):
     return v not in (None, "") and any(r in _norm(v) for r in radicais)
 
 
+# letras cirílicas, gregas e latinas sem decomposição que se passam por latinas ('rеgenerativa' com "е" cirílico): o
+# _norm as apagaria e o radical sumiria; aqui viram a latina parecida antes da comparação do TEXTO
+_CONFUSAVEIS = str.maketrans({
+    "а": "a", "е": "e", "ё": "e", "о": "o", "і": "i", "ї": "i", "ј": "j", "с": "c", "р": "p", "ѕ": "s", "м": "m",
+    "т": "t", "г": "r", "у": "y", "х": "x", "к": "k", "п": "n", "ԁ": "d", "ӏ": "l", "һ": "h", "ԛ": "q", "ԝ": "w",
+    "в": "b", "н": "h", "ѵ": "v",
+    "α": "a", "ο": "o", "ι": "i", "τ": "t", "μ": "m", "ρ": "r", "σ": "s", "η": "n", "ϝ": "f", "ν": "v", "κ": "k",
+    "ε": "e", "υ": "u", "γ": "y", "χ": "x", "ω": "w",
+    "ɑ": "a", "ı": "i", "ł": "l", "ø": "o", "ɡ": "g", "ſ": "s", "ɾ": "r", "ɱ": "m", "ƒ": "f", "ŧ": "t", "đ": "d",
+    "ɩ": "i", "ʋ": "v", "ɛ": "e"})
+
+
+@functools.lru_cache(maxsize=65536)
+def _texto_comparavel(s):
+    """TEXTO comparável: NFKD, sem diacrítico, casefold, letra estrangeira parecida -> latina, só ASCII alfanumérico."""
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(c for c in s if not unicodedata.combining(c)).casefold().translate(_CONFUSAVEIS)
+    return "".join(c for c in s if c.isascii() and c.isalnum())
+
+
+PROFUNDIDADE_MAX_TEXTO = 64       # dict/lista aninhados além disto não se leem: dúvida, prende (os dados vão a 6)
+_FUNDO_DEMAIS = object()
+
+
+def _textos(v, prof=0):
+    """Todo texto de `v` — chave ou valor, em qualquer profundidade (dict, lista, tupla, conjunto; bytes decodificados).
+    Aninhamento além de PROFUNDIDADE_MAX_TEXTO devolve _FUNDO_DEMAIS (o que não se lê não passa calado)."""
+    if isinstance(v, str):
+        yield v
+    elif isinstance(v, (bytes, bytearray)):
+        yield bytes(v).decode("utf-8", "replace")
+    elif isinstance(v, (dict, list, tuple, set, frozenset)):
+        if prof >= PROFUNDIDADE_MAX_TEXTO:
+            yield _FUNDO_DEMAIS
+        elif isinstance(v, dict):
+            for k, x in v.items():
+                yield from _textos(k, prof + 1)
+                yield from _textos(x, prof + 1)
+        else:
+            for x in v:
+                yield from _textos(x, prof + 1)
+
+
+def textos_so_ig(d):
+    """Textos de `d` (chave ou valor, qualquer profundidade) com o radical do tema só-do-IG (RADICAIS_TEXTO_SO_IG);
+    estrutura funda demais para ler entra como dúvida (prende)."""
+    out = []
+    for t in _textos(d):
+        if t is _FUNDO_DEMAIS:
+            out.append(f"(estrutura com mais de {PROFUNDIDADE_MAX_TEXTO} níveis: não se lê; dúvida prende)")
+        elif any(r in _texto_comparavel(t) for r in RADICAIS_TEXTO_SO_IG):
+            out.append(t)
+    return out
+
+
 def exige_so_instagram(d):
-    """familia regenerativa ou formato gravado (pela grafia NORMALIZADA e pelo radical): só Instagram, sem exceção."""
-    return _tem_radical(d.get("familia"), RADICAIS_FAMILIA_SO_IG) or _tem_radical(d.get("formato"), RADICAIS_FORMATO_SO_IG)
+    """familia regenerativa ou formato gravado (pela grafia NORMALIZADA e pelo radical), ou o tema regenerativa escrito
+    em QUALQUER texto do dict (revisão 2b: 'serie', 'tags', chave com erro de digitação): só Instagram, sem exceção."""
+    return (_tem_radical(d.get("familia"), RADICAIS_FAMILIA_SO_IG) or _tem_radical(d.get("formato"), RADICAIS_FORMATO_SO_IG)
+            or bool(textos_so_ig(d)))
 
 
 def _por_que_exige(d):
-    return " e ".join(x for x in (
+    motivo = " e ".join(x for x in (
         f"familia {d.get('familia')!r}" if _tem_radical(d.get("familia"), RADICAIS_FAMILIA_SO_IG) else "",
         f"formato {d.get('formato')!r}" if _tem_radical(d.get("formato"), RADICAIS_FORMATO_SO_IG) else "") if x)
+    if motivo:
+        return motivo
+    t = textos_so_ig(d)
+    return f"o texto {t[0][:60]!r} (tema regenerativa fora do campo familia)" if t else ""
+
+
+@functools.lru_cache(maxsize=4096)
+def _reduz(s):
+    """Junta as letras ASCII que se confundem na tela: I/l/1/i -> l, 0 -> o, rn -> m, vv -> w (o esqueleto já
+    passou por casefold, então o I maiúsculo chega como i)."""
+    return s.replace("rn", "m").replace("vv", "w").translate(str.maketrans("i10", "llo"))
+
+
+def _distancia(a, b):
+    """Distância de edição com transposição de vizinhas ('fomrato' -> 'formato' = 1)."""
+    d = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i in range(len(a) + 1):
+        d[i][0] = i
+    for j in range(len(b) + 1):
+        d[0][j] = j
+    for i in range(1, len(a) + 1):
+        for j in range(1, len(b) + 1):
+            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] != b[j - 1]))
+            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:
+                d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1)
+    return d[-1][-1]
+
+
+@functools.lru_cache(maxsize=4096)
+def _marcador_parecido(e):
+    """O marcador a até DISTANCIA_MAX_MARCADOR edições do esqueleto `e` (letras parecidas juntadas), ou None."""
+    r = _reduz(e)
+    for esq, canon in CHAVES_MARCADOR.items():
+        if abs(len(r) - len(_reduz(esq))) <= DISTANCIA_MAX_MARCADOR and _distancia(r, _reduz(esq)) <= DISTANCIA_MAX_MARCADOR:
+            return canon
+    return None
+
+
+def problemas_id(iid):
+    """id que não é nome de arquivo seguro ([a-z0-9_]+; ID_VALIDO) -> [o problema] ([] = ok)."""
+    if isinstance(iid, str) and ID_VALIDO.fullmatch(iid):
+        return []
+    return [f"id {iid!r} fora do padrão [a-z0-9_]+ — o id vira nome de arquivo (reels/_preview_<id>.mp4): barra, ponto, "
+            "maiúscula, espaço ou acento gravariam o vídeo em outro lugar (até sobre o Short de outra peça)"]
 
 
 def problemas_chaves(d):
@@ -263,7 +396,9 @@ def problemas_chaves(d):
     chave que não é texto; chave com letra fora do alfabeto latino depois de normalizada (homóglifo); chave que,
     normalizada (acento NFC/NFD, caixa, espaço, pontuação, largura), vira uma das três sem ser a canônica — inclusive
     DUAS chaves que viram a mesma (repetida/conflitante: a não canônica é acusada); chave que, normalizada, COMEÇA
-    como uma delas sem ser ela (PREFIXOS_MARCADOR: 'formato_video', 'family'). ([] = ok)"""
+    como uma delas sem ser ela (PREFIXOS_MARCADOR: 'formato_video', 'family'); e (revisão 2b) chave a até
+    DISTANCIA_MAX_MARCADOR edições de uma delas depois de juntar as letras ASCII parecidas ('famlia', 'fomrato',
+    'famiIia', 'f0rmato', 'so_lnstagram'). ([] = ok)"""
     p = []
     for k in d:
         if not isinstance(k, str):
@@ -279,6 +414,10 @@ def problemas_chaves(d):
         elif e.startswith(PREFIXOS_MARCADOR) and k not in CHAVES_MARCADOR.values():
             p.append(f"chave {k!r} começa como um marcador sem ser ele — a trava só lê 'familia', 'formato' e "
                      "'so_instagram' (renomeie para a chave certa ou tire o prefixo; dúvida prende)")
+        elif k not in CHAVES_MARCADOR.values() and _marcador_parecido(e):
+            p.append(f"chave {k!r} parece {_marcador_parecido(e)!r} com erro de digitação ou letra trocada por outra "
+                     "parecida (I/l/1, 0/o, rn/m) — a trava só lê 'familia', 'formato' e 'so_instagram' (renomeie; "
+                     "dúvida prende)")
     return p
 
 
@@ -310,8 +449,11 @@ def _rotulo_novo(novo):
 def problemas_marcador(d, novo, exige_formato=False):
     """Problemas do marcador de distribuição de UM episódio ou item de fila ([] = ok).
     `novo`: falso = legado; True = id fora da lista congelada; texto = peça nova por conteúdo (o motivo).
-    `exige_formato`: item de fila (id novo sem formato reprova)."""
+    `exige_formato`: item de fila (id novo sem formato reprova). O `id`, se houver, tem de ser nome de arquivo seguro
+    (problemas_id; revisão 2b) — legado ou novo."""
     p = valores_desconhecidos(d)
+    if "id" in d:
+        p += problemas_id(d["id"])
     v = d.get("so_instagram", _AUSENTE)
     if v is not _AUSENTE and not isinstance(v, bool):
         p.append(f"so_instagram tem de ser booleano true/false, veio {v!r}")
@@ -593,24 +735,59 @@ def itens_das_filas(raiz=None):
     return out
 
 
-def series_youtube(series=None):
+def _modulos_isolados(raiz, extras=()):
+    """O resultado do processo FILHO de checar_aprovacoes para TODO episodios*.py de `raiz` (+ `extras`): a MESMA
+    varredura de carregar_copias, então o conteúdo é o mesmo das cópias (e o filho roda uma vez só, pelo cache)."""
+    from checar_aprovacoes import importar_fontes_isolado, nomes_das_fontes
+    todos = nomes_das_fontes(raiz)
+    return importar_fontes_isolado(raiz, todos + [n for n in extras if n not in todos])
+
+
+def _erro_do_modulo(modulos, erro, nome):
+    m = modulos.get(nome)
+    return erro or (m["erro"] if m is not None else "o processo filho não devolveu este módulo")
+
+
+def lista_do_modulo(raiz, modulo, variavel):
+    """(episódios da lista `variavel` de `modulo`.py, erro) lidos pelo processo FILHO — o import não roda neste
+    processo (revisão 2b: os._exit num episodios*.py encerrava o --pre-merge sem veredito). Módulo que não importa,
+    sem a lista, ou com a lista misturando episódio e elemento fora do padrão = erro."""
+    raiz = raiz or ROOT
+    modulos, _arq, erro = _modulos_isolados(raiz, (modulo,))
+    if _erro_do_modulo(modulos, erro, modulo):
+        return [], _erro_do_modulo(modulos, erro, modulo)
+    m = modulos[modulo]
+    if any(variavel in var.split(" = ") for var, _n, _ex in m["mistas"]):
+        return [], f"a lista {variavel} mistura episódio com elemento fora do padrão"
+    for nomes, eps in m["listas"]:
+        if variavel in nomes:
+            return eps, None
+    return [], f"sem a lista {variavel} de episódios"
+
+
+def series_youtube(series=None, raiz=None):
     """({id: [(módulo, episódio)]}, problemas) das séries que o caminho do YouTube lê. Módulo que não importa (sys.exit
-    no import inclusive) ou sem episódio = problema (a trava não fica cega em silêncio)."""
-    import importlib
+    no import inclusive), sem episódio ou com lista que mistura episódio com elemento fora do padrão = problema (a
+    trava não fica cega em silêncio). Revisão 2b: o import é no processo FILHO de checar_aprovacoes (a MESMA varredura
+    de todo episodios*.py de `raiz`, então o conteúdo é o mesmo das cópias de carregar_copias): os._exit, atexit ou
+    thread num episodios*.py não encerram mais quem chama."""
+    raiz = raiz or ROOT
+    nomes_series = list(SERIES_YOUTUBE if series is None else series)
+    modulos, _arq, erro = _modulos_isolados(raiz, nomes_series)
     pecas, probs = {}, []
-    for nome in (SERIES_YOUTUBE if series is None else series):
-        try:
-            mod = importlib.import_module(nome)
-        except KeyboardInterrupt:
-            raise
-        except BaseException as e:                 # noqa: BLE001 — SystemExit no import também: série cega = reprova
-            probs.append(f"série {nome}.py não importou ({type(e).__name__}: {e}) — a trava só-Instagram ficaria cega")
+    for nome in nomes_series:
+        m = modulos.get(nome)
+        if _erro_do_modulo(modulos, erro, nome):
+            probs.append(f"série {nome}.py não importou ({_erro_do_modulo(modulos, erro, nome)}) — a trava só-Instagram "
+                         "ficaria cega")
             continue
+        for var, n_fora, exemplo in m["mistas"]:
+            probs.append(f"série {nome}.py: a lista {var} mistura episódio com {n_fora} elemento(s) fora do padrão (ex.: "
+                         f"{exemplo}) — a varredura pularia a lista inteira; a trava só-Instagram ficaria cega")
         n = 0
-        for valor in vars(mod).values():
-            if isinstance(valor, list) and valor and all(isinstance(x, dict) and "id" in x for x in valor):
-                for ep in valor:
-                    pecas.setdefault(ep["id"], []).append((f"{nome}.py", ep)); n += 1
+        for _var, eps in m["listas"]:
+            for ep in eps:
+                pecas.setdefault(ep["id"], []).append((f"{nome}.py", ep)); n += 1
         if not n:
             probs.append(f"série {nome}.py sem nenhum episódio — a trava só-Instagram ficaria cega")
     return pecas, probs
@@ -665,7 +842,9 @@ def checar_filas_cruzadas(reels, posts):
 def motivo_fora_do_instagram(iid, ep, legado, extras=()):
     """Por que a peça `iid` NÃO pode sair do Instagram (None = pode). `ep`: o episódio, ou a lista de TODAS as cópias
     de mesmo id (None/[] = não achado); `extras`: outros dicts da MESMA peça (metadado do YouTube, irmão _yt_, item de
-    reels.json/posts.json) — qualquer um preso prende."""
+    reels.json/posts.json) — qualquer um preso prende. id que não é nome de arquivo seguro também não sai (revisão 2b)."""
+    if problemas_id(iid):
+        return f"{problemas_id(iid)[0]} — não sai do Instagram"
     eps = _unicos(_lista(ep))
     for d in eps + [x for x in extras if isinstance(x, dict)]:
         if so_instagram(d):
@@ -693,6 +872,8 @@ def recusar_fora_do_instagram(ep, destino, legado=None, raiz=None):
     legado = legado_ou_sair() if legado is None else legado
     iid = ep.get("id")
     pare = f"ABORTADO (trava só-Instagram): {iid!r}"
+    if problemas_id(iid):
+        raise SystemExit(f"{pare}: {problemas_id(iid)[0]} — nada foi gerado para o {destino}.")
     try:
         copias, erros = carregar_copias(raiz)
         filas = itens_das_filas(raiz)
@@ -711,9 +892,13 @@ def exigir_episodio_para_render(ep, quem, legado=None, raiz=None):
     caminho YouTube passa pela trava de quem leva peça para FORA do Instagram (recusar_fora_do_instagram); os demais,
     pela regra do marcador (episódio NOVO ou REESCRITO declara so_instagram; regenerativa/gravado exige true). Id que só
     difere na CAIXA de outro episódio é recusado: o vídeo dele (reels/_preview_<id>.mp4) sobrescreveria, no Windows, o
-    da outra peça — inclusive o Short de uma série do YouTube."""
+    da outra peça — inclusive o Short de uma série do YouTube. id fora de [a-z0-9_]+ é recusado ANTES de tudo (revisão
+    2b: '/../_preview_gesso_pos_op' gravava em reels/_preview_gesso_pos_op.mp4)."""
+    p_id = problemas_id(ep.get("id") if isinstance(ep, dict) else None)
+    if p_id:
+        raise SystemExit(f"ABORTADO (trava só-Instagram): {quem} não renderiza: {p_id[0]}.")
     legado = legado_ou_sair() if legado is None else legado
-    yt, probs = series_youtube()
+    yt, probs = series_youtube(raiz=raiz)
     if probs:
         raise SystemExit(f"ABORTADO (trava só-Instagram): {probs[0]} — {quem} não renderiza às cegas.")
     recusar_colisao_de_caixa(ep.get("id"), quem, raiz=raiz, outros_ids=yt)
@@ -741,14 +926,26 @@ def recusar_colisao_de_caixa(iid, quem, raiz=None, outros_ids=()):
                          f"reels/_preview_{iid}.mp4 seria o mesmo arquivo; {quem} não renderiza.")
 
 
-def recusar_saida_em_reels(saida, iid, quem, raiz=None, so_padrao=False):
+def recusar_saida_em_reels(saida, iid, quem, raiz=None, so_padrao=False, padrao=False):
     """O que se sobe ao YouTube é o ARQUIVO reels/_preview_<id>.mp4, escolhido pelo NOME: vídeo gravado DENTRO de
     reels/ só com o nome da própria peça, _preview_<id>.mp4, comparado sem caixa — outro nome sobrescreveria o vídeo
     de outra peça (uma só-do-IG no lugar do Short). `so_padrao`: quem só grava o arquivo-irmão no caminho padrão
-    (animado/render) recusa QUALQUER saída escolhida à mão dentro de reels/. SystemExit antes do 1º quadro."""
+    (animado/render) recusa QUALQUER saída escolhida à mão dentro de reels/. `padrao` (revisão 2b): a saída É o caminho
+    padrão — o caminho RESOLVIDO (realpath: '..' e link simbólico desfeitos) tem de ser exatamente
+    reels/_preview_<id>.mp4 (gerar_reel_voz e animado/render). id fora de [a-z0-9_]+ é recusado sempre. SystemExit
+    antes do 1º quadro."""
     raiz = raiz or ROOT
+    p_id = problemas_id(iid)
+    if p_id:
+        raise SystemExit(f"ABORTADO (trava só-Instagram): {quem}: {p_id[0]}.")
     pasta = os.path.normcase(os.path.realpath(os.path.join(raiz, "reels"))).casefold()
     alvo = os.path.normcase(os.path.realpath(saida)).casefold()
+    if padrao:
+        if os.path.dirname(alvo) != pasta or os.path.basename(alvo) != f"_preview_{iid}.mp4".casefold():
+            raise SystemExit(f"ABORTADO (trava só-Instagram): {quem}: a saída {saida!r} resolve para {alvo!r}, que não é "
+                             f"reels/_preview_{iid}.mp4 — o vídeo de {iid!r} sobrescreveria o arquivo de outra peça (o "
+                             "upload do YouTube escolhe o arquivo pelo nome).")
+        return
     if not (alvo == pasta or alvo.startswith(pasta.rstrip(os.sep) + os.sep)):
         return
     if so_padrao:
@@ -789,7 +986,8 @@ def gerar_legado(raiz, base, criado_em=None, arquivos=None):
         if len(lista) != len(set(map(str, lista))) or any(not (isinstance(i, str) and i) for i in lista):
             raise LegadoInvalido(f"{nome} com id repetido ou ilegível — não se congela")
         ids[chave] = sorted(lista)
-    fontes, dups, erros = carregar_fontes(raiz)
+    carregados = []
+    fontes, dups, erros = carregar_fontes(raiz, arquivos=carregados)
     rep = chaves_repetidas_nas_fontes(raiz)
     if dups or erros or rep:
         raise LegadoInvalido(f"fontes de episódio ambíguas {dups}, que não importam {erros} ou com chave repetida "
@@ -800,14 +998,17 @@ def gerar_legado(raiz, base, criado_em=None, arquivos=None):
     if len(lote_ids) != len(set(map(str, lote_ids))) or any(not (isinstance(i, str) and i) for i in lote_ids):
         raise LegadoInvalido(f"lote {LOTE_LEGADO_PRE_GATE} com id repetido ou ilegível — não se congela")
     if arquivos is not None:
-        proprios = {os.path.normcase(os.path.join(ROOT, n)) for n in ("distribuicao.py", "checar_aprovacoes.py")}
+        # o que o processo FILHO carregou para ler os episódios (revisão 2b: o import saiu deste processo) e, como antes,
+        # o que este processo carregou de `raiz` — menos o código da própria trava (muda junto com a lista)
+        proprios = {"distribuicao.py", "checar_aprovacoes.py"}
         for m in list(sys.modules.values()):
             f = getattr(m, "__file__", None)
             if not f or not f.endswith(".py"):
                 continue
             f = os.path.abspath(f)
-            if os.path.normcase(f).startswith(os.path.normcase(raiz) + os.sep) and os.path.normcase(f) not in proprios:
-                arquivos.append(os.path.relpath(f, raiz).replace(os.sep, "/"))
+            if os.path.normcase(f).startswith(os.path.normcase(raiz) + os.sep):
+                carregados.append(os.path.relpath(f, raiz).replace(os.sep, "/"))
+        arquivos += sorted({a for a in carregados if a not in proprios})
         arquivos += ["reels.json", "posts.json", "aprovacoes.json"]
     return {"_doc": DOC_LEGADO, "base_commit": base, "criado_em": criado_em or dt.date.today().isoformat(),
             "reels": ids["reels"], "posts": ids["posts"],
@@ -934,13 +1135,9 @@ def divergencias(raiz=None, legado=None):
     linhas, n_ruins = [], 0
     for x in erros:
         linhas.append(f"  [ERRO] fonte de episódio não importou ({x})"); n_ruins += 1
-    try:
-        from episodios_entretenimento import EPISODIOS_ENTRETENIMENTO as entret
-    except KeyboardInterrupt:
-        raise
-    except BaseException as e:                       # noqa: BLE001
-        linhas.append(f"  [ERRO] episodios_entretenimento.py não importou ({type(e).__name__}: {e})"); n_ruins += 1
-        entret = []
+    entret, erro_ent = lista_do_modulo(raiz, "episodios_entretenimento", "EPISODIOS_ENTRETENIMENTO")
+    if erro_ent:
+        linhas.append(f"  [ERRO] episodios_entretenimento.py não importou ({erro_ent})"); n_ruins += 1
     por_id = {e.get("id"): e for e in entret if isinstance(e, dict)}
     for nome in FILAS:
         try:
@@ -989,6 +1186,14 @@ def conferir_tudo(raiz=None):
     copias, erros = carregar_copias(raiz)
     probs = [f"fonte de episódio não importou ({x}) — o marcador dela não pôde ser conferido" for x in erros]
     probs += checar_episodios(copias, leg)
+    # revisão 2b: lista de episódios que a varredura deixa de ler (elemento fora do padrão, variável renomeada, módulo
+    # apagado) sumia em silêncio — 186 de 220 conferidos e "OK". Todo id da lista congelada TEM de estar nas fontes;
+    # saída de propósito passa pelo --recongelar (que lista quem sai).
+    faltam = sorted(set(leg.episodios) - set(copias))
+    if faltam:
+        probs.append(f"{len(faltam)} episódio(s) da lista congelada SUMIRAM das fontes ({', '.join(faltam[:10])}"
+                     f"{' …' if len(faltam) > 10 else ''}) — a varredura não os leu (lista com elemento fora do padrão, "
+                     "variável renomeada ou módulo apagado?); saída de propósito é --recongelar")
     return probs, (f"{os.path.basename(ARQ_LEGADO)} confere com SHA256_LEGADO | legado: {leg.contagens()} | episódios "
                    f"conferidos: {sum(len(v) for v in copias.values())} cópia(s) de {len(copias)} id(s)")
 

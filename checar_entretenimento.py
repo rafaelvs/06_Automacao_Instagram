@@ -423,16 +423,17 @@ def conferir(eps=None, reels=None, verbose=True, publicados=None, forcar="", pos
     injetáveis para o auto-teste; por padrão vêm do disco. O marcador de EPISÓDIO é cobrado aqui pela fila (o
     episódio de onde vem cada item novo): rascunho fora da fila não derruba a publicação (ci-testes o cobra).
     Fonte que chama sys.exit no import, item ilegível e chave de marcador repetida viram PROBLEMA, nunca exit 0 nem
-    traceback (revisão 2, 09/12/2026)."""
+    traceback (revisão 2, 09/12/2026). Revisão 2b: nenhum episodios*.py é importado neste processo (o
+    EPISODIOS_ENTRETENIMENTO vem do processo filho, por distribuicao.lista_do_modulo)."""
     import distribuicao as D
     probs = []
     if eps is None:
-        try:
-            from episodios_entretenimento import EPISODIOS_ENTRETENIMENTO as eps
-        except KeyboardInterrupt:
-            raise
-        except BaseException as e:                    # noqa: BLE001 — sys.exit no import não encerra o portão com 0
-            probs.append(f"episodios_entretenimento.py não importou ({type(e).__name__}: {e}) — portão fechado")
+        # revisão 2b (09/12/2026): o episodios_entretenimento.py é lido pelo processo FILHO de checar_aprovacoes (a
+        # mesma leitura das cópias, abaixo): os._exit, atexit, sys.exit trocado ou thread nele não encerram mais o
+        # portão com exit 0; módulo que não importa, sem a lista ou com lista mista = portão fechado
+        eps, erro = D.lista_do_modulo(ROOT, "episodios_entretenimento", "EPISODIOS_ENTRETENIMENTO")
+        if erro:
+            probs.append(f"episodios_entretenimento.py não importou ({erro}) — portão fechado")
             eps = []
     if reels is None:
         reels = _ler_fila("reels.json", probs)

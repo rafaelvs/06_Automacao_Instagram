@@ -52,10 +52,10 @@ import distribuicao as D  # noqa: E402
 SERIES_YOUTUBE = D.SERIES_YOUTUBE
 
 
-def ids_das_series(series=SERIES_YOUTUBE):
+def ids_das_series(series=SERIES_YOUTUBE, raiz=None):
     """({id: [(módulo, episódio)]}, problemas) dos episódios das séries do YouTube — TODAS as cópias (id repetido
     dentro de uma série ou entre séries não esconde a segunda cópia)."""
-    return D.series_youtube(series)
+    return D.series_youtube(series, raiz=raiz)
 
 
 def checar_distribuicao(raiz=None, fontes=None, legado=None, ids_series=None, filas=None):
@@ -79,8 +79,11 @@ def checar_distribuicao(raiz=None, fontes=None, legado=None, ids_series=None, fi
     fontes = D.normalizar_fontes(fontes)
     # id com cópias de conteúdo diferente em QUALQUER episodios*.py: bloqueia (a 1ª cópia esconderia a outra)
     probs += [f"DISTRIBUIÇÃO: {x}" for x in D.checar_ambiguas(fontes, prefixo="fonte de episódio")]
+    # revisão 2b: id que não é nome de arquivo seguro em QUALQUER episodios*.py bloqueia — o render grava o vídeo dele em
+    # reels/_preview_<id>.mp4, e '/../_preview_<outra>' cai em cima do Short de outra peça
+    probs += [f"DISTRIBUIÇÃO: fonte de episódio: {x}" for iid in sorted(fontes, key=str) for x in D.problemas_id(iid)]
     if ids_series is None:
-        ids_series, p_series = ids_das_series()
+        ids_series, p_series = ids_das_series(raiz=raiz)
         probs += p_series
     if filas is None:
         try:

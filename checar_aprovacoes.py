@@ -81,11 +81,12 @@ conseguiria rodar antes de existir prova). Fora do harness o banner denuncia o m
 """
 
 import argparse
+import ast
 import hashlib
-import importlib
 import io
 import json
 import os
+import secrets
 import subprocess
 import sys
 import tempfile
@@ -123,8 +124,213 @@ def carregar_json(caminho):
         return json.load(f)
 
 
-def carregar_fontes(diretorio, copias=None):
-    """Importa episodios*.py do diretório e devolve {id: dict_do_episodio}.
+# ─────────────────── fontes importadas num processo FILHO (trava só-Instagram, revisão 2b) ───────────────────
+# Importar todo episodios*.py NO PROCESSO DO PORTÃO deixava qualquer um deles encerrar o portão com exit 0 e sem
+# veredito — os._exit(0), atexit com os._exit, sys.exit trocado por no-op, thread que mata o processo (o SystemExit
+# já era tratado). Regressão medida em 09/12/2026: na base 97c144c o gate_youtube e o checar_entretenimento não
+# importavam todos os episodios*.py e saíam 1 com o defeito semeado; com a trava passaram a importar e saíam 0, mudos.
+# Agora quem importa é um processo FILHO isolado (python -I, sem .pyc da árvore): ele devolve as listas de episódios
+# como LITERAL Python (ascii; ast.literal_eval no pai — nada do filho é executado aqui) e termina com uma linha-sentinela
+# com o nonce que o pai mandou pela entrada padrão. Filho que morre, trava, sai com código != 0 ou devolve saída que
+# não se lê = NENHUMA fonte conferida: vira erro de fonte e o portão reprova (falha fechado). O que o módulo faz ao
+# PROCESSO (os._exit, atexit, sys.exit trocado, thread) fica preso no filho.
+FILHO_TIMEOUT_S = 120            # o import real leva ~0,5 s; import que trava não segura o portão mais que isto
+_MARCA_FILHO = "[fontes-filho] importando "
+_MARCA_FIM_IMPORTS = "[fontes-filho] varredura final"
+# (o código do filho vai na linha de comando: só ASCII; as mensagens são montadas no pai, em _erro_do_filho)
+_CODIGO_FILHO = r"""
+import ast, importlib, os, sys
+
+
+def _principal():
+    nonce = sys.stdin.readline().strip()
+    diretorio, nomes = sys.argv[1], sys.argv[2:]
+    saida = os.dup(1)          # the result goes ONLY here; print/os.write of the modules (fd 1) go to stderr
+    os.dup2(2, 1)
+    escrever, sair = os.write, os._exit
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, diretorio)
+    vistos, modulos, erros = {}, {}, {}
+
+    def varre(nome, mod):
+        # module lists RIGHT AFTER the import (as the old scan) and again at the END (what another module added
+        # later): the union, by reference; the content is serialized as it is after all imports
+        tab = vistos.setdefault(nome, {})
+        for var, valor in list(vars(mod).items()):
+            if isinstance(valor, list):
+                ent = tab.setdefault(id(valor), [[], valor, [], set()])
+                if var not in ent[0]:
+                    ent[0].append(var)
+                for x in list(valor):
+                    if id(x) not in ent[3]:
+                        ent[3].add(id(x))
+                        ent[2].append(x)
+
+    for nome in nomes:
+        sys.stderr.write("[fontes-filho] importando " + nome + "\n")
+        sys.stderr.flush()
+        try:
+            mod = importlib.import_module(nome)
+        except BaseException as e:   # SystemExit, KeyboardInterrupt and the rest: source that did not import
+            if isinstance(e, SystemExit):
+                erros[nome] = ("sysexit", repr(e.code))
+            else:
+                erros[nome] = ("excecao", type(e).__name__, str(e)[:300])
+            continue
+        modulos[nome] = mod
+        varre(nome, mod)
+    sys.stderr.write("[fontes-filho] varredura final\n")
+    sys.stderr.flush()
+    for nome, mod in modulos.items():
+        varre(nome, mod)
+    res = []
+    for nome in nomes:
+        if nome in erros:
+            res.append((nome, erros[nome], [], []))
+            continue
+        listas, mistas, erro = [], [], None
+        for nomes_var, _lista, refs, _ids in vistos.get(nome, {}).values():
+            var = " = ".join(nomes_var)
+            eps = [x for x in refs if isinstance(x, dict) and "id" in x]
+            if refs and not eps:
+                continue               # list of something else (strings, numbers, dicts without id): not a source
+            fora = [x for x in refs if not (isinstance(x, dict) and "id" in x)]
+            if fora:
+                mistas.append((var, len(fora), ascii(fora[0])[:80]))
+            for ep in eps:
+                try:
+                    ok = ast.literal_eval(ascii(ep)) == ep
+                except BaseException:
+                    ok = False
+                if not ok:
+                    erro = ("nao_literal", var, ascii(ep.get("id"))[:60])
+                    break
+            if erro:
+                break
+            listas.append((tuple(nomes_var), eps))
+        res.append((nome, erro, [] if erro else listas, mistas))
+    raiz = os.path.normcase(os.path.abspath(diretorio)) + os.sep
+    arquivos = sorted({os.path.relpath(os.path.abspath(m.__file__), diretorio).replace(os.sep, "/")
+                       for m in list(sys.modules.values())
+                       if isinstance(getattr(m, "__file__", None), str) and m.__file__.endswith(".py")
+                       and os.path.normcase(os.path.abspath(m.__file__)).startswith(raiz)})
+    texto = ascii((res, arquivos))
+    dados = ("INICIO %s %d\n%s\nFIM %s\n" % (nonce, len(texto), texto, nonce)).encode("ascii")
+    while dados:
+        dados = dados[escrever(saida, dados):]
+    sys.stderr.flush()
+    sair(0)                    # no atexit, no join of the modules' threads: the result is already out
+
+
+_principal()
+"""
+
+
+def _erro_do_filho(erro):
+    """Texto do erro de UM módulo, devolvido pelo filho como tupla (o código do filho é só ASCII)."""
+    if not erro:
+        return None
+    if erro[0] == "sysexit":
+        return f"SystemExit({erro[1]}) no import — chamou sys.exit ao ser importado (falta a guarda de __main__?)"
+    if erro[0] == "nao_literal":
+        return (f"o episódio {erro[2]} da lista {erro[1]} tem valor que não é literal Python — não dá para conferi-lo "
+                "fora do processo do import")
+    if erro[0] == "excecao":
+        return f"{erro[1]}: {erro[2]}"
+    return f"erro desconhecido do processo filho {erro!r}"
+
+
+def nomes_das_fontes(diretorio):
+    """Os módulos de episódio de `diretorio` (episodios*.py e episodio_*.py), em ordem — a varredura de sempre."""
+    return sorted(n[:-3] for n in os.listdir(diretorio)
+                  if n.startswith(("episodios", "episodio_")) and n.endswith(".py"))
+
+
+_CACHE_FILHO = {}
+
+
+def _hash_arquivos(diretorio, rels):
+    """sha256 do NOME e do CONTEÚDO de cada arquivo `rels` (relativo a `diretorio`); arquivo que sumiu entra marcado."""
+    h = hashlib.sha256()
+    for rel in rels:
+        try:
+            with open(os.path.join(diretorio, rel), "rb") as f:
+                h.update(rel.encode("utf-8") + b"\0" + hashlib.sha256(f.read()).digest())
+        except OSError:
+            h.update(rel.encode("utf-8") + b"\0(ausente)")
+    return h.hexdigest()
+
+
+def importar_fontes_isolado(diretorio, nomes):
+    """Importa os módulos `nomes` (na ordem) num processo FILHO isolado e devolve (modulos, arquivos, erro_do_filho):
+    modulos = {nome: {"erro": texto | None, "listas": [((variáveis), [episódios])], "mistas": [(variável, n_fora,
+    exemplo)]}}; arquivos = .py de `diretorio` carregados pelo filho (relativos, com '/'); erro_do_filho = texto quando
+    o filho não terminou com a sentinela (aí `modulos` vem vazio: nenhuma fonte foi conferida). "listas": as listas do
+    módulo com algum dict com 'id' (a varredura de sempre) e as vazias; "mistas": as que TAMBÉM têm elemento que não é
+    dict com 'id' — a varredura antiga pulava a lista INTEIRA em silêncio. Os dicts são cópias novas a cada chamada.
+    Cache por processo: o mesmo resultado só volta se NENHUM .py da raiz de `diretorio` e nenhum .py que o filho
+    carregou de subpasta mudou de nome ou de conteúdo (dado lido de outro arquivo no import não entra na conta)."""
+    diretorio = os.path.abspath(diretorio)
+    nomes = list(nomes)
+    chave = (diretorio, tuple(nomes), sys.executable, hashlib.sha256(_CODIGO_FILHO.encode("utf-8")).hexdigest())
+    raiz_py = _hash_arquivos(diretorio, sorted(n for n in os.listdir(diretorio) if n.endswith(".py")))
+    ent = _CACHE_FILHO.get(chave)
+    if not (ent and ent[0] == raiz_py and ent[1] == _hash_arquivos(diretorio, ent[2])):
+        texto, arquivos_ou_erro = _rodar_filho(diretorio, nomes)
+        sub = [a for a in arquivos_ou_erro if "/" in a] if texto is not None else []
+        ent = (raiz_py, _hash_arquivos(diretorio, sub), sub, texto, arquivos_ou_erro)
+        _CACHE_FILHO[chave] = ent
+    texto, arquivos_ou_erro = ent[3], ent[4]
+    if texto is None:
+        return {}, [], arquivos_ou_erro
+    res, arquivos = ast.literal_eval(texto)          # literal: nada do que o filho escreveu é executado no pai
+    modulos = {nome: {"erro": _erro_do_filho(erro), "listas": listas, "mistas": mistas}
+               for nome, erro, listas, mistas in res}
+    return modulos, list(arquivos), None
+
+
+def _rodar_filho(diretorio, nomes):
+    """-> (texto do literal, arquivos) se o filho terminou com a sentinela e código 0; (None, motivo) senão."""
+    nonce = secrets.token_hex(16)
+    sem_pyc = os.path.join(tempfile.gettempdir(), "trava_so_ig_sem_pyc_" + nonce)   # nunca criada (-B): sem .pyc velho
+    cmd = [sys.executable, "-I", "-B", "-X", "utf8", "-X", "pycache_prefix=" + sem_pyc, "-c", _CODIGO_FILHO, diretorio,
+           *nomes]
+    try:
+        r = subprocess.run(cmd, input=nonce + "\n", capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", timeout=FILHO_TIMEOUT_S)
+    except subprocess.TimeoutExpired:
+        return None, (f"o processo filho que importa as fontes passou de {FILHO_TIMEOUT_S} s (import travado?) — "
+                      "nenhuma fonte foi conferida")
+    except OSError as e:
+        return None, f"o processo filho que importa as fontes não iniciou ({e}) — nenhuma fonte foi conferida"
+    err = r.stderr or ""
+    linhas = (r.stdout or "").split("\n")
+    cab = linhas[0].split(" ")
+    ok = (len(linhas) == 4 and linhas[3] == "" and linhas[2] == f"FIM {nonce}" and len(cab) == 3
+          and cab[0] == "INICIO" and cab[1] == nonce and cab[2] == str(len(linhas[1])))
+    if ok and r.returncode == 0:
+        try:
+            res, arquivos = ast.literal_eval(linhas[1])
+            if isinstance(res, list) and isinstance(arquivos, list) and all(isinstance(a, str) for a in arquivos):
+                return linhas[1], arquivos
+        except (ValueError, SyntaxError, TypeError, MemoryError, RecursionError):
+            pass
+        return None, "o processo filho que importa as fontes devolveu saída que não se lê — nenhuma fonte foi conferida"
+    marcas = [x[len(_MARCA_FILHO):].strip() for x in err.splitlines() if x.startswith(_MARCA_FILHO)]
+    onde = f" durante o import de {marcas[-1]}.py" if marcas and _MARCA_FIM_IMPORTS not in err else ""
+    if ok:
+        motivo = f"devolveu as fontes mas saiu com código {r.returncode}"
+    else:
+        motivo = (f"terminou SEM a linha-sentinela (código {r.returncode}){onde} — os._exit, thread ou sinal que "
+                  "encerra o processo num episodios*.py?")
+    cauda = " ".join(x.strip() for x in err.splitlines()[-3:] if x.strip() and not x.startswith("[fontes-filho]"))
+    return None, (f"o processo filho que importa as fontes {motivo} — nenhuma fonte foi conferida"
+                  + (f" (stderr: {cauda[-200:]})" if cauda else ""))
+
+
+def carregar_fontes(diretorio, copias=None, arquivos=None):
+    """Importa episodios*.py do diretório (num processo FILHO isolado) e devolve ({id: dict_do_episodio},
+    duplicatas, erros).
 
     Varre variáveis de módulo que sejam listas de dicts com chave 'id'.
     Duplicata de id entre módulos: a primeira vence e a duplicata é reportada.
@@ -133,45 +339,52 @@ def carregar_fontes(diretorio, copias=None):
     `copias` (dict, opcional; trava só-Instagram, 09/12/2026): recebe {id: [TODAS as cópias com
     conteúdo distinto, na ordem da varredura]} — a primeira cópia não esconde a segunda
     (distribuicao.py prende a peça se QUALQUER cópia for só do Instagram).
+    Revisão 2b (09/12/2026): o import é num processo FILHO (importar_fontes_isolado) — os._exit, atexit, sys.exit
+    trocado ou thread num episodios*.py não encerram mais o portão com exit 0; filho sem a sentinela = erro em TODAS as
+    fontes. Lista que mistura episódio (dict com 'id') com elemento fora do padrão ({'nota': 'rascunho'}) é ERRO de
+    fonte: a varredura antiga pulava a lista inteira em silêncio. Episódio com 'id' que não é texto também.
+    `arquivos` (lista, opcional): recebe os .py de `diretorio` que o filho carregou (o --recongelar os exige
+    commitados).
     """
     episodios, duplicatas, erros = {}, [], []
-    sys.path.insert(0, os.path.abspath(diretorio))
-    try:
-        nomes = sorted(n for n in os.listdir(diretorio)
-                       if n.startswith(("episodios", "episodio_")) and n.endswith(".py"))
-        for nome in nomes:
-            try:
-                mod = importlib.import_module(nome[:-3])
-            except KeyboardInterrupt:
-                raise
-            except BaseException as e:  # noqa: BLE001 — SystemExit no import (script sem a guarda de __main__)
-                # também é fonte que não importa: antes ele encerrava o portão com exit 0 e sem saída (revisão 2,
-                # 09/12/2026 — o publish, o gate_youtube e o --conferir importam todo episodios*.py)
-                if isinstance(e, SystemExit):
-                    erros.append(f"{nome}: SystemExit({e.code!r}) no import — chamou sys.exit ao ser importado "
-                                 "(falta a guarda de __main__?)")
+    nomes = nomes_das_fontes(diretorio)
+    modulos, carregados, erro_filho = importar_fontes_isolado(diretorio, nomes)
+    if arquivos is not None:
+        arquivos += carregados
+    if erro_filho:
+        erros.append(f"episodios*.py ({len(nomes)} fonte(s), nenhuma conferida): {erro_filho}")
+        return episodios, duplicatas, erros
+    for nome_mod in nomes:
+        nome = nome_mod + ".py"
+        m = modulos.get(nome_mod)
+        if m is None:
+            erros.append(f"{nome}: o processo filho não devolveu este módulo")
+            continue
+        if m["erro"]:
+            erros.append(f"{nome}: {m['erro']}")
+            continue
+        for var, n_fora, exemplo in m["mistas"]:
+            erros.append(f"{nome}: a lista {var} mistura episódio (dict com 'id') com {n_fora} elemento(s) fora do padrão "
+                         f"(ex.: {exemplo}) — a varredura pularia a lista INTEIRA em silêncio; tire o elemento ou "
+                         "ponha 'id' nele")
+        for _vars, eps in m["listas"]:
+            for ep in eps:
+                if not (isinstance(ep["id"], str) and ep["id"]):
+                    erros.append(f"{nome}: episódio com 'id' que não é texto ({ascii(ep['id'])[:40]}) — não se indexa")
+                    continue
+                if copias is not None:
+                    lst = copias.setdefault(ep["id"], [])
+                    if not any(x is ep or x == ep for x in lst):
+                        lst.append(ep)
+                if ep["id"] in episodios:
+                    # O agregador (episodios_pe_no_chao.EPISODES) reexporta os MESMOS
+                    # dicts dos módulos-fonte: identidade ou igualdade de conteúdo não
+                    # é ambiguidade. Ambíguo é id repetido com CONTEÚDO divergente.
+                    if episodios[ep["id"]] is ep or episodios[ep["id"]] == ep:
+                        continue
+                    duplicatas.append(ep["id"])
                 else:
-                    erros.append(f"{nome}: {type(e).__name__}: {e}")
-                continue
-            for valor in vars(mod).values():
-                if isinstance(valor, list) and valor and all(
-                        isinstance(e, dict) and "id" in e for e in valor):
-                    for ep in valor:
-                        if copias is not None:
-                            lst = copias.setdefault(ep["id"], [])
-                            if not any(x is ep or x == ep for x in lst):
-                                lst.append(ep)
-                        if ep["id"] in episodios:
-                            # O agregador (episodios_pe_no_chao.EPISODES) reexporta os MESMOS
-                            # dicts dos módulos-fonte: identidade ou igualdade de conteúdo não
-                            # é ambiguidade. Ambíguo é id repetido com CONTEÚDO divergente.
-                            if episodios[ep["id"]] is ep or episodios[ep["id"]] == ep:
-                                continue
-                            duplicatas.append(ep["id"])
-                        else:
-                            episodios[ep["id"]] = ep
-    finally:
-        sys.path.pop(0)
+                    episodios[ep["id"]] = ep
     return episodios, duplicatas, erros
 
 
@@ -504,6 +717,20 @@ def auto_teste():
 
         base = ["--fontes", fontes, "--aprovacoes"]
 
+        # revisão 2b (09/12/2026): o import das fontes roda num processo FILHO. Um episodios*.py com os._exit(0) no
+        # import encerrava o portão com exit 0 e sem veredito; uma lista que mistura episódio com elemento fora do
+        # padrão sumia INTEIRA da varredura em silêncio. Cada controle tem a sua pasta de fontes (fixture + 1 módulo).
+        def fontes_com(nome_mod, texto):
+            pasta = os.path.join(tmp, "fontes_" + nome_mod)
+            os.makedirs(pasta)
+            for nome, conteudo in (("episodios_fixture.py", FIXTURE_EPS), (nome_mod + ".py", texto)):
+                with io.open(os.path.join(pasta, nome), "w", encoding="utf-8") as f:
+                    f.write(conteudo)
+            return pasta
+        fontes_saida = fontes_com("episodios_zz_saida", "import os\nos._exit(0)\n")
+        fontes_mista = fontes_com("episodios_zz_mista", 'EPS_MISTA = [{"id": "ep_extra", "scenes": []}, '
+                                                        '{"_nota": "separador"}]\n')
+
         # (rótulo, args, exit esperado, id semeado que deve aparecer na saída ou None)
         casos = [
             ("T1 controle POSITIVO: órfão semeado na fila TEM de reprovar",
@@ -533,6 +760,13 @@ def auto_teste():
              "em reels.json no congelamento (reel04–reel30) volta à fila sem aprovação e reprova (não é isentado)",
              ["--fila", fila_pre_gate_volta] + base + [reg_pre_gate_volta,
               "--isentar-lote", nome_pre_gate], EXIT_REPROVADO, volta),
+            ("T15 controle POSITIVO (trava só-Instagram, revisão 2b): episodios*.py com os._exit(0) no import "
+             "reprova e nomeia o módulo (antes: o portão saía 0, sem veredito)",
+             ["--fila", fila_ok, "--fontes", fontes_saida, "--aprovacoes", reg_ok], EXIT_REPROVADO,
+             "episodios_zz_saida"),
+            ("T16 controle POSITIVO (trava só-Instagram, revisão 2b): lista que mistura episódio com elemento fora do "
+             "padrão reprova e nomeia a lista (antes: a lista INTEIRA sumia da varredura em silêncio)",
+             ["--fila", fila_ok, "--fontes", fontes_mista, "--aprovacoes", reg_ok], EXIT_REPROVADO, "EPS_MISTA"),
             ("T5 controle NEGATIVO: fila toda aprovada TEM de passar",
              ["--fila", fila_ok] + base + [reg_ok], EXIT_OK, None),
             ("T6 controle NEGATIVO segue válido: aprovação extra fora da fila não atrapalha",

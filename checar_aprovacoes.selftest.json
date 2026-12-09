@@ -1,6 +1,6 @@
 {
-  "script_sha256": "ee095c0602405bfafbd4b56d9910f767948ee0d5c822bfd60137c8db69a81ee2",
-  "quando": "2026-12-09T09:35:03.853882+00:00",
+  "script_sha256": "b1f5f075c3cbcde5505fb26dce3300644e3d9a62ca8eaaa58c16cae5ee2eb676",
+  "quando": "2026-12-09T14:02:26.647195+00:00",
   "resultados": [
     {
       "caso": "T1 controle POSITIVO: órfão semeado na fila TEM de reprovar",
@@ -73,6 +73,20 @@
       "passou": true
     },
     {
+      "caso": "T15 controle POSITIVO (trava só-Instagram, revisão 2b): episodios*.py com os._exit(0) no import reprova e nomeia o módulo (antes: o portão saía 0, sem veredito)",
+      "exit_obtido": 1,
+      "exit_esperado": 1,
+      "id_semeado_visto": true,
+      "passou": true
+    },
+    {
+      "caso": "T16 controle POSITIVO (trava só-Instagram, revisão 2b): lista que mistura episódio com elemento fora do padrão reprova e nomeia a lista (antes: a lista INTEIRA sumia da varredura em silêncio)",
+      "exit_obtido": 1,
+      "exit_esperado": 1,
+      "id_semeado_visto": true,
+      "passou": true
+    },
+    {
       "caso": "T5 controle NEGATIVO: fila toda aprovada TEM de passar",
       "exit_obtido": 0,
       "exit_esperado": 0,
@@ -101,5 +115,5 @@
       "passou": true
     }
   ],
-  "nota": "O check demonstrou reprovar os 10 controles positivos semeados (exit 1 observado em subprocesso real) e aprovar os negativos (exit 0). Só a partir desta prova a execução normal passa a valer."
+  "nota": "O check demonstrou reprovar os 12 controles positivos semeados (exit 1 observado em subprocesso real) e aprovar os negativos (exit 0). Só a partir desta prova a execução normal passa a valer."
 }

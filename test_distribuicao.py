@@ -37,6 +37,11 @@ DA trava — não "algum problema") e NEGATIVO (o certo TEM de passar).
      fixa, lote não cresce) e --pre-merge em repositórios sintéticos; caixa do id e nome do vídeo em reels/; item
      ilegível sem traceback; auto-teste do checar_aprovacoes com lote vazio; o `if` do ci-testes; escritor de lâmina
      não anexa peça nova.
+  H. revisão 2b (09/12/2026): id fora de [a-z0-9_]+ reprova e não vira caminho (o caminho padrão do render é conferido
+     resolvido); as fontes são importadas num processo FILHO (os._exit, sys.exit, KeyboardInterrupt, atexit, sys.exit
+     trocado e thread num episodios*.py não zeram nenhum portão por CLI; a leitura é a MESMA do import antigo); o tema
+     regenerativa em QUALQUER texto do dict prende; chave a até 2 edições de um marcador é dúvida; lista que mistura
+     episódio e elemento fora do padrão é erro de fonte; episódio da lista congelada que some reprova o --conferir.
 Os controles NEGATIVOS não dependem da fila do dia: comparam com o veredito dos dados reais (o que a adição sintética
 trouxe A MAIS) ou usam fila sintética. O veredito dos dados reais é checagem à parte, rotulada "dados reais".
 Teste de mutação: ver o rodapé dos commits (26dd7f3: 74 mutações; revisão 2: o commit que a fecha) e o runbook §14.
@@ -235,7 +240,7 @@ def bloco_regra():
     checa("positivo: Legado.episodios só aceita {id: hash} (legado de episódio é id E conteúdo)", so_id)
 
     # episódio legado é id E conteúdo (revisão 09/12/2026: reescrito no lugar vira peça NOVA)
-    rw = {"id": "e_leg", "scenes": ["Peça nova: medicina regenerativa, rosto gravado do Dr."]}
+    rw = {"id": "e_leg", "scenes": ["Peça nova: texto reescrito no lugar, sem marcador."]}
     m = D.motivo_episodio_novo(rw, leg)
     checa("negativo: episódio legado INTACTO não é novo", D.motivo_episodio_novo({"id": "e_leg"}, leg) is None)
     checa("positivo: episódio legado REESCRITO no lugar é peça NOVA (hash diferente do congelado)",
@@ -283,6 +288,8 @@ def bloco_regra():
           "SÓ do Instagram" in (mf("e_leg", {"id": "e_leg"}, leg, extras=[{"id": "e_leg", "so_instagram": True}]) or ""))
     checa("positivo: consumidor fora do IG — episódio legado REESCRITO sem marcador não sai",
           "REESCRITO" in (mf("e_leg", rw, leg) or ""))
+    checa("positivo: (revisão 2b) o mesmo reescrito com o tema regenerativa no TEXTO é preso ao Instagram",
+          "SÓ do Instagram" in (mf("e_leg", dict(rw, scenes=["Peça nova: medicina regenerativa."]), leg) or ""))
     checa("positivo: consumidor fora do IG — id legado SÓ como reel/post não vale como episódio legado",
           "sem so_instagram explícito" in (mf("r_leg", {"id": "r_leg"}, leg) or ""))
     checa("negativo: consumidor fora do IG — legado intacto sai; cópias IGUAIS não são ambiguidade; novo com false sai",
@@ -1117,7 +1124,7 @@ def bloco_consumidores():
               tem(probs, "t_seo_ok [seo_t.json]: é SÓ do Instagram"), probs)
         import episodios_pos_op as PO
         po0 = PO.POS_OP[0]
-        rw = dict(copy.deepcopy(po0), scenes=[{"vo": "Peça nova: medicina regenerativa, rosto gravado do Dr."}])
+        rw = dict(copy.deepcopy(po0), scenes=[{"vo": "Peça nova: texto reescrito no lugar, sem marcador."}])
         probs, _n = gy.checar_distribuicao(raiz=tmp, fontes={po0["id"]: [rw]}, legado=leg, filas={},
                                            ids_series={po0["id"]: [("episodios_pos_op.py", rw)]})
         checa(f"positivo: gate_youtube — episódio LEGADO de série ({po0['id']}) reescrito no lugar sem marcador reprova",
@@ -1134,14 +1141,14 @@ def bloco_consumidores():
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
-    # os casos do achado, com os dados REAIS em memória (o POS_OP real ganha uma cópia e volta ao que era)
+    # os casos do achado, com os dados REAIS em memória: o POS_OP real ganha uma cópia DENTRO do processo FILHO que
+    # importa as fontes (revisão 2b: o import não roda mais neste processo) e volta ao que era
     import episodios_pos_op as PO
     import episodios_alongamento as AL
     import checar_entretenimento as ce
-    n0 = len(PO.POS_OP)
     outro = next((e["id"] for e in AL.ALONGAMENTO if e["id"] == "discrepancia_membro"), AL.ALONGAMENTO[0]["id"])
-    try:
-        PO.POS_OP.append(dict(PO.POS_OP[0], id=outro, familia="regenerativa", formato="gravado", so_instagram=True))
+    with no_filho("import episodios_pos_op as _po\n_po.POS_OP.append(dict(_po.POS_OP[0], id=%r, familia='regenerativa', "
+                  "formato='gravado', so_instagram=True))" % outro):
         probs, _n = gy.checar_distribuicao()
         checa(f"positivo: (real) cópia só-do-IG no POS_OP com o id de um episódio do ALONGAMENTO ({outro}) reprova no "
               "gate_youtube", tem(probs, f"{outro} [") and tem(probs, "SÓ do Instagram"), probs[:3])
@@ -1150,22 +1157,19 @@ def bloco_consumidores():
               pr[:3])
         p, _r = D.conferir_tudo()
         checa("positivo: (real) e no `distribuicao.py --conferir` do CI", tem(p, f"{outro}: (episódio): fonte AMBÍGUA"), p[:3])
-        del PO.POS_OP[n0:]
-        PO.POS_OP.append(dict(PO.POS_OP[1], so_instagram=True))
+    with no_filho("import episodios_pos_op as _po\n_po.POS_OP.append(dict(_po.POS_OP[1], so_instagram=True))"):
         probs, _n = gy.checar_distribuicao()
         checa(f"positivo: (real) id repetido DENTRO do POS_OP ({PO.POS_OP[1]['id']}) com a 2ª cópia só-do-IG reprova",
               tem(probs, f"{PO.POS_OP[1]['id']} [") and tem(probs, "SÓ do Instagram"), probs[:3])
-        del PO.POS_OP[n0:]
-        PO.POS_OP.append(dict({k: v for k, v in PO.POS_OP[0].items() if k != "so_instagram"}, id=y))
+    with no_filho("import episodios_pos_op as _po\n_po.POS_OP.append(dict({k: v for k, v in _po.POS_OP[0].items() "
+                  "if k != 'so_instagram'}, id=%r))" % y):
         probs, _n = gy.checar_distribuicao()
         checa(f"positivo: (real) episódio NOVO no POS_OP com id que só era legado como post ({y}) e sem so_instagram reprova",
               tem(probs, f"{y} [episodios_pos_op.py]: id NOVO sem so_instagram"), probs[:3])
         p, _r = D.conferir_tudo()
         checa(f"positivo: (real) e no CI ({y} sem so_instagram)", tem(p, f"{y} (episódio): id NOVO sem `so_instagram`"), p[:3])
-    finally:
-        del PO.POS_OP[n0:]
     probs, _n = gy.checar_distribuicao()
-    checa("negativo: POS_OP restaurado, gate_youtube volta ao veredito de antes (a mudança em memória não vaza)",
+    checa("negativo: POS_OP restaurado, gate_youtube volta ao veredito de antes (a mudança no filho não vaza)",
           probs == base_yt, probs[:3])
 
     r = subprocess.run([sys.executable, "gate_youtube.py"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
@@ -1489,11 +1493,7 @@ def bloco_revisao2():
         _f, _d, erros = ca.carregar_fontes(tmp)
         checa("positivo: carregar_fontes — episodios*.py que chama sys.exit(0) no import vira ERRO (não encerra o portão)",
               tem(erros, "SystemExit(0) no import"), erros)
-        sys.path.insert(0, tmp)
-        try:
-            _p, probs = D.series_youtube((n_exit,))
-        finally:
-            sys.path.remove(tmp)
+        _p, probs = D.series_youtube((n_exit,), raiz=tmp)
         checa("positivo: série do YouTube que chama sys.exit no import vira problema (a trava não fica cega)",
               tem(probs, "SystemExit"), probs)
         os.remove(os.path.join(tmp, n_exit + ".py"))
@@ -1506,24 +1506,13 @@ def bloco_revisao2():
             sys.modules.pop(n, None)
         shutil.rmtree(tmp, ignore_errors=True)
 
-    class _SaiNoImport(types.ModuleType):
-        def __getattr__(self, nome):
-            raise SystemExit(0)
-    salvo_mod = sys.modules.get("episodios_entretenimento")
-    try:
-        sys.modules["episodios_entretenimento"] = _SaiNoImport("episodios_entretenimento")
+    # (revisão 2b: o episodios_entretenimento é lido pelo processo FILHO — o sys.exit(0) vai no import de LÁ)
+    with no_import_filho("episodios_entretenimento", "raise SystemExit(0)"):
         pr = ce.conferir(verbose=False)
-    finally:
-        if salvo_mod is not None:
-            sys.modules["episodios_entretenimento"] = salvo_mod
-        else:
-            sys.modules.pop("episodios_entretenimento", None)
     checa("positivo: portão do publish — episodios_entretenimento que chama sys.exit no import vira problema",
           tem(pr, "episodios_entretenimento.py não importou (SystemExit"), pr[:3])
-    for script, args in (("checar_entretenimento.py", ()), ("distribuicao.py", ("--conferir",)), ("gate_youtube.py", ())):
-        rc, out = roda_cli(script, "import:episodios_teste_curto", *args)
-        checa(f"positivo: {script} {' '.join(args)} (CLI) — episodios_teste_curto.py com sys.exit(0) no import sai "
-              "VERMELHO e diz por quê (antes: exit 0 em silêncio)", rc == 1 and "SystemExit" in out, out[-400:])
+    # (checar_entretenimento, distribuicao --conferir e gate_youtube com sys.exit(0), os._exit(0) e outros no import de
+    # um episodios*.py: matriz do processo FILHO no bloco H — o import não roda mais neste processo)
     for script, args, fn_ in (("checar_entretenimento.py", (), "distribuicao.checar_posts"),
                               ("distribuicao.py", ("--conferir",), "checar_aprovacoes.carregar_fontes"),
                               ("gate_youtube.py", (), "checar_cfm.auditar_seo_youtube")):
@@ -1659,6 +1648,7 @@ def bloco_revisao2():
     tmp = tempfile.mkdtemp(prefix="test_distrib_r2_pm_")
     mod = f"episodios_t_r2pm_{os.getpid()}"
     try:
+        modulo_tmp(tmp, "episodios_entretenimento", "EPISODIOS_ENTRETENIMENTO = []\n")
         modulo_tmp(tmp, mod, 'EPS = [{"id": "t_pm_ep", "so_instagram": False}, {"id": "t_pm_leg", "texto": "a"}]\n')
         escreve(tmp, "reels.json", [{"id": "t_pm_r", "formato": "como_funciona", "so_instagram": False}])
         escreve(tmp, "posts.json", [{"id": "t_pm_p"}])
@@ -1674,6 +1664,17 @@ def bloco_revisao2():
               n == 2 and tem(linhas, "episódios legados REESCRITOS no lugar: 1")
               and tem(linhas, "t_pm_leg: peça NOVA (episódio legado REESCRITO")
               and tem(linhas, "t_pm_r: id NOVO sem `so_instagram`"), linhas)
+        modulo_tmp(tmp, mod + "_saida", "import os\nos._exit(0)\n")
+        linhas, n = D.divergencias(tmp, leg_pm)
+        checa("positivo: (revisão 2b) pré-merge — episodios*.py com os._exit(0) no import vira ERRO de fonte e reprova "
+              "(o import roda no processo filho; antes encerrava o --pre-merge sem veredito)",
+              n >= 1 and tem(linhas, "[ERRO] fonte de episódio não importou") and tem(linhas, "sentinela"), linhas[:3])
+        os.remove(os.path.join(tmp, mod + "_saida.py"))
+        os.remove(os.path.join(tmp, "episodios_entretenimento.py"))
+        linhas, n = D.divergencias(tmp, leg_pm)
+        checa("positivo: (revisão 2b) pré-merge — sem o episodios_entretenimento.py da raiz conferida é ERRO (antes lia o "
+              "do repositório, outra raiz)", n >= 1 and tem(linhas, "[ERRO] episodios_entretenimento.py não importou"),
+              linhas[:3])
     finally:
         sys.modules.pop(mod, None)
         shutil.rmtree(tmp, ignore_errors=True)
@@ -1725,7 +1726,11 @@ def bloco_revisao2():
           and sai(D.recusar_saida_em_reels, os.path.join(tempfile.gettempdir(), "x.mp4"), "minha_peca", "teste") is None)
     from episodios_pos_op import POS_OP
     m = sai(D.exigir_episodio_para_render, dict(POS_OP[0], id=POS_OP[0]["id"].upper()), "teste")
-    checa("positivo: render de episódio com id que só difere na caixa de um episódio real é recusado", m and "CAIXA" in m, m)
+    checa("positivo: render de episódio com id que só difere na caixa de um episódio real é recusado (revisão 2b: a "
+          "maiúscula já cai na regra do id, antes de tudo)", m and "fora do padrão" in m, m)
+    m = sai(D.recusar_colisao_de_caixa, POS_OP[0]["id"], "teste", outros_ids=[POS_OP[0]["id"].upper()])
+    checa("positivo: render do id minúsculo com OUTRO episódio de mesmo id em maiúsculas é recusado pela CAIXA",
+          m and "CAIXA" in m, m)
     fn = funcao("gerar_reel_narrativo.py", "main")
     prox = proximo_apos(fn.body, "epi = get(ep_id)") if fn else ""
     i_trava = next((k for k, n in enumerate(fn.body) if ast.unparse(n).startswith("D.exigir_episodio_para_render")), None) if fn else None
@@ -1807,6 +1812,437 @@ def bloco_revisao2():
 
 
 
+# ------------------------------------------------------------------ H. revisão 2b (09/12/2026)
+DRIVER_FILHO = r'''
+import os, runpy, sys
+raiz, modulo, acao, script = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+sys.path.insert(0, raiz)
+import checar_aprovacoes as ca
+_marca = "            mod = importlib.import_module(nome)\n"
+assert ca._CODIGO_FILHO.count(_marca) == 1, "a marca do processo filho mudou"
+if acao:
+    # a AÇÃO roda no processo FILHO que importa as fontes, como se fosse o fim do episodios*.py `modulo`
+    ca._CODIGO_FILHO = ca._CODIGO_FILHO.replace(
+        _marca, _marca + "            if nome == %r:\n                exec(%r, vars(mod))\n" % (modulo, acao))
+os.chdir(raiz)
+sys.argv = [script] + sys.argv[5:]
+if script == "checar_aprovacoes.py":
+    sys.exit(ca.main(sys.argv[1:]))
+runpy.run_path(os.path.join(raiz, script), run_name="__main__")
+'''
+
+
+DRIVER_VENENO = r'''
+import importlib.abc, os, runpy, sys
+raiz, script = sys.argv[1], sys.argv[2]
+
+
+class _Veneno(importlib.abc.MetaPathFinder):
+    # importar QUALQUER episodios*.py/episodio_*.py NESTE processo encerra com 97 (o filho de checar_aprovacoes é outro
+    # processo, com python -I: o veneno não chega lá)
+    def find_spec(self, nome, caminho=None, alvo=None):
+        if nome.rpartition(".")[2].startswith(("episodios", "episodio_")):
+            sys.stderr.write("VENENO: " + nome + " importado no processo do portao\n")
+            sys.stderr.flush()
+            os._exit(97)
+        return None
+
+
+sys.meta_path.insert(0, _Veneno())
+sys.path.insert(0, raiz)
+os.chdir(raiz)
+sys.argv = [script] + sys.argv[3:]
+runpy.run_path(os.path.join(raiz, script), run_name="__main__")
+'''
+
+
+@contextlib.contextmanager
+def no_import_filho(modulo, acao):
+    """Roda `acao` (Python) no processo FILHO logo depois do import de `modulo`, como se fosse o fim do arquivo dele
+    (o SystemExit e as exceções dela contam como do import; sai do bloco = volta)."""
+    import checar_aprovacoes as ca
+    salvo = ca._CODIGO_FILHO
+    marca = "            mod = importlib.import_module(nome)\n"
+    assert salvo.count(marca) == 1, "a marca do processo filho mudou"
+    ca._CODIGO_FILHO = salvo.replace(
+        marca, marca + "            if nome == %r:\n                exec(%r, vars(mod))\n" % (modulo, acao))
+    try:
+        yield
+    finally:
+        ca._CODIGO_FILHO = salvo
+
+
+def roda_filho(script, acao, *args, modulo="episodios_teste_curto"):
+    """O CLI `script` com `acao` (Python) rodando no processo FILHO, no fim do import de `modulo`."""
+    r = subprocess.run([sys.executable, "-c", DRIVER_FILHO, ROOT, modulo, acao, script, *args], cwd=ROOT,
+                       capture_output=True, text=True, encoding="utf-8", env=env_utf8(), timeout=600)
+    return r.returncode, (r.stdout or "") + (r.stderr or "")
+
+
+@contextlib.contextmanager
+def no_filho(codigo):
+    """Roda `codigo` no processo FILHO que importa as fontes, depois de TODOS os imports e antes da varredura final: o
+    jeito de mexer nos dados REAIS em memória agora que o import não roda neste processo (sai do bloco = volta)."""
+    import checar_aprovacoes as ca
+    salvo = ca._CODIGO_FILHO
+    marca = '    sys.stderr.write("[fontes-filho] varredura final\\n")\n'
+    assert salvo.count(marca) == 1, "a marca do processo filho mudou"
+    ca._CODIGO_FILHO = salvo.replace(marca, "".join(f"    {l}\n" for l in codigo.splitlines()) + marca)
+    try:
+        yield
+    finally:
+        ca._CODIGO_FILHO = salvo
+
+
+def chaves_de_primeiro_nivel_reais(copias):
+    """Toda chave de 1º nível dos dados reais que a trava lê: episódios, filas, seo_*.json e irmãos reels/_yt_*.json."""
+    import glob
+    dicts = [e for eps in copias.values() for e in eps]
+    dicts += [x for x in carregar("reels.json") + carregar("posts.json") if isinstance(x, dict)]
+    for c in glob.glob(os.path.join(ROOT, "seo_*.json")):
+        d = ler_json(c)
+        dicts += [v for v in (d.values() if isinstance(d, dict) else d) if isinstance(v, dict)]
+    dicts += [ler_json(c) for c in glob.glob(os.path.join(ROOT, "reels", "_yt_*.json"))]
+    return dicts, {k for d in dicts if isinstance(d, dict) for k in d}
+
+
+def bloco_revisao2b():
+    print("\nH) revisão 2b (09/12/2026): id = nome de arquivo, fontes num processo FILHO, tema no texto, chave com erro de "
+          "digitação, lista mista e episódio legado que some")
+    import time
+    import checar_aprovacoes as ca
+    import checar_entretenimento as ce
+    import gate_youtube as gy
+    leg = D.carregar_legado()
+    reels, posts = carregar("reels.json"), carregar("posts.json")
+    copias, erros = D.carregar_copias()
+    checa("dados reais: as fontes reais carregam pelo processo filho sem erro", erros == [] and len(copias) > 0, erros[:2])
+
+    # H1. o id vira NOME DE ARQUIVO (R1): '/../_preview_gesso_pos_op' gravava o vídeo de uma peça só-do-IG sobre o Short
+    ruins = ("/../_preview_gesso_pos_op", "x/../_preview_gesso_pos_op", "..", "a/b", "a\\b", "Gesso_pos_op", "a.b",
+             "a b", "ação", "", None, 7, "a\n", "a-b", "_preview_x.mp4")
+    passaram = [i for i in ruins if not D.problemas_id(i)]
+    checa("positivo: id com barra, '..', ponto, maiúscula, espaço, acento, hífen, quebra de linha, vazio ou não-texto é "
+          "recusado", passaram == [], passaram)
+    vivos = set(copias) | {i.get("id") for i in reels + posts if isinstance(i, dict)}
+    fora = sorted(str(i) for i in vivos if D.problemas_id(i))
+    checa(f"negativo: os {len(vivos)} ids reais (episódios, reels.json e posts.json) são nomes de arquivo seguros",
+          fora == [] and len(vivos) > 300, fora[:5])
+    iid = "/../_preview_gesso_pos_op"
+    ep_mal = {"id": iid, "familia": "regenerativa", "so_instagram": True, "scenes": [{"vo": "x"}]}
+    checa("positivo: CI (--conferir) — episódio com id '/../_preview_gesso_pos_op' reprova (antes: 'marcado' e aceito)",
+          tem(D.checar_episodios({iid: [ep_mal]}, leg), "fora do padrão"))
+    checa("negativo: CI — o mesmo episódio com id seguro passa", D.checar_episodios({"t_ok": [dict(ep_mal, id="t_ok")]}, leg) == [])
+    m = sai(D.exigir_episodio_para_render, ep_mal, "teste")
+    checa("positivo: render (gerar_reel_voz/gerar_reel_narrativo) recusa o id ANTES de tudo", m and "fora do padrão" in m, m)
+    neutro = dict(ep_mal, familia="pediatria", so_instagram=False)
+    m = sai(D.recusar_fora_do_instagram, neutro, "YouTube")
+    checa("positivo: variante do YouTube recusa o id (mesmo com so_instagram false)", m and "fora do padrão" in m, m)
+    checa("positivo: consumidor fora do IG — motivo_fora_do_instagram recusa o id",
+          "fora do padrão" in (D.motivo_fora_do_instagram(iid, [neutro], leg) or ""))
+    tmp = tempfile.mkdtemp(prefix="test_distrib_r2b_id_")
+    try:
+        os.makedirs(os.path.join(tmp, "reels"))
+        p, _n = gy.checar_distribuicao(raiz=tmp, fontes={iid: [ep_mal], "t_ok": [{"id": "t_ok", "so_instagram": False}]},
+                                       legado=leg, ids_series={}, filas={})
+        checa("positivo: gate_youtube — id fora do padrão em QUALQUER episodios*.py bloqueia (fora das séries também)",
+              tem(p, "DISTRIBUIÇÃO: fonte de episódio: id '/../_preview_gesso_pos_op' fora do padrão"), p[:3])
+        checa("negativo: gate_youtube — o episódio de id seguro ao lado não é acusado", not tem(p, "t_ok"), p[:3])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    with no_filho("import episodios_novos_2026 as _nv\n_nv.NEW_EPISODES.append(dict(_nv.NEW_EPISODES[0], id=%r, "
+                  "familia='regenerativa', so_instagram=True))" % iid):
+        p, _r = D.conferir_tudo()
+        checa("positivo: (real, como no reataque) episódio só-do-IG com id '/../_preview_gesso_pos_op' no NEW_EPISODES: "
+              "o --conferir do CI reprova", tem(p, "fora do padrão"), p[:3])
+        p, _n = gy.checar_distribuicao()
+        checa("positivo: (real) e o gate_youtube bloqueia antes do upload", tem(p, "fora do padrão"), p[:3])
+    rp = os.path.join(ROOT, "reels")
+    for rot, caminho in (("com o nome de OUTRA peça", os.path.join(rp, "_preview_outra_peca.mp4")),
+                         ("que só RESOLVE para outra peça ('..')", os.path.join(rp, "_preview_x", "..", "_preview_outra_peca.mp4")),
+                         ("em subpasta de reels/", os.path.join(rp, "sub", "_preview_minha_peca.mp4")),
+                         ("fora de reels/", os.path.join(tempfile.gettempdir(), "_preview_minha_peca.mp4"))):
+        m = sai(D.recusar_saida_em_reels, caminho, "minha_peca", "teste", padrao=True)
+        checa(f"positivo: caminho padrão {rot} é recusado (padrao=True: o caminho RESOLVIDO tem de ser "
+              "reels/_preview_<id>.mp4)", m and "não é reels/_preview_minha_peca.mp4" in m, m)
+    checa("negativo: o caminho padrão da própria peça passa (padrao=True)",
+          sai(D.recusar_saida_em_reels, os.path.join(rp, "_preview_minha_peca.mp4"), "minha_peca", "teste", padrao=True) is None)
+    m = sai(D.recusar_saida_em_reels, os.path.join(rp, f"_preview_{iid}.mp4"), iid, "teste", padrao=True)
+    checa("positivo: recusar_saida_em_reels recusa o id fora do padrão antes de olhar o caminho", m and "fora do padrão" in m, m)
+    tmp = tempfile.mkdtemp(prefix="test_distrib_r2b_link_")
+    try:
+        os.makedirs(os.path.join(tmp, "reels"))
+        alvo = os.path.join(tmp, "reels", "_preview_outra_peca.mp4")
+        open(alvo, "wb").close()
+        try:
+            os.symlink(alvo, os.path.join(tmp, "reels", "_preview_minha_peca.mp4"))
+            link = True
+        except (OSError, NotImplementedError):
+            link = False                            # Windows sem permissão de link: o CI (Linux) roda o controle
+        if link:
+            m = sai(D.recusar_saida_em_reels, os.path.join(tmp, "reels", "_preview_minha_peca.mp4"), "minha_peca",
+                    "teste", raiz=tmp, padrao=True)
+            checa("positivo: reels/_preview_<id>.mp4 que é LINK para o vídeo de outra peça é recusado",
+                  m and "não é reels/_preview_minha_peca.mp4" in m, m)
+        else:
+            print("[info] link simbólico indisponível aqui: o controle do link roda no CI (Linux)")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    fn = funcao("gerar_reel_voz.py", "main")
+    corpo = [ast.unparse(n) for n in fn.body] if fn else []
+    i = next((k for k, x in enumerate(corpo) if x.startswith("D.exigir_episodio_para_render(epi")), None)
+    checa("gerar_reel_voz.py: logo depois da trava, o caminho padrão `out` é montado e conferido (padrao=True), antes "
+          "da 1ª voz", i is not None and corpo[i + 1] == "out = os.path.join(ROOT, 'reels', f'_preview_{ep_id}.mp4')"
+          and corpo[i + 2] == "D.recusar_saida_em_reels(out, epi['id'], 'gerar_reel_voz', padrao=True)",
+          corpo[i:i + 3] if i is not None else corpo[:3])
+    atrib = [n for n in ast.walk(fn) if isinstance(n, ast.Assign)
+             and any(isinstance(t, ast.Name) and t.id == "out" for t in n.targets)] if fn else []
+    enc = [n for n in ast.walk(fn) if isinstance(n, ast.Call) and ast.unparse(n.func) == "R.encode"] if fn else []
+    checa("gerar_reel_voz.py: `out` é atribuído UMA vez e é ele que o R.encode grava (o conferido é o gravado)",
+          len(atrib) == 1 and len(enc) == 1 and ast.unparse(enc[0].args[-1]) == "out", [ast.unparse(x) for x in atrib + enc])
+    fn = funcao("animado/render.py", "main")
+    src = ast.unparse(fn) if fn else ""
+    checa("animado/render.py: o caminho PADRÃO passa por recusar_saida_em_reels(padrao=True) antes da pasta de trabalho "
+          "(que leva o id no nome) e do 1º quadro",
+          "D.recusar_saida_em_reels(mp4, ep['id'], 'animado/render', padrao=True)" in src
+          and src.index("padrao=True") < src.index("os.makedirs(tmp") < src.index("mod.render("), src[:0])
+
+    # H2. o tema regenerativa em QUALQUER texto do dict (R3, valor): 'serie': 'Medicina Regenerativa' passava
+    for rot, extra in (("'serie': 'Medicina Regenerativa'", {"serie": "Medicina Regenerativa"}),
+                       ("legenda com 'regenerativa' dentro de scenes", {"scenes": [{"vo": "Hoje: terapia regenerativa"}]}),
+                       ("chave com erro de digitação 'famlia': 'regenerativa'", {"famlia": "regenerativa"}),
+                       ("'е' cirílico em 'rеgenerativa'", {"tags": ["r\u0435generativa"]}),
+                       ("'REGENERATIVO' em maiúsculas", {"titulo": "MEDICINA REGENERATIVO"}),
+                       ("a palavra numa CHAVE aninhada", {"meta": {"Regenerativa": 1}}),
+                       ("a palavra em bytes", {"b": b"regenerativa"})):
+        e = dict({"id": "t_txt", "familia": "pediatria", "so_instagram": False}, **extra)
+        pm = D.problemas_marcador(e, True)
+        checa(f"positivo: tema regenerativa no texto ({rot}) exige so_instagram: true e PRENDE ao Instagram",
+              tem(pm, "exige so_instagram: true") and D.so_instagram(e)
+              and "SÓ do Instagram" in (D.motivo_fora_do_instagram("t_txt", [e], leg) or ""), pm)
+    e = {"id": "t_txt", "familia": "pediatria", "serie": "Medicina Regenerativa", "so_instagram": True}
+    checa("negativo: o mesmo texto com so_instagram true é aceito (a peça fica no Instagram)", D.problemas_marcador(e, True) == [])
+    e_ok = {"id": "t_txt", "familia": "pediatria", "so_instagram": False, "serie": "Medicina esportiva",
+            "scenes": [{"vo": "artrose degenerativa"}, {"vo": "IA generativa"}]}
+    checa("negativo: 'degenerativa', 'generativa' e texto comum não prendem", D.problemas_marcador(e_ok, True) == []
+          and not D.so_instagram(e_ok), D.problemas_marcador(e_ok, True))
+    fundo, raso = "x", "x"
+    for _ in range(70):
+        fundo = [fundo]
+    for _ in range(10):
+        raso = [raso]
+    checa("positivo: estrutura aninhada além do limite (70 níveis) não se lê e PRENDE (dúvida prende)",
+          D.so_instagram({"id": "t", "so_instagram": False, "x": fundo}))
+    checa("negativo: estrutura aninhada comum (10 níveis) é lida e não prende",
+          not D.so_instagram({"id": "t", "so_instagram": False, "x": raso}))
+    dicts, chaves = chaves_de_primeiro_nivel_reais(copias)
+    soltos = [str(d.get("id")) for d in dicts if isinstance(d, dict) and D.textos_so_ig(d) and d.get("so_instagram") is not True]
+    checa(f"dados reais: nenhum dos {len(dicts)} episódios/itens/metadados/irmãos com o tema no texto está sem so_instagram "
+          "true", soltos == [], soltos[:5])
+    with no_filho("import episodios_pos_op as _po\n_po.POS_OP.append(dict(_po.POS_OP[0], id='t_regen_yt2', "
+                  "famlia='regenerativa', so_instagram=False))"):
+        p, _n = gy.checar_distribuicao()
+        checa("positivo: (real, como a mutação s6) 'famlia': 'regenerativa' numa cópia do POS_OP bloqueia o gate_youtube",
+              tem(p, "t_regen_yt2 [episodios_pos_op.py]: é SÓ do Instagram"), p[:3])
+        p, _r = D.conferir_tudo()
+        checa("positivo: (real) e reprova o --conferir do CI", tem(p, "t_regen_yt2 (episódio)") and tem(p, "erro de digitação"), p[:3])
+    with no_filho("import episodios_pos_op as _po\n_po.POS_OP.append(dict(_po.POS_OP[0], id='t_serie_regen', "
+                  "serie='Medicina Regenerativa', so_instagram=False))"):
+        p, _n = gy.checar_distribuicao()
+        checa("positivo: (real) 'serie': 'Medicina Regenerativa' numa cópia do POS_OP bloqueia o gate_youtube",
+              tem(p, "t_serie_regen [episodios_pos_op.py]: é SÓ do Instagram"), p[:3])
+
+    # H3. chave com erro de digitação ou letra parecida (R3, chave)
+    for k, alvo in (("famlia", "familia"), ("famiIia", "familia"), ("fami1ia", "familia"), ("fmailia", "familia"),
+                    ("f0rmato", "formato"), ("fomrato", "formato"), ("fornato", "formato"), ("forrmato", "formato"),
+                    ("so_lnstagram", "so_instagram"), ("s0_instagram", "so_instagram"), ("so_imstagram", "so_instagram"),
+                    ("sonistagram", "so_instagram")):
+        p = D.problemas_chaves({k: "x"})
+        checa(f"positivo: chave {k!r} parece {alvo!r} com erro de digitação — é DÚVIDA e prende",
+              tem(p, f"parece {alvo!r} com erro de digitação") and D.so_instagram({k: "x", "so_instagram": False}), p)
+    comuns = ("id", "ep", "temporada", "titulo", "title", "tags", "scenes", "caption", "layout", "serie", "cena", "tela",
+              "motif_family", "fonte", "nota", "plataforma", "info_formato", "instagram_ok", "voz_ia", "dur")
+    acusadas = [k for k in comuns if D.problemas_chaves({k: "x"})]
+    checa("negativo: chaves comuns (e as que só CONTÊM um marcador) não são acusadas", acusadas == [], acusadas)
+    acusadas = sorted(k for k in chaves if isinstance(k, str) and D.problemas_chaves({k: 0}))
+    checa(f"negativo: nenhuma das {len(chaves)} chaves de 1º nível dos dados reais (episódios, filas, seo_*.json, irmãos "
+          "_yt_) é acusada", acusadas == [] and len(chaves) > 20, acusadas)
+    with no_filho("import episodios_pos_op as _po\n_po.POS_OP.append(dict({k: v for k, v in _po.POS_OP[0].items() "
+                  "if k != 'formato'}, id='t_fmt_typo', fomrato='gravado', so_instagram=False))"):
+        p, _n = gy.checar_distribuicao()
+        checa("positivo: (real) 'fomrato': 'gravado' numa cópia do POS_OP é dúvida e bloqueia o gate_youtube",
+              tem(p, "t_fmt_typo [episodios_pos_op.py]: é SÓ do Instagram"), p[:3])
+
+    # H4. lista que mistura episódio e elemento fora do padrão; episódio da lista congelada que some (R4)
+    tmp = tempfile.mkdtemp(prefix="test_distrib_r2b_lista_")
+    mod = f"episodios_t_r2b_lista_{os.getpid()}"
+    try:
+        modulo_tmp(tmp, mod, 'EPS = [{"id": "t_l1"}, {"_nota": "separador"}, {"id": "t_l2", "familia": "regenerativa", '
+                             '"so_instagram": False}]\n')
+        f, _d, erros = ca.carregar_fontes(tmp)
+        checa("positivo: lista que mistura episódio e dict sem 'id' é ERRO de fonte (antes: a lista INTEIRA sumia em "
+              "silêncio)", tem(erros, "a lista EPS mistura episódio"), erros)
+        _p, probs = D.series_youtube((mod,), raiz=tmp)
+        checa("positivo: série do YouTube com lista mista vira problema (a trava não fica cega)", tem(probs, "mistura"), probs)
+        modulo_tmp(tmp, mod, 'EPS = [{"id": "t_l1"}, "texto solto"]\n')
+        _f, _d, erros = ca.carregar_fontes(tmp)
+        checa("positivo: lista com episódio e um TEXTO solto também é erro de fonte", tem(erros, "mistura"), erros)
+        modulo_tmp(tmp, mod, 'EPS = [{"id": "t_l1"}, {"id": 7}]\n')
+        _f, _d, erros = ca.carregar_fontes(tmp)
+        checa("positivo: episódio com 'id' que não é texto é erro de fonte", tem(erros, "não é texto"), erros)
+        modulo_tmp(tmp, mod, 'EPS = [{"id": "t_l1"}, {"id": "t_l2"}]\nVAZIA = []\nNOMES = ["a", "b"]\nCENAS = [{"k": "a"}]\n')
+        f, _d, erros = ca.carregar_fontes(tmp)
+        checa("negativo: lista só de episódios, lista vazia, lista de textos e lista de dicts sem 'id' não são erro",
+              erros == [] and sorted(f) == ["t_l1", "t_l2"], (erros, sorted(f)))
+    finally:
+        sys.modules.pop(mod, None)
+        shutil.rmtree(tmp, ignore_errors=True)
+    with no_filho("import episodios_pos_op as _po\n_po.POS_OP.append({'_nota': 'separador da temporada 2'})"):
+        p, _r = D.conferir_tudo()
+        checa("positivo: (real, como a mutação s7) dict sem 'id' no POS_OP reprova o --conferir (antes: 186 de 220 e OK)",
+              tem(p, "a lista POS_OP mistura episódio"), p[:3])
+        pr = ce.conferir(verbose=False)
+        checa("positivo: (real) e o portão do publish", tem(pr, "mistura episódio"), pr[:3])
+        p, _n = gy.checar_distribuicao()
+        checa("positivo: (real) e o gate_youtube", tem(p, "mistura episódio"), p[:3])
+    s_copias = D.carregar_copias
+    tirar = set(sorted(leg.episodios)[:34])
+    try:
+        D.carregar_copias = lambda raiz=None: ({k: v for k, v in copias.items() if k not in tirar}, [])
+        p, _r = D.conferir_tudo()
+    finally:
+        D.carregar_copias = s_copias
+    checa("positivo: --conferir com 34 episódios da lista congelada fora das fontes (lista cega) reprova e diz quantos",
+          tem(p, "34 episódio(s) da lista congelada SUMIRAM das fontes"), p[:2])
+    p, _r = D.conferir_tudo()
+    checa("negativo: com as fontes reais nenhum episódio da lista congelada sumiu (e o --conferir passa)", p == [], p[:2])
+
+    # H5. o import das fontes num processo FILHO (R2): o que o episodios*.py faz ao PROCESSO fica no filho
+    tmp = tempfile.mkdtemp(prefix="test_distrib_r2b_filho_")
+    n_ok, n_x = f"episodios_a_r2b_ok_{os.getpid()}", f"episodios_z_r2b_x_{os.getpid()}"
+    try:
+        modulo_tmp(tmp, n_ok, 'EPS = [{"id": "t_f1", "so_instagram": False}]\n')
+        for rot, texto, chave in (("os._exit(0) no import", "import os\nos._exit(0)\n", "sentinela"),
+                                  ("sys.exit(0) no import", "import sys\nsys.exit(0)\n", "SystemExit(0) no import"),
+                                  ("KeyboardInterrupt no import", "raise KeyboardInterrupt\n", "KeyboardInterrupt"),
+                                  ("valor que não é literal (objeto)", "class X:\n    pass\nEPS2 = [{'id': 't_f2', 'x': X()}]\n",
+                                   "não é literal"),
+                                  ("valor NaN", "EPS2 = [{'id': 't_f2', 'x': float('nan')}]\n", "não é literal")):
+            modulo_tmp(tmp, n_x, texto)
+            f, _d, erros = ca.carregar_fontes(tmp)
+            checa(f"positivo: processo filho — {rot} num episodios*.py vira ERRO de fonte (o portão segue e reprova)",
+                  tem(erros, chave), erros)
+        for rot, texto in (("atexit com os._exit(1)", "import atexit, os\natexit.register(os._exit, 1)\n"),
+                           ("thread que nunca termina", "import threading, time\n"
+                                                        "threading.Thread(target=time.sleep, args=(10**6,)).start()\n"),
+                           ("sys.exit e os.write trocados", "import os, sys\nsys.exit = lambda *a, **k: None\n"
+                                                            "os.write = lambda *a, **k: 0\nos._exit = lambda *a: None\n"),
+                           ("sentinela FALSA impressa no stdout", "import os\nprint('INICIO 0 2')\nprint('[]')\n"
+                                                                  "print('FIM 0')\nos.write(1, b'FIM x\\n')\n"),
+                           ("leitura da entrada padrão", "import sys\nsys.stdin.read()\n")):
+            modulo_tmp(tmp, n_x, texto)
+            t0 = time.time()
+            f, _d, erros = ca.carregar_fontes(tmp)
+            checa(f"negativo: processo filho — {rot} não muda a leitura (o que o módulo faz ao processo fica no filho)",
+                  erros == [] and list(f) == ["t_f1"] and time.time() - t0 < 60, (erros, list(f)))
+        s_t = ca.FILHO_TIMEOUT_S
+        try:
+            ca.FILHO_TIMEOUT_S = 3
+            modulo_tmp(tmp, n_x, "import time\ntime.sleep(60)\n")
+            t0 = time.time()
+            _f, _d, erros = ca.carregar_fontes(tmp)
+            checa("positivo: import que TRAVA vira erro de fonte no tempo limite (não segura o portão)",
+                  tem(erros, "passou de 3 s") and time.time() - t0 < 30, erros)
+        finally:
+            ca.FILHO_TIMEOUT_S = s_t
+        modulo_tmp(tmp, n_x, 'EPS2 = [{"id": "t_c1"}]\n')
+        f1, _d, _e = ca.carregar_fontes(tmp)
+        f1["t_c1"]["mexido"] = True
+        f1b, _d, _e = ca.carregar_fontes(tmp)                 # o mesmo conteúdo: vem do cache
+        modulo_tmp(tmp, n_x, 'EPS2 = [{"id": "t_c2"}]\n')       # mesmo tamanho: só o conteúdo muda
+        f2, _d, _e = ca.carregar_fontes(tmp)
+        checa("negativo: o cache do filho não serve fonte reescrita (mesmo tamanho) e o dado devolvido é cópia nova",
+              "t_c2" in f2 and "t_c1" not in f2 and "t_c1" in f1b and "mexido" not in f1b["t_c1"], (sorted(f2), f1b))
+    finally:
+        for n in (n_ok, n_x):
+            sys.modules.pop(n, None)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    def varredura_em_processo(raiz):                # o algoritmo ANTIGO (import neste processo), só para comparar
+        import importlib
+        eps, cop = {}, {}
+        for nome in ca.nomes_das_fontes(raiz):
+            mod_ = importlib.import_module(nome)
+            for valor in vars(mod_).values():
+                if isinstance(valor, list) and valor and all(isinstance(x, dict) and "id" in x for x in valor):
+                    for ep in valor:
+                        lst = cop.setdefault(ep["id"], [])
+                        if not any(x is ep or x == ep for x in lst):
+                            lst.append(ep)
+                        eps.setdefault(ep["id"], ep)
+        return eps, cop
+    antigo, cop_antigo = varredura_em_processo(ROOT)
+    novo_c = {}
+    novo, _d, erros = ca.carregar_fontes(ROOT, copias=novo_c)
+    checa(f"negativo: dados reais — o processo filho lê EXATAMENTE o que o import neste processo lia ({len(antigo)} ids: "
+          "ordem, conteúdo, hash canônico e todas as cópias)",
+          erros == [] and list(novo) == list(antigo) and list(novo_c) == list(cop_antigo)
+          and all(novo[k] == antigo[k] and ca.hash_canonico(novo[k]) == ca.hash_canonico(antigo[k]) for k in antigo)
+          and all(novo_c[k] == cop_antigo[k] for k in cop_antigo), (len(novo), len(antigo), erros[:1]))
+
+    # os portões por CLI (publish.yml, ci-testes.yml e o gate_youtube) com a ação semeada no processo FILHO: antes, o
+    # os._exit(0) de um episodios*.py saía 0 e mudo (regressão medida contra 97c144c), o atexit/sys.exit trocado zerava o
+    # vermelho e a thread prendia o portão
+    defeito = ("import episodios_pos_op as _po; _po.POS_OP.append(dict(_po.POS_OP[0], nota='copia ambigua semeada'))")
+    acoes = (("sys.exit(0) no import", "raise SystemExit(0)", "SystemExit(0) no import"),
+             ("os._exit(0) no import", "import os; os._exit(0)", "sentinela"),
+             ("KeyboardInterrupt no import", "raise KeyboardInterrupt", "KeyboardInterrupt"),
+             ("atexit com os._exit(0) + cópia ambígua", "import atexit, os; atexit.register(os._exit, 0); " + defeito, "AMBÍGUA"),
+             ("sys.exit trocado por no-op + cópia ambígua", "import sys; sys.exit = lambda *a, **k: None; " + defeito,
+              "AMBÍGUA"),
+             ("thread que nunca termina + cópia ambígua", "import threading, time; threading.Thread(target=time.sleep, "
+              "args=(10**6,)).start(); " + defeito, "AMBÍGUA"),
+             ("cópia ambígua sozinha (controle do defeito)", defeito, "AMBÍGUA"))
+    portoes = (("checar_entretenimento.py", ()), ("distribuicao.py", ("--conferir",)), ("gate_youtube.py", ()),
+               ("checar_aprovacoes.py", ("--fila", "reels.json", "--aprovacoes", "aprovacoes.json", "--publicados",
+                                         "state/published.json", "--fontes", ".", "--isentar-lote", LOTE)))
+    import concurrent.futures as cf
+
+    def medido(script, acao, args):
+        t0 = time.time()
+        rc, out = roda_filho(script, acao, *args)
+        return rc, out, time.time() - t0
+    trabalhos = [(script, args, rot, acao, chave) for script, args in portoes
+                 for rot, acao, chave in (("sem ação", "", None),) + acoes]
+    def envenenado(script, args):
+        r = subprocess.run([sys.executable, "-c", DRIVER_VENENO, ROOT, script, *args], cwd=ROOT, capture_output=True,
+                           text=True, encoding="utf-8", env=env_utf8(), timeout=600)
+        return r.returncode, (r.stdout or "") + (r.stderr or "")
+    venenos = list(portoes) + [("distribuicao.py", ("--pre-merge",)), ("checar_cfm.py", ())]
+    with cf.ThreadPoolExecutor(max_workers=4) as ex:   # cada CLI é um processo à parte: rodam juntos; o veredito, na ordem
+        medidas = list(ex.map(lambda t: medido(t[0], t[3], t[1]), trabalhos))
+        envenenados = list(ex.map(lambda t: envenenado(*t), venenos))
+    # o portão não importa NENHUM episodios*.py no próprio processo (o veneno encerra com 97 quem importa): o que o
+    # módulo faz ao processo não alcança o veredito. Controle do veneno: o checar_cfm importa 4 módulos no main()
+    for (script, args), (rc, out) in zip(venenos, envenenados):
+        rot_s = f"{script}{' ' + args[0] if args else ''}"
+        if script == "checar_cfm.py":
+            checa("positivo: o veneno pega import de episodios*.py no processo do portão (controle: o checar_cfm.py "
+                  "importa no main() e sai 97)", rc == 97 and "VENENO: episodio" in out, (rc, out[-300:]))
+        else:
+            checa(f"negativo: {rot_s} (CLI) não importa NENHUM episodios*.py no próprio processo (o veneno daria 97) e "
+                  "sai verde", rc == 0 and "VENENO" not in out, (rc, out[-300:]))
+    for (script, args, rot, _acao, chave), (rc, out, dt) in zip(trabalhos, medidas):
+        rot_s = f"{script}{' ' + args[0] if args else ''}"
+        if chave is None:
+            checa(f"dados reais: {rot_s} (CLI) pelo driver do processo filho, sem ação semeada, sai verde", rc == 0,
+                  out[-300:])
+        else:
+            checa(f"positivo: {rot_s} (CLI) — {rot} num episodios*.py: sai VERMELHO e diz por quê",
+                  rc == 1 and chave.upper() in out.upper() and dt < 100, (rc, out[-300:]))
+
+
+
 def rodar_bloco(fn):
     """Bloco que cai (exceção ou SystemExit fora de `sai`) é FALHA registrada, nunca silêncio."""
     try:
@@ -1824,7 +2260,7 @@ def main():
     if rodar_bloco(bloco_legado) is None:
         print("\nAUTOTESTE: REPROVOU — a lista legada real não confere; nada mais vale até ela conferir.")
         return 1
-    for bloco in (bloco_portao, bloco_aprovacoes, bloco_escritores, bloco_consumidores, bloco_revisao2):
+    for bloco in (bloco_portao, bloco_aprovacoes, bloco_escritores, bloco_consumidores, bloco_revisao2, bloco_revisao2b):
         rodar_bloco(bloco)
     falhas = [n for n, ok in RESULTADOS if not ok]
     n_pos = sum(1 for n, _ in RESULTADOS if n.startswith("positivo"))

@@ -55,6 +55,10 @@ def main():
     ep_id=sys.argv[1] if len(sys.argv)>1 else "andador"
     epi=get(ep_id)
     D.exigir_episodio_para_render(epi,"gerar_reel_voz")  # trava só-Instagram (09/12/2026): antes da 1ª voz
+    out=os.path.join(ROOT,"reels",f"_preview_{ep_id}.mp4")
+    # revisão 2b: o caminho padrão RESOLVIDO tem de ser reels/_preview_<id>.mp4 ('/../_preview_<outro>' gravava em cima
+    # do Short de outra peça) — antes da 1ª voz
+    D.recusar_saida_em_reels(out,epi["id"],"gerar_reel_voz",padrao=True)
     S=epi["scenes"]; TMP="/tmp/_voz"; os.makedirs(TMP,exist_ok=True)
     voices=[]; durs=[]; leads=[]
     for i,s in enumerate(S):
@@ -78,7 +82,7 @@ def main():
             "-map","[o]","-ar","48000","-c:a","aac","-b:a","192k",f"{TMP}/mix.m4a"],check=True,capture_output=True)
     else:
         subprocess.run(["ffmpeg","-y","-i",f"{TMP}/voz.wav","-af","loudnorm=I=-14:TP=-1","-c:a","aac","-b:a","192k",f"{TMP}/mix.m4a"],check=True,capture_output=True)
-    out=os.path.join(ROOT,"reels",f"_preview_{ep_id}.mp4"); os.makedirs(os.path.dirname(out),exist_ok=True)
+    os.makedirs(os.path.dirname(out),exist_ok=True)
     R.encode(FR,["-i",f"{TMP}/mix.m4a"],out)
     print("OK",out,round(total,1),"s",nf,"frames | durs",durs)
 
