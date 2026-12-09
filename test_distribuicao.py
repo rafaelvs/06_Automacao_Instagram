@@ -1940,6 +1940,19 @@ def bloco_revisao2b():
     checa("positivo: variante do YouTube recusa o id (mesmo com so_instagram false)", m and "fora do padrão" in m, m)
     checa("positivo: consumidor fora do IG — motivo_fora_do_instagram recusa o id",
           "fora do padrão" in (D.motivo_fora_do_instagram(iid, [neutro], leg) or ""))
+    tmp = tempfile.mkdtemp(prefix="test_distrib_r2b_fila_")
+    try:
+        for nome in D.FILAS:
+            with open(os.path.join(tmp, nome), "w", encoding="utf-8") as fh:
+                fh.write("{ isto não é json")
+        m = sai(D.recusar_fora_do_instagram, neutro, "YouTube", leg, tmp)
+        checa("positivo: variante do YouTube recusa o id ANTES de ler fontes e filas (com reels.json ilegível, a "
+              "mensagem diz a causa real: o id)", m and "fora do padrão" in m, m)
+        m = sai(D.recusar_fora_do_instagram, dict(neutro, id="t_ok"), "YouTube", leg, tmp)
+        checa("negativo: id seguro não cai na regra do id (a recusa, aqui, é a fila ilegível)",
+              m and "ilegível" in m and "fora do padrão" not in m, m)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     tmp = tempfile.mkdtemp(prefix="test_distrib_r2b_id_")
     try:
         os.makedirs(os.path.join(tmp, "reels"))
@@ -2018,7 +2031,7 @@ def bloco_revisao2b():
         e = dict({"id": "t_txt", "familia": "pediatria", "so_instagram": False}, **extra)
         pm = D.problemas_marcador(e, True)
         checa(f"positivo: tema regenerativa no texto ({rot}) exige so_instagram: true e PRENDE ao Instagram",
-              tem(pm, "exige so_instagram: true") and D.so_instagram(e)
+              tem(pm, "exige so_instagram: true") and tem(pm, "tema regenerativa fora do campo familia") and D.so_instagram(e)
               and "SÓ do Instagram" in (D.motivo_fora_do_instagram("t_txt", [e], leg) or ""), pm)
     e = {"id": "t_txt", "familia": "pediatria", "serie": "Medicina Regenerativa", "so_instagram": True}
     checa("negativo: o mesmo texto com so_instagram true é aceito (a peça fica no Instagram)", D.problemas_marcador(e, True) == [])
@@ -2056,7 +2069,9 @@ def bloco_revisao2b():
     for k, alvo in (("famlia", "familia"), ("famiIia", "familia"), ("fami1ia", "familia"), ("fmailia", "familia"),
                     ("f0rmato", "formato"), ("fomrato", "formato"), ("fornato", "formato"), ("forrmato", "formato"),
                     ("so_lnstagram", "so_instagram"), ("s0_instagram", "so_instagram"), ("so_imstagram", "so_instagram"),
-                    ("sonistagram", "so_instagram")):
+                    ("sonistagram", "so_instagram"), ("fomratto", "formato"),     # troca de vizinhas + 1 letra = 2
+                    ("fam1I1a", "familia"),        # 3 letras parecidas (1/I/1): distância 3 se I/l/1 não se juntam
+                    ("forrnatto", "formato")):     # 'rn' no lugar do 'm' + 't' dobrado: distância 3 se rn não vira m
         p = D.problemas_chaves({k: "x"})
         checa(f"positivo: chave {k!r} parece {alvo!r} com erro de digitação — é DÚVIDA e prende",
               tem(p, f"parece {alvo!r} com erro de digitação") and D.so_instagram({k: "x", "so_instagram": False}), p)
@@ -2084,6 +2099,9 @@ def bloco_revisao2b():
               "silêncio)", tem(erros, "a lista EPS mistura episódio"), erros)
         _p, probs = D.series_youtube((mod,), raiz=tmp)
         checa("positivo: série do YouTube com lista mista vira problema (a trava não fica cega)", tem(probs, "mistura"), probs)
+        eps_, erro_ = D.lista_do_modulo(tmp, mod, "EPS")
+        checa("positivo: lista_do_modulo (portão do publish e --pre-merge) recusa a lista mista",
+              eps_ == [] and "mistura" in (erro_ or ""), (eps_, erro_))
         modulo_tmp(tmp, mod, 'EPS = [{"id": "t_l1"}, "texto solto"]\n')
         _f, _d, erros = ca.carregar_fontes(tmp)
         checa("positivo: lista com episódio e um TEXTO solto também é erro de fonte", tem(erros, "mistura"), erros)
@@ -2094,6 +2112,9 @@ def bloco_revisao2b():
         f, _d, erros = ca.carregar_fontes(tmp)
         checa("negativo: lista só de episódios, lista vazia, lista de textos e lista de dicts sem 'id' não são erro",
               erros == [] and sorted(f) == ["t_l1", "t_l2"], (erros, sorted(f)))
+        eps_, erro_ = D.lista_do_modulo(tmp, mod, "EPS")
+        checa("negativo: lista_do_modulo devolve a lista só de episódios, sem erro",
+              erro_ is None and [e["id"] for e in eps_] == ["t_l1", "t_l2"], (eps_, erro_))
     finally:
         sys.modules.pop(mod, None)
         shutil.rmtree(tmp, ignore_errors=True)
@@ -2155,6 +2176,16 @@ def bloco_revisao2b():
                   tem(erros, "passou de 3 s") and time.time() - t0 < 30, erros)
         finally:
             ca.FILHO_TIMEOUT_S = s_t
+        modulo_tmp(tmp, n_x, 'EPS2 = [{"id": "t_f3"}]\n')
+        s_c = ca._CODIGO_FILHO
+        try:
+            assert s_c.count("    sair(0)") == 1, "a saída do processo filho mudou"
+            ca._CODIGO_FILHO = s_c.replace("    sair(0)", "    sair(3)")
+            _f, _d, erros = ca.carregar_fontes(tmp)
+            checa("positivo: filho que devolve as fontes mas sai com código 3 é erro de fonte (não vale o que devolveu)",
+                  tem(erros, "saiu com código 3") and _f == {}, (erros, list(_f)))
+        finally:
+            ca._CODIGO_FILHO = s_c
         modulo_tmp(tmp, n_x, 'EPS2 = [{"id": "t_c1"}]\n')
         f1, _d, _e = ca.carregar_fontes(tmp)
         f1["t_c1"]["mexido"] = True

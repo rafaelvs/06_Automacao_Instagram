@@ -425,6 +425,14 @@ o mesmo `reels/_preview_<id>.mp4`), reprova.
   strings atualizadas, e 62 das travas novas (chave, escritor, sys.exit, hash, --recongelar, --pre-merge, caixa e nome
   do vídeo, item ilegível, lote vazio, `if` do yml, checar_cfm) — as 136 morrem, todas no `test_distribuicao`. As 3 do
   --pre-merge (M150, M151, M152) re-rodadas em c296661 (controle sintético): mortas.
+  Revisão 2b (medida em d9e7303, clone LF, mesmo método): 47 mutações das guardas novas (regra do id, caminho padrão
+  resolvido, tema no texto, chave a até 2 edições, lista mista, episódio da lista congelada que some, processo filho e
+  o cache dele, portões sem import no próprio processo, renders) — as 47 morrem, 44 no `test_distribuicao` e 3 no
+  `checar_aprovacoes --auto-teste`. Três sobreviveram à 1ª rodada e ganharam teste: a regra do id repetida no começo
+  de `recusar_fora_do_instagram` (o teste agora exige a recusa pelo id ANTES de ler fontes e filas) e a junção I/l/1 e
+  rn/m (os exemplos caíam só pela distância; `fam1I1a` e `forrnatto` só caem com a junção). Os ataques da revisão (id
+  `/../_preview_gesso_pos_op`; `os._exit`, `atexit`, `sys.exit` trocado e thread no import; chaves `famlia`,
+  `famiIia`, `fomrato` e `serie`; lista com elemento sem `id`), repetidos contra os portões reais: todos reprovam.
 - escritores (`animado/anexar`, `anexar_lote_julho`, `publicar_narrativos`, `gerar_reels`, `reels_batch`,
   `gerar_conteudo`, `posts_batch1`, `posts_batch2`), render (`animado/render`, `gerar_reel_voz`,
   `gerar_reel_narrativo`) e caminho do YouTube (`animado/variante_youtube`, `gate_youtube`): recusam ANTES de
