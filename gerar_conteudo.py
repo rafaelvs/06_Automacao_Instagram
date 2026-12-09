@@ -13,6 +13,7 @@ Conteudo EDUCATIVO, sem prometer resultado, conforme o CFM.
 """
 import os, json
 from PIL import Image, ImageDraw, ImageFont
+import distribuicao as D
 INK=(20,20,26); PAPER=(246,244,239); CREAM=(243,226,200); GOLD=(176,140,79)
 TXT_D=(74,70,64); TXT_L=(206,198,184); MUT_D=(140,134,124); MUT_L=(150,144,132)
 FD="/usr/share/fonts/truetype/liberation/"
@@ -149,12 +150,17 @@ def run():
     posts=json.load(open(os.path.join(ROOT,"posts.json"),encoding="utf-8"))
     stories=json.load(open(os.path.join(ROOT,"stories.json"),encoding="utf-8"))
     pids={p["id"] for p in posts}; sids={s["id"] for s in stories}
-    for pid,slides,caption in POSTS:
+    for pid,slides,caption,*marcador in POSTS:
         if pid in pids: print("pulando (existe):",pid); continue
+        # trava só-Instagram (09/12/2026, distribuicao.py): post NOVO declara formato e so_instagram no 4º elemento da
+        # tupla (ex.: {"formato":"carrossel","so_instagram":False}); o item COPIA o marcador (nunca valor padrão) e é
+        # recusado ANTES do render se o portão do publish o reprovaria
+        marca=D.marcador_do_post(marcador[0] if marcador else {})
+        D.exigir_item_da_fila({"id":pid,**marca},fila="posts.json")
         imgs=[]
         for i,s in enumerate(slides,1):
             fn=f"{pid}_{i}.jpg"; pslide(s,fn); imgs.append("images/"+fn)
-        posts.append({"id":pid,"images":imgs,"caption":caption})
+        posts.append({"id":pid,"images":imgs,"caption":caption,**marca})
     for sid,v,k,t,sub in STORIES:
         if sid in sids: print("pulando (existe):",sid); continue
         fn=sid+".jpg"; story(fn,v,k,t,sub); stories.append({"id":sid,"image":"images/"+fn})

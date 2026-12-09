@@ -7,6 +7,7 @@ Uso: python gerar_reel_narrativo.py <ep_id> [saida.mp4]    (ex.: andador, pe_cha
 import os, glob, subprocess, sys
 import render_reel as R
 from episodios_pe_no_chao import get
+import distribuicao as D  # trava só-Instagram (09/12/2026): episódio de série do YouTube / novo sem marcador não renderiza
 
 ROOT=os.path.dirname(os.path.abspath(__file__)); AUD=os.path.join(ROOT,"audio")
 DUR_HOOK=3.4; DUR_SCENE=3.8; DUR_CTA=3.6
@@ -14,7 +15,9 @@ DUR_HOOK=3.4; DUR_SCENE=3.8; DUR_CTA=3.6
 def main():
     ep_id=sys.argv[1] if len(sys.argv)>1 else "andador"
     out=sys.argv[2] if len(sys.argv)>2 else f"/tmp/preview_{ep_id}.mp4"
-    epi=get(ep_id); n=len(epi["scenes"])
+    epi=get(ep_id)
+    D.exigir_episodio_para_render(epi,"gerar_reel_narrativo")  # trava só-Instagram (09/12/2026): antes do 1º quadro
+    n=len(epi["scenes"])
     durs=[]
     for i,s in enumerate(epi["scenes"]):
         durs.append(DUR_CTA if s.get("cta") else (DUR_HOOK if i==0 else DUR_SCENE))

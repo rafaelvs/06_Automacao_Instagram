@@ -17,8 +17,11 @@ Bloqueios (FAIL, exit 1):
   - TRAVA SÓ-INSTAGRAM (09/12/2026; decisão do Dr. de 08/12, p1796784743445: regenerativa e rosto gravado só no
     Instagram): peça só-do-IG em QUALQUER série que este caminho lê — os episódios de SERIES_YOUTUBE
     (episodios_pos_op, episodios_alongamento, episodios_teste_curto), todo seo_*.json (seo_episodios,
-    seo_alongamento, seo_teste_curto…) e todo irmão reels/_yt_*.json — e id NOVO (fora de distribuicao_legado.json)
-    sem episódio ou sem so_instagram explícito. Vale para TODAS as séries, independentemente do filtro de ids.
+    seo_alongamento, seo_teste_curto…) e todo irmão reels/_yt_*.json. Para cada peça olha TODA cópia de episódio de
+    mesmo id (em qualquer episodios*.py), o metadado, o irmão e os itens de reels.json/posts.json de mesmo id:
+    qualquer um preso prende. Reprova também: episódio NOVO ou legado REESCRITO (hash diferente do congelado em
+    distribuicao_legado.json) sem so_instagram explícito; peça sem episódio; id com cópias de conteúdo diferente
+    (fonte ambígua, em qualquer episodios*.py). Vale para TODAS as séries, independentemente do filtro de ids.
 Avisos (não bloqueiam): REVISAR do CFM; episódios com score 80–99.
 
 Rodar:  python gate_youtube.py                    (todos os 34)
@@ -29,7 +32,6 @@ Quando rodar: ANTES de colar metadados no YouTube Studio — inclusive ao editar
 O upload em si é MANUAL, por decisão registrada em docs/05_YOUTUBE.md.
 """
 import glob
-import importlib
 import json
 import os
 import sys
@@ -39,37 +41,28 @@ import _lint_seo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 JSON_PATH = os.path.join(ROOT, "seo_episodios.json")
-# séries de episódios que o caminho do YouTube lê (pos-op = seo_episodios.json; alongamento = seo_alongamento.json;
-# teste curto = seo_teste_curto.json). Módulo que some daqui REPROVA: a trava não fica cega em silêncio.
-SERIES_YOUTUBE = ("episodios_pos_op", "episodios_alongamento", "episodios_teste_curto")
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+import distribuicao as D  # noqa: E402
+
+# séries de episódios que o caminho do YouTube lê — fonte única em distribuicao.SERIES_YOUTUBE (o render de série do
+# YouTube usa a mesma lista). Módulo que some daqui REPROVA: a trava não fica cega em silêncio.
+SERIES_YOUTUBE = D.SERIES_YOUTUBE
 
 
 def ids_das_series(series=SERIES_YOUTUBE):
-    """({id: módulo}, problemas) dos episódios das séries do YouTube (listas de dicts com 'id' no módulo)."""
-    ids, probs = {}, []
-    if ROOT not in sys.path:
-        sys.path.insert(0, ROOT)
-    for nome in series:
-        try:
-            mod = importlib.import_module(nome)
-        except Exception as e:                     # noqa: BLE001 — fonte que não importa = série cega = reprova
-            probs.append(f"série {nome}.py não importou ({type(e).__name__}: {e}) — a trava só-Instagram ficaria cega")
-            continue
-        n = 0
-        for valor in vars(mod).values():
-            if isinstance(valor, list) and valor and all(isinstance(x, dict) and "id" in x for x in valor):
-                for ep in valor:
-                    ids.setdefault(ep["id"], f"{nome}.py"); n += 1
-        if not n:
-            probs.append(f"série {nome}.py sem nenhum episódio — a trava só-Instagram ficaria cega")
-    return ids, probs
+    """({id: [(módulo, episódio)]}, problemas) dos episódios das séries do YouTube — TODAS as cópias (id repetido
+    dentro de uma série ou entre séries não esconde a segunda cópia)."""
+    return D.series_youtube(series)
 
 
-def checar_distribuicao(raiz=None, fontes=None, legado=None, ids_series=None):
+def checar_distribuicao(raiz=None, fontes=None, legado=None, ids_series=None, filas=None):
     """[3/3] TRAVA SÓ-INSTAGRAM: (problemas, n_pecas). Peça presa ao Instagram (so_instagram true, familia
-    regenerativa, formato gravado — no episódio, no metadado seo_*.json ou no irmão _yt_) não vai ao YouTube; id NOVO
-    sem episódio ou sem so_instagram explícito também não (não declarar não é poder sair). Independe do filtro."""
-    import distribuicao as D
+    regenerativa, formato gravado, valor fora da lista fechada — em QUALQUER cópia do episódio, no metadado
+    seo_*.json, no irmão _yt_ ou no item de reels.json/posts.json de mesmo id) não vai ao YouTube; episódio NOVO ou
+    legado REESCRITO sem so_instagram explícito, peça sem episódio e fonte ambígua também não (não declarar não é
+    poder sair). Independe do filtro. `fontes`: {id: episódio | [cópias]}; `ids_series`: {id: módulo | [(módulo,
+    episódio)]}; `filas`: {id: [itens de reels.json/posts.json]} (None = lê de `raiz`)."""
     raiz = raiz or ROOT
     probs = []
     if legado is None:
@@ -79,15 +72,24 @@ def checar_distribuicao(raiz=None, fontes=None, legado=None, ids_series=None):
             probs.append(f"DISTRIBUIÇÃO: {e}")
             legado = D.LEGADO_VAZIO                 # lista ilegível: todo id é cobrado como novo (falha fechado)
     if fontes is None:
-        from checar_aprovacoes import carregar_fontes
-        fontes, _dup, erros = carregar_fontes(raiz)
+        fontes, erros = D.carregar_copias(raiz)
         probs += [f"fonte de episódio não importou ({x}) — o marcador dela não pôde ser conferido" for x in erros]
+    fontes = D.normalizar_fontes(fontes)
+    # id com cópias de conteúdo diferente em QUALQUER episodios*.py: bloqueia (a 1ª cópia esconderia a outra)
+    probs += [f"DISTRIBUIÇÃO: {x}" for x in D.checar_ambiguas(fontes, prefixo="fonte de episódio")]
     if ids_series is None:
         ids_series, p_series = ids_das_series()
         probs += p_series
-    pecas = {}                                      # id -> [(origem, dict extra | None)]
-    for iid, origem in ids_series.items():
-        pecas.setdefault(iid, []).append((origem, None))
+    if filas is None:
+        try:
+            filas = D.itens_das_filas(raiz)
+        except D.FilaIlegivel as e:
+            probs.append(f"DISTRIBUIÇÃO: {e} — a marca dos itens de fila não pôde ser lida")
+            filas = {}
+    pecas = {}                                      # id -> [(origem, dict | None)]
+    for iid, origens in ids_series.items():
+        for o in (origens if isinstance(origens, list) else [(origens, None)]):
+            pecas.setdefault(iid, []).append(o)
     for caminho in sorted(glob.glob(os.path.join(raiz, "seo_*.json"))):
         nome = os.path.basename(caminho)
         try:
@@ -118,9 +120,12 @@ def checar_distribuicao(raiz=None, fontes=None, legado=None, ids_series=None):
             continue
         iid = sc.get("id") if isinstance(sc, dict) else None
         pecas.setdefault(iid or os.path.basename(caminho)[4:-5], []).append((nome, sc if isinstance(sc, dict) else None))
-    for iid in sorted(pecas):
+    for iid in sorted(pecas, key=str):
         origens = pecas[iid]
-        motivo = D.motivo_fora_do_instagram(iid, fontes.get(iid), legado, extras=[d for _, d in origens if d])
+        # episódio = TODA cópia de mesmo id (fontes + a das séries); extras = metadado, irmão e itens de fila
+        series_eps = [d for o, d in origens if d is not None and o.startswith("episodios")]
+        extras = [d for o, d in origens if d is not None and not o.startswith("episodios")] + filas.get(iid, [])
+        motivo = D.motivo_fora_do_instagram(iid, fontes.get(iid, []) + series_eps, legado, extras=extras)
         if motivo:
             probs.append(f"{iid} [{', '.join(sorted({o for o, _ in origens}))}]: {motivo}")
     return probs, len(pecas)

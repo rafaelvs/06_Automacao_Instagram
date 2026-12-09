@@ -26,7 +26,10 @@ textos desenhados, so_instagram). NUNCA entra em reels.json (condição da Coord
 
 TRAVA SÓ-INSTAGRAM (09/12/2026; decisão do Dr. de 08/12, p1796784743445: regenerativa e rosto gravado só no
 Instagram): logo depois de obter o episódio, a variante ABORTA (SystemExit) se ele tiver so_instagram true, familia
-'regenerativa' ou formato 'gravado' — ou se for id novo sem so_instagram explícito (regra em distribuicao.py).
+'regenerativa' ou formato 'gravado' (grafia normalizada; valor fora da lista fechada prende) — ou se for episódio novo
+ou legado REESCRITO (hash diferente do congelado) sem so_instagram explícito, se houver outra cópia do id com conteúdo
+diferente em algum episodios*.py, ou se o item de reels.json/posts.json de mesmo id disser so_instagram: true (regra
+em distribuicao.recusar_fora_do_instagram).
 """
 import argparse
 import datetime as dt
@@ -276,7 +279,8 @@ def main():
     import distribuicao as D
     ep = R.episodio(a.id)
     # TRAVA SÓ-INSTAGRAM (09/12/2026; decisão do Dr. de 08/12, p1796784743445): so_instagram true, familia
-    # 'regenerativa' ou formato 'gravado' — ou id novo sem so_instagram explícito — NÃO vira vídeo do YouTube.
+    # 'regenerativa' ou formato 'gravado' — no episódio, em QUALQUER cópia dele ou no item de fila de mesmo id —, ou
+    # episódio novo/reescrito sem so_instagram explícito, NÃO vira vídeo do YouTube.
     # Logo depois de obter o episódio: nem portão CFM, nem cena, nem arquivo em reels/ (SystemExit).
     D.recusar_fora_do_instagram(ep, "YouTube")
     if ep["formato"] == "conversa":

@@ -343,3 +343,53 @@ mesma diversão do campeão; na vida real, 143 × 25.688). Usar leitor COMPARATI
 uma reprovada, ordem girada) e calibrar com peças publicadas de alcance conhecido. Leitores leem chuvisco de VHS,
 cronômetro e chips 1×/0,25× como "player travado" e o elástico verde na panturrilha como órtese — conferir se a
 leitura muda a mensagem antes de acatar.
+
+## 14. Trava só-Instagram: regenerativa e rosto gravado (09/12/2026)
+
+Decisão do Dr. de 08/12/2026 (p1796784743445): a frente REGENERATIVA e o ROSTO GRAVADO entram SÓ no Instagram. Regra
+única em `distribuicao.py`; o que já existia está congelado em `distribuicao_legado.json` (sha256 fixado em
+`distribuicao.SHA256_LEGADO`: mexer na lista sem mudar o código deixa todos os portões vermelhos).
+
+**Toda peça nova declara `so_instagram` (true/false)**, no episódio e no item de `reels.json`/`posts.json` escrito
+para ele (o escritor COPIA `familia` e `so_instagram` do episódio, nunca de valor padrão). `familia` regenerativa ou
+`formato` gravado exigem `true`, com qualquer grafia ("Regenerativa", "rosto_gravado"…). `familia` e `formato` são
+lista fechada (`distribuicao.FAMILIAS`/`FORMATOS`): valor novo entra primeiro na lista. O `checar_entretenimento`
+ainda não aceita familia regenerativa nem formato gravado: ampliar ANTES de comitar a primeira peça dessas, senão ela
+derruba o publish inteiro (falha fechado).
+
+**Legado é por lista e por conteúdo:** id de `posts.json` só é legado se estava em posts no congelamento, e o mesmo
+para reels; episódio só é legado se o id E o `hash_canonico` batem com o congelado. Editar um episódio legado no lugar
+o torna peça NOVA, que passa a exigir `so_instagram` (e, como sempre, nova aprovação e re-render). Para prender ao IG
+uma peça legada SEM mexer no episódio: `so_instagram: true` no item da fila de mesmo id (a variante do YouTube, o
+`gate_youtube` e o render de série leem a fila). id com duas cópias de conteúdo diferente em `episodios*.py` reprova.
+
+**Onde cada coisa é cobrada:**
+- publish (`checar_entretenimento`): itens de reels/posts, o episódio de onde vem cada item novo, cópia ambígua, id
+  repetido em posts e id nas duas filas. Rascunho fora da fila NÃO derruba o publish.
+- ci-testes: `python test_distribuicao.py` (controles positivos e negativos) e `python distribuicao.py --conferir`
+  (TODO episódio de TODA série). Rascunho sem `so_instagram` fica vermelho AQUI: é o aviso para marcar o episódio
+  antes de ele entrar na fila.
+- escritores (`animado/anexar`, `anexar_lote_julho`, `publicar_narrativos`, `gerar_reels`, `reels_batch`,
+  `gerar_conteudo`, `posts_batch1`, `posts_batch2`), render (`animado/render`, `gerar_reel_voz`,
+  `gerar_reel_narrativo`) e caminho do YouTube (`animado/variante_youtube`, `gate_youtube`): recusam ANTES de
+  renderizar ou escrever.
+
+**Efeitos conhecidos (não são defeito):**
+- `render-reel-narrativo.yml` (`publicar_narrativos`) para, sem renderizar, no primeiro dos 142 episódios Pé no Chão
+  que ainda não estão na fila: lâmina nova não entra sem `formato` e `so_instagram`.
+- `gerar_reels`/`reels_batch` tratam toda especificação como peça NOVA (ela não é episódio congelado): só anexam com
+  `formato` e `so_instagram` declarados nela. Por isso o `reels_batch` recusa os reel04–reel30 (fora da fila desde
+  13/09). Na prática, os dois estão aposentados para lâmina; nenhum é caminho diário.
+- `gerar_conteudo`/`posts_batch1`/`posts_batch2`: post novo leva, no 4º elemento da tupla,
+  `{"formato": "carrossel", "so_instagram": False}` (ou `True`); sem isso, é recusado antes do render.
+- O lote isento LEGADO-PRE-GATE só isenta os 18 ids que estavam em reels.json no congelamento; um reel04–reel30 de
+  volta à fila exige aprovação clínica.
+
+**Recongelar a lista é DECISÃO, não manutenção** (só depois de conferir que nenhuma peça só-do-IG entrou sem
+marcador): `python distribuicao.py --recongelar --base <commit>` reescreve a lista e imprime o sha256 a pôr em
+`SHA256_LEGADO`; até a constante mudar, todos os portões ficam vermelhos, de propósito. Antes de subir o branch da
+trava: fetch e rebase; se o main ganhou id novo depois de 97c144c, recongelar ou marcar a peça.
+
+**Fora deste repo:** os motores das outras redes (`Presenca_Online/11_Motores_Redes/_comum/biblioteca.py`) leem
+reels.json/posts.json e ainda não filtram `so_instagram`. Cabe à Coordenação e aos donos dos motores, antes de a
+primeira peça só-do-IG entrar na fila.

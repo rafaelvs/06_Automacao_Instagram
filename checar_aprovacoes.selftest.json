@@ -1,6 +1,6 @@
 {
-  "script_sha256": "7b1eb93c73db9c6d73726bc233ce3e442a437015ae94a417e95a882aff3b474c",
-  "quando": "2026-12-09T05:26:44.788556+00:00",
+  "script_sha256": "67c61b8a8a3068423798238c0882bda30699792fe9e24eff1c7137d2df8d6a82",
+  "quando": "2026-12-09T07:39:18.144413+00:00",
   "resultados": [
     {
       "caso": "T1 controle POSITIVO: órfão semeado na fila TEM de reprovar",
@@ -66,6 +66,13 @@
       "passou": true
     },
     {
+      "caso": "T14 controle POSITIVO (trava só-Instagram, revisão 09/12/2026): id do lote congelado que NÃO estava em reels.json no congelamento (reel04–reel30) volta à fila sem aprovação e reprova (não é isentado)",
+      "exit_obtido": 1,
+      "exit_esperado": 1,
+      "id_semeado_visto": true,
+      "passou": true
+    },
+    {
       "caso": "T5 controle NEGATIVO: fila toda aprovada TEM de passar",
       "exit_obtido": 0,
       "exit_esperado": 0,
@@ -94,5 +101,5 @@
       "passou": true
     }
   ],
-  "nota": "O check demonstrou reprovar os 9 controles positivos semeados (exit 1 observado em subprocesso real) e aprovar os negativos (exit 0). Só a partir desta prova a execução normal passa a valer."
+  "nota": "O check demonstrou reprovar os 10 controles positivos semeados (exit 1 observado em subprocesso real) e aprovar os negativos (exit 0). Só a partir desta prova a execução normal passa a valer."
 }

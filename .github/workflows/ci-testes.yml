@@ -86,15 +86,20 @@ jobs:
           python temas_conteudo.py
           python checar_stories.py --autoteste
           python checar_stories.py
-      - name: "Trava so-Instagram (09/12/2026): regenerativa e rosto gravado so no IG"
-        # Decisao do Dr. de 08/12/2026 (p1796784743445). distribuicao.py: id novo declara so_instagram (true/false),
-        # regenerativa/gravado exige true, lista legada congelada (sha256 fixado no codigo; id a mais = VERMELHO),
-        # escritores copiam o marcador do episodio e recusam ANTES do render, variante do YouTube e gate_youtube
-        # recusam peca so-do-IG. Controles POSITIVOS e NEGATIVOS; offline, sem skia/numpy. Fica no fim do job para
-        # nao pular os passos de cima quando ficar vermelho.
-        run: |
-          python distribuicao.py --conferir
-          python test_distribuicao.py
+      - name: "Trava so-Instagram (09/12/2026): regenerativa e rosto gravado so no IG (autoteste)"
+        # Decisao do Dr. de 08/12/2026 (p1796784743445). distribuicao.py: peca nova declara so_instagram (true/false),
+        # regenerativa/gravado exige true (grafia normalizada, lista fechada), legado POR LISTA e episodio legado = id
+        # + hash (lista congelada, sha256 fixado no codigo; id a mais = VERMELHO), escritores copiam o marcador e
+        # recusam ANTES do render, variante do YouTube, gate_youtube e render de serie recusam peca so-do-IG (todas as
+        # copias do id, item da fila). Controles POSITIVOS e NEGATIVOS; offline, sem skia/numpy. Fica no fim do job
+        # para nao pular os passos de cima quando ficar vermelho.
+        run: python test_distribuicao.py
+      - name: "Trava so-Instagram: todo episodio de toda serie declara o marcador (--conferir)"
+        # O publish cobra o marcador so do episodio de peca que esta na fila (rascunho nao derruba a publicacao do
+        # dia); AQUI fica vermelho episodio novo, ou legado reescrito, sem so_instagram em QUALQUER episodios*.py, e
+        # copia ambigua de um id. Roda mesmo se o passo de cima falhar: sao dois sinais independentes.
+        if: ${{ !cancelled() }}
+        run: python distribuicao.py --conferir
 
   # Auditoria v4 (27/11/2026): os vigias de MEDIÇÃO e de ESTOQUE ficam num job próprio. No mesmo job, o
   # vermelho deles (esperado quando a fila acaba) pulava os passos seguintes — portão CFM e guarda de voz

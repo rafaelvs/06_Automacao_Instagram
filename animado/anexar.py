@@ -14,7 +14,9 @@ peça pendente; `--frente` põe na frente de tudo (só com motivo).
 
 Trava só-Instagram (09/12/2026, decisão do Dr. de 08/12: regenerativa e rosto gravado só no Instagram): a entrada
 COPIA `familia` e `so_instagram` do episódio (distribuicao.marcador_do_episodio, nunca valor padrão) e é recusada
-antes de tocar em disco se o portão a reprovaria (id novo sem so_instagram explícito, regenerativa/gravado sem true).
+antes de tocar em disco se o portão a reprovaria (episódio novo ou legado REESCRITO sem so_instagram explícito,
+regenerativa/gravado sem true). O item é AMARRADO ao episódio de mesmo id (o portão confere vídeo, legenda, `scenes`
+e irmão): episódio legado intacto ainda não anexado (os cv_* e o cf_qualdosdois_pino aprovados) entra sem marcador.
 """
 import argparse
 import json
@@ -32,12 +34,13 @@ sys.path.insert(0, ROOT)
 def entrada(ep, legado=None):
     """Item de reels.json do episódio. Trava só-Instagram (09/12/2026, distribuicao.py): `familia` e `so_instagram`
     são COPIADOS do episódio (nunca valor padrão) e o item passa pela regra de distribuição ANTES de tocar em
-    disco — id novo sem so_instagram explícito, ou regenerativa/gravado sem true, não entra na fila."""
+    disco — episódio novo ou reescrito sem so_instagram explícito, ou regenerativa/gravado sem true, não entra na
+    fila. `amarrado=True`: o item é o do episódio de mesmo id (episódio legado INTACTO entra como legado)."""
     import checar_entretenimento as ce
     import distribuicao as D
     from checar_dur import duracao_mp4
     marca = D.marcador_do_episodio(ep)
-    D.exigir_item_da_fila({"id": ep["id"], "formato": ep["formato"], **marca}, ep, legado=legado)
+    D.exigir_item_da_fila({"id": ep["id"], "formato": ep["formato"], **marca}, ep, legado=legado, amarrado=True)
     video = ce.video_de(ep)
     caminho = os.path.join(ROOT, video.replace("/", os.sep))
     if not os.path.exists(caminho):

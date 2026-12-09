@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Lote 2 de posts novos (post44-61). python posts_batch2.py"""
 import os, json
+import distribuicao as D
 from gerar_conteudo import pslide, cap, IMG, ROOT, SIG
 A="arraste →"
 
@@ -136,12 +137,17 @@ POSTS=[
 def run():
     posts=json.load(open(os.path.join(ROOT,"posts.json"),encoding="utf-8"))
     pids={p["id"] for p in posts}; made=0
-    for pid,slides,caption in POSTS:
+    for pid,slides,caption,*marcador in POSTS:
         if pid in pids: continue
+        # trava só-Instagram (09/12/2026, distribuicao.py): post NOVO declara formato e so_instagram no 4º elemento da
+        # tupla (ex.: {"formato":"carrossel","so_instagram":False}); o item COPIA o marcador (nunca valor padrão) e é
+        # recusado ANTES do render se o portão do publish o reprovaria
+        marca=D.marcador_do_post(marcador[0] if marcador else {})
+        D.exigir_item_da_fila({"id":pid,**marca},fila="posts.json")
         imgs=[]
         for i,s in enumerate(slides,1):
             fn=f"{pid}_{i}.jpg"; pslide(s,fn); imgs.append("images/"+fn)
-        posts.append({"id":pid,"images":imgs,"caption":caption}); pids.add(pid); made+=1
+        posts.append({"id":pid,"images":imgs,"caption":caption,**marca}); pids.add(pid); made+=1
         json.dump(posts,open(os.path.join(ROOT,"posts.json"),"w",encoding="utf-8"),ensure_ascii=False,indent=2)
         print("ok",pid,flush=True)
     print("posts total:",len(posts),"| novos:",made)

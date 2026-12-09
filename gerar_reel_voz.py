@@ -12,6 +12,7 @@ Uso: python gerar_reel_voz.py <ep_id>
 import os, glob, subprocess, sys
 import render_reel as R
 from episodios_pe_no_chao import get
+import distribuicao as D  # trava só-Instagram (09/12/2026): episódio de série do YouTube / novo sem marcador não renderiza
 
 ROOT=os.path.dirname(os.path.abspath(__file__)); AUD=os.path.join(ROOT,"audio")
 # VOZ DO CANAL: motor UNICO = edge-tts (vozes neurais Microsoft, gratis, sem chave de API).
@@ -52,7 +53,9 @@ def dur_of(w):
 
 def main():
     ep_id=sys.argv[1] if len(sys.argv)>1 else "andador"
-    epi=get(ep_id); S=epi["scenes"]; TMP="/tmp/_voz"; os.makedirs(TMP,exist_ok=True)
+    epi=get(ep_id)
+    D.exigir_episodio_para_render(epi,"gerar_reel_voz")  # trava só-Instagram (09/12/2026): antes da 1ª voz
+    S=epi["scenes"]; TMP="/tmp/_voz"; os.makedirs(TMP,exist_ok=True)
     voices=[]; durs=[]; leads=[]
     for i,s in enumerate(S):
         wv=f"{TMP}/v{i}.wav"; synth(s["vo"],wv); ld=LEAD0 if i==0 else LEAD
