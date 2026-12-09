@@ -31,7 +31,8 @@ DA trava — não "algum problema") e NEGATIVO (o certo TEM de passar).
      um marcador: 'formato_video', 'family', 'so_ig') reprova e prende
      no publish, no CI, na variante e no gate_youtube; chave de marcador REPETIDA (JSON e dict literal) reprova; o
      escritor recusa marcador torto (e a especificação inteira passa pela regra); sys.exit() no import vira erro nos
-     três CLIs (exit 0 só sai do veredito); hash do episódio legado sem o layout posicional (cascata provada);
+     CLIs (checar_entretenimento, distribuicao, gate_youtube, checar_cfm: exit 0 só sai do veredito); hash do
+     episódio legado sem o layout posicional (cascata provada);
      --recongelar (lista quem entra, --aceitar, só-do-IG fica fora, rev-parse, árvore limpa, entradas = HEAD, data
      fixa, lote não cresce) e --pre-merge em repositórios sintéticos; caixa do id e nome do vídeo em reels/; item
      ilegível sem traceback; auto-teste do checar_aprovacoes com lote vazio; o `if` do ci-testes; escritor de lâmina
@@ -1536,6 +1537,17 @@ def bloco_revisao2():
     checa("positivo: gate_youtube.py (CLI) — sys.exit(0) DENTRO da trava [3/3] vira bloqueio com nome ('a trava "
           "só-Instagram caiu'), sem pular o RESULTADO", rc == 1 and "a trava só-Instagram caiu" in out
           and "RESULTADO" in out, out[-400:])
+    # checar_cfm.py (passo BLOQUEIA do publish.yml) importa 4 módulos de episódios e o EPISODES dentro do main(): o
+    # mesmo sys.exit(0) no import o encerrava com exit 0 e sem saída nenhuma (medido em 97c144c)
+    rc, out = roda_cli("checar_cfm.py", "import:episodios_pos_op")
+    checa("positivo: checar_cfm.py (CLI) — episodios_pos_op com sys.exit(0) no import vira BLOQUEIO com o nome do "
+          "módulo (antes: exit 0 em silêncio)", rc == 1 and "'episodios_pos_op' NAO importou: SystemExit" in out,
+          out[-400:])
+    rc, out = roda_cli("checar_cfm.py", "funcao:cfm_guardrails.auditar")
+    checa("positivo: checar_cfm.py (CLI) — sys.exit(0) no meio do main() não vira aprovação: exit 0 só sai do veredito",
+          rc == 1 and "REPROVADO: o checador CFM foi encerrado por sys.exit(0)" in out, out[-400:])
+    rc, out = roda_cli("checar_cfm.py", "nenhum")
+    checa("dados reais: checar_cfm.py (CLI) pelo mesmo driver, sem sys.exit semeado, sai verde", rc == 0, out[-400:])
 
     # G5. hash do episódio legado SEM o layout posicional (A4): incluir um episódio mudava o layout de 9 a 17 legados
     from episodios_novos_2026 import NEW_EPISODES

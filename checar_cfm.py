@@ -124,7 +124,9 @@ def main(seo_advisory_inline=True):
                  "episodio_apresentacao", "episodios_pos_op"):
         try:
             importlib.import_module(_mod)
-        except Exception as e:
+        except KeyboardInterrupt:
+            raise
+        except BaseException as e:  # noqa: BLE001 — revisão 2 da trava só-Instagram (09/12/2026): sys.exit() no import
             registra("episodios:import", _mod,
                      [("VIOLACAO", "integridade_episodios",
                        f"falha ao importar modulo de episodios '{_mod}': "
@@ -306,7 +308,17 @@ if __name__ == "__main__":
     # ~30 REVISAR cronicos do acervo viravam alarme permanente (falso alarme e' pior que
     # ausencia). Import local para nao mexer no topo do arquivo.
     import sys as _sys
-    _viol, _rev, _total_auditados = main()
+    # revisão 2 da trava só-Instagram (09/12/2026): sys.exit(0) de um módulo importado DENTRO do main() (episodios*.py
+    # ou outro script sem a guarda de __main__) encerrava este portão BLOQUEANTE com exit 0 sem veredito — o exit 0 só
+    # sai do veredito; o resto vira REPROVADO (falha fechado)
+    try:
+        _viol, _rev, _total_auditados = main()
+    except SystemExit as _e:
+        if _e.code in (0, None):
+            print("REPROVADO: o checador CFM foi encerrado por sys.exit(0) de um módulo importado ANTES do veredito — "
+                  "sem veredito não há aprovação")
+            _sys.exit(1)
+        raise
     # Universo vazio NAO e' aprovacao (licao da casa): se nada foi auditado, isto aqui nao
     # mediu conformidade nenhuma e nao pode sair verde.
     if _total_auditados == 0:

@@ -393,8 +393,9 @@ o mesmo `reels/_preview_<id>.mp4`), reprova.
   renderizar ou escrever. Vídeo gravado dentro de `reels/` só com o nome da própria peça (`_preview_<id>.mp4`); o
   `--saida` do `animado/render` não aceita pasta `reels/`.
 - Fonte que chama `sys.exit()` ao ser importada (script sem a guarda de `__main__`) é fonte que NÃO importou: reprova
-  no publish, no `--conferir` e no `gate_youtube` (antes saía com exit 0 em silêncio). Nos três, exit 0 só sai do
-  veredito.
+  no publish (`checar_entretenimento` e `checar_aprovacoes`), no `--conferir`, no `gate_youtube` e no `checar_cfm`
+  (passo BLOQUEIA do publish.yml, que importa 4 módulos de episódios e o EPISODES) — antes saíam com exit 0 em
+  silêncio. Nesses CLIs, exit 0 só sai do veredito.
 
 **Escritores de lâmina não anexam peça nova** (correção da revisão 2: o texto anterior dizia que anexavam com o
 marcador declarado). O item que `anexar_lote_julho`, `publicar_narrativos`, `gerar_reels` e `reels_batch` montam não
