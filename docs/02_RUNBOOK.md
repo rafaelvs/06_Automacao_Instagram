@@ -390,6 +390,10 @@ o mesmo `reels/_preview_<id>.mp4`), reprova.
   mutações das travas em distribuicao/checar_entretenimento do 1º commit (26dd7f3), 27 morrem no
   `checar_entretenimento --auto-teste`, e 20 (M07, M08, M10, M12, M18, M19, M23, M24, M25, M26, M28, M29, M30, M31,
   M32, M33, M34, M35, M47, M51) só morrem no `test_distribuicao` — a mensagem do 26dd7f3 dizia mais do que isso.
+  Revisão 2 (medida em 9a83ede, clone LF; o teste para no 1º [FALHOU]): 136 mutações — as 74 do 26dd7f3, com as
+  strings atualizadas, e 62 das travas novas (chave, escritor, sys.exit, hash, --recongelar, --pre-merge, caixa e nome
+  do vídeo, item ilegível, lote vazio, `if` do yml, checar_cfm) — as 136 morrem, todas no `test_distribuicao`. As 3 do
+  --pre-merge (M150, M151, M152) re-rodadas em c296661 (controle sintético): mortas.
 - escritores (`animado/anexar`, `anexar_lote_julho`, `publicar_narrativos`, `gerar_reels`, `reels_batch`,
   `gerar_conteudo`, `posts_batch1`, `posts_batch2`), render (`animado/render`, `gerar_reel_voz`,
   `gerar_reel_narrativo`) e caminho do YouTube (`animado/variante_youtube`, `gate_youtube`): recusam ANTES de
