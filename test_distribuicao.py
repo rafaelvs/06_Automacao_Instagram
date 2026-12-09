@@ -1679,24 +1679,23 @@ def bloco_revisao2():
         shutil.rmtree(tmp, ignore_errors=True)
     checa("dados reais: distribuicao.py --pre-merge sai 0 (nada sem marcador entrou depois do congelamento)",
           quieto(D.main, ["--pre-merge"]) == 0)
-    lam = next((r for r in reels if isinstance(r, dict) and r.get("id") in leg.reels and "so_instagram" not in r
-                and not r.get("formato")), None)
-    if lam is not None:
-        s_cl = D.carregar_legado
-        try:
-            D.carregar_legado = lambda caminho=None, sha_esperado=None: D.Legado(
-                reels=leg.reels - {lam["id"]}, posts=leg.posts, episodios=leg.episodios,
-                lote_legado_pre_gate=leg.lote_legado_pre_gate)
-            saida = io.StringIO()
-            with contextlib.redirect_stdout(saida):
-                rc = D.main(["--pre-merge"])
-        finally:
-            D.carregar_legado = s_cl
-        checa(f"positivo: --pre-merge (CLI) sai 1 e nomeia a lâmina ({lam['id']}) que, fora da lista, seria peça nova "
-              "sem marcador", rc == 1 and f"{lam['id']}: id NOVO sem `formato`" in saida.getvalue(),
-              saida.getvalue()[-300:])
-    else:
-        print("    (nenhuma lâmina legada sem marcador na fila: sem controle positivo do exit do --pre-merge)")
+    s_lj = D.ler_json_estrito
+
+    def _fila_com_lamina_nova(caminho):                 # mesma assinatura do real; a fila real + 1 lâmina SINTÉTICA
+        d = s_lj(caminho)
+        if os.path.basename(caminho) == "reels.json" and isinstance(d, list):
+            d = d + [{"id": "t_lamina_nova_premerge", "caption": "x", "voz_ia": False}]
+        return d
+    try:
+        D.ler_json_estrito = _fila_com_lamina_nova
+        saida = io.StringIO()
+        with contextlib.redirect_stdout(saida):
+            rc = D.main(["--pre-merge"])
+    finally:
+        D.ler_json_estrito = s_lj
+    checa("positivo: --pre-merge (CLI) sai 1 e nomeia a lâmina SINTÉTICA que entrou na fila sem marcador (peça nova; "
+          "não depende da fila do dia)", rc == 1 and "t_lamina_nova_premerge: id NOVO sem `formato`" in saida.getvalue(),
+          saida.getvalue()[-300:])
 
     # G8. caixa do id e nome do vídeo (A6, mitigação): reels/_preview_<id>.mp4 é escolhido pelo NOME no upload
     p = D.checar_ambiguas({"Gesso_t": [{"id": "Gesso_t"}], "gesso_t": [{"id": "gesso_t"}], "outro_t": [{"id": "outro_t"}]})
