@@ -2689,11 +2689,20 @@
       "modo_reel": "normal",
       "rotulo_ia": true,
       "formato": "chama_o_var"
+    },
+    {
+      "id": "cf_hist_mauri",
+      "kind": "reel",
+      "media_id": "18110445461197591",
+      "at": "2026-12-11T19:20:14.099603+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "formato": "como_funciona"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-10",
+  "last_reel_date": "2026-12-11",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
