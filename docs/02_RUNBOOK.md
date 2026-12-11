@@ -377,6 +377,19 @@ silêncio.
   `meta.familia`), com acento, caixa ou letra estrangeira parecida ("е" cirílico) — exige `so_instagram: true` e prende
   a peça ao Instagram. Aninhamento além de 64 níveis não se lê e prende. Hoje nenhum dos 569 dicts reais com o radical
   está sem `so_instagram: true` (o teste confere).
+  **Revisão 2c (10/12/2026):** a ressalva de grafia caiu. Antes, 9 grafias escapavam do radical (medidas pelo
+  `texto_r2b`, e uma delas renderizada de ponta a ponta para o YouTube): versalete ("ʀᴇɢᴇɴᴇʀᴀᴛɪᴠᴀ", a fonte "small caps"
+  dos geradores de legenda; também só "rᴇgenerativa" ou "reɢenerativa"), `1`/`l`/`!`/`|` no lugar do "i", "Ꭱ"
+  Cherokee e "ց" armênio. Agora o texto passa por versalete/IPA, Cherokee e armênio parecidos
+  (`distribuicao._CONFUSAVEIS`) e pela mesma DOBRA da chave (I/l/1/!/| -> l, 0 -> o; e 3 -> e, 4/@ -> a, 7 -> t),
+  aplicada também a uma cópia do radical (`_DOBRA_TEXTO`, `_tem_radical_texto`). "regenerado" (o regenerado ósseo do
+  Ilizarov), "regeneração", "degenerativa" e "generativa" seguem livres; nos 23.333 textos reais (episódios, filas,
+  `seo_*.json`, irmãos `_yt_`) e nas ~29,6 mil strings de todo .py/.json do repo, nada passou a casar.
+  **O que a trava NÃO pega (por decisão, não por grafia):** sinônimo e abreviação do tema — "regeneração", "PRP",
+  "plasma rico em plaquetas", "células-tronco", "ortobiologia", "Med. Regen." — não prendem: o radical é só
+  "regenerativ", e "regenera*" é o vocabulário do nicho (regenerado ósseo). Peça sobre esses temas fora do Instagram
+  depende do `so_instagram: true` explícito e da revisão humana do texto. Ficam de fora também letras de outras
+  escritas não listadas e o leet de letras fora do radical.
 - **Chave com erro de digitação:** chave de 1º nível a até 2 edições de `familia`/`formato`/`so_instagram`, depois de
   juntar as letras ASCII que se confundem (I/l/1, 0/o, rn/m, vv/w) — `famlia`, `fomrato`, `famiIia`, `fami1ia`,
   `f0rmato`, `so_lnstagram` — é dúvida: reprova e prende (`distribuicao.DISTANCIA_MAX_MARCADOR`). Nenhuma das 44 chaves

@@ -57,6 +57,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 import traceback
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -2039,6 +2040,50 @@ def bloco_revisao2b():
             "scenes": [{"vo": "artrose degenerativa"}, {"vo": "IA generativa"}]}
     checa("negativo: 'degenerativa', 'generativa' e texto comum não prendem", D.problemas_marcador(e_ok, True) == []
           and not D.so_instagram(e_ok), D.problemas_marcador(e_ok, True))
+
+    # H2c. revisão 2c (10/12/2026): os 9 furos de grafia do texto_r2b (versalete, ASCII no lugar do 'i', Cherokee,
+    # armênio) e o leet das letras do radical; 'regenerado' (o regenerado ósseo do Ilizarov) continua livre
+    versalete = str.maketrans("abcdefghijklmnopqrstuvwxyz", "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ")
+    for rot, titulo in (("versalete inteiro", "Medicina " + "regenerativa".translate(versalete)),
+                        ("versalete só no 'ᴇ'", "Medicina rᴇgenerativa"),
+                        ("versalete 'ɢ' no g", "Medicina reɢenerativa"),
+                        ("versalete 'ʀ' e 'ɪ'", "Medicina ʀegeneratɪva"),
+                        ("'1' no lugar do 'i'", "Medicina Regenerat1va"),
+                        ("'l' no lugar do 'i'", "Medicina Regeneratlva"),
+                        ("'!' no lugar do 'i'", "Medicina Regenerat!va"),
+                        ("'|' no lugar do 'i'", "Medicina Regenerat|va"),
+                        ("'I' maiúsculo no lugar do 'l'... e do 'i'", "MEDICINA REGENERATIVA".replace("I", "l")),
+                        ("Cherokee 'Ꭱ' no início", "Medicina Ꭱegenerativa"),
+                        ("Cherokee minúsculo 'ꭱ' (casefold vai à maiúscula)", "Medicina ꭱegenerativa"),
+                        ("armênio 'ց' no g", "Medicina reցenerativa"),
+                        ("armênio maiúsculo 'Ց' no g", "MEDICINA REՑENERATIVA"),
+                        ("leet '3' e '4'", "M3dicina r3g3n3r4tiva"),
+                        ("leet '7' e '0' (regenerativo)", "regenera7iv0")):
+        e = {"id": "t_novo", "formato": "conversa", "familia": "reconstrucao", "so_instagram": False, "titulo": titulo}
+        pm = D.problemas_marcador(e, True, exige_formato=True)
+        checa(f"positivo (2c): tema no título com {rot} ({titulo!r}) reprova e PRENDE ao Instagram",
+              tem(pm, "tema regenerativa fora do campo familia") and D.so_instagram(e), (pm, D._texto_dobrado(titulo)))
+    for rot, titulo in (("'regenerado' (regenerado ósseo do Ilizarov)", "O regenerado ósseo no Ilizarov"),
+                        ("'REGENERADO' em versalete", "o " + "regenerado".translate(versalete)),
+                        ("'regeneração' e 'regenerar'", "Regeneração óssea: regenerar o osso"),
+                        ("'degenerativa' com '1' e versalete", "artrose degenerat1va e ᴅegenerativa"),
+                        ("'generativa' com '!'", "IA generat!va"),
+                        ("PRP e ortobiologia (sinônimos: só relatados, não travam)", "PRP: plasma rico em plaquetas; ortobiologia")):
+        e = {"id": "t_novo", "formato": "conversa", "familia": "reconstrucao", "so_instagram": False, "titulo": titulo}
+        checa(f"negativo (2c): {rot} não prende", D.problemas_marcador(e, True, exige_formato=True) == []
+              and not D.so_instagram(e), (D.problemas_marcador(e, True, exige_formato=True), D._texto_dobrado(titulo)))
+    # dados reais: nenhum texto casa SÓ por causa da dobra/confusáveis (falso positivo novo); 'regenerad*' fica livre
+    def _simples(t):
+        t = "".join(c for c in unicodedata.normalize("NFKD", t) if not unicodedata.combining(c)).casefold()
+        return "".join(c for c in t if c.isalnum())
+    reais = [t for d in chaves_de_primeiro_nivel_reais(copias)[0] for t in D._textos(d) if isinstance(t, str)]
+    so_dobra = sorted({t for t in reais if D._tem_radical_texto(t, D.RADICAIS_TEXTO_SO_IG)
+                       and not any(r in _simples(t) for r in D.RADICAIS_TEXTO_SO_IG)})
+    regenerado = [t for t in reais if "regenerad" in _simples(t)]
+    checa(f"dados reais (2c): nenhum dos {len(reais)} textos dos episódios/filas/metadados/irmãos casa o radical só pela "
+          f"dobra nova; os {len(regenerado)} com 'regenerad*' não casam",
+          so_dobra == [] and len(regenerado) > 0 and not any(D._tem_radical_texto(t, D.RADICAIS_TEXTO_SO_IG) for t in regenerado),
+          (so_dobra[:5], len(regenerado)))
     fundo, raso = "x", "x"
     for _ in range(70):
         fundo = [fundo]

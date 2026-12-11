@@ -121,7 +121,9 @@ RADICAIS_FORMATO_SO_IG = ("gravad", "rosto")
 # TEXTO (revisão 2b, 09/12/2026): o tema escrito em QUALQUER campo do dict — 'serie': 'Medicina Regenerativa', ou a
 # familia numa chave com erro de digitação ('famlia': 'regenerativa') — também prende e exige so_instagram: true.
 # Vale para chave e valor, em qualquer profundidade (0 ocorrências nos dados de 09/12/2026, em episódios, filas,
-# seo_*.json e irmãos _yt_); comparação normalizada (acento, caixa, largura, pontuação, letra cirílica/grega parecida).
+# seo_*.json e irmãos _yt_); comparação normalizada (acento, caixa, largura, pontuação, letra cirílica/grega parecida;
+# revisão 2c: versalete/IPA, Cherokee e armênio parecidos, e a dobra I/l/1/!/| -> l, 0 -> o, 3 -> e, 4/@ -> a, 7 -> t
+# no texto E no radical). 'regenerado' (o regenerado ósseo do Ilizarov) não casa: não tem o 'tiv'.
 RADICAIS_TEXTO_SO_IG = ("regenerativ",)
 # chave a até 2 edições de um marcador ('famlia', 'fomrato', 'famiIia', 'fami1ia', 'f0rmato', 'so_lnstagram'), depois de
 # juntar as letras ASCII que se confundem (I/l/1, 0/o, rn/m, vv/w): dúvida, prende (revisão 2b; nas chaves de 1º nível
@@ -287,7 +289,28 @@ _CONFUSAVEIS = str.maketrans({
     "α": "a", "ο": "o", "ι": "i", "τ": "t", "μ": "m", "ρ": "r", "σ": "s", "η": "n", "ϝ": "f", "ν": "v", "κ": "k",
     "ε": "e", "υ": "u", "γ": "y", "χ": "x", "ω": "w",
     "ɑ": "a", "ı": "i", "ł": "l", "ø": "o", "ɡ": "g", "ſ": "s", "ɾ": "r", "ɱ": "m", "ƒ": "f", "ŧ": "t", "đ": "d",
-    "ɩ": "i", "ʋ": "v", "ɛ": "e"})
+    "ɩ": "i", "ʋ": "v", "ɛ": "e",
+    # revisão 2c (10/12/2026): VERSALETE (a fonte "small caps" dos geradores de legenda: 'ʀᴇɢᴇɴᴇʀᴀᴛɪᴠᴀ') e letras do
+    # IPA/latim estendido sem decomposição — NFKD e casefold as deixam como estão, e o filtro ASCII as apagava
+    "ᴀ": "a", "ʙ": "b", "ᴄ": "c", "ᴅ": "d", "ᴇ": "e", "ꜰ": "f", "ɢ": "g", "ʜ": "h", "ɪ": "i", "ᴊ": "j", "ᴋ": "k",
+    "ʟ": "l", "ᴍ": "m", "ɴ": "n", "ᴏ": "o", "ᴘ": "p", "ꞯ": "q", "ʀ": "r", "ꜱ": "s", "ᴛ": "t", "ᴜ": "u", "ᴠ": "v",
+    "ᴡ": "w", "ʏ": "y", "ᴢ": "z",
+    "ʁ": "r", "ᴙ": "r", "ᴚ": "r", "ɹ": "r", "ɻ": "r", "ɼ": "r", "ɽ": "r", "ꝛ": "r", "ꞃ": "r",
+    "ə": "e", "ǝ": "e", "ɘ": "e", "ɜ": "e", "ɠ": "g", "ǥ": "g", "ʛ": "g", "ᶃ": "g", "ꞡ": "g",
+    "ɲ": "n", "ɳ": "n", "ŋ": "n", "ƞ": "n", "ȵ": "n", "ᴎ": "n", "ɐ": "a", "ɒ": "a", "ⱥ": "a", "ᶏ": "a",
+    "ƭ": "t", "ʈ": "t", "ƫ": "t", "ȶ": "t", "ⱦ": "t", "ʇ": "t", "ɨ": "i", "ᵻ": "i", "ȷ": "j",
+    "ⱱ": "v", "ʌ": "v", "ⱴ": "v", "ɫ": "l", "ɬ": "l", "ɭ": "l", "ƚ": "l", "ȴ": "l", "ɵ": "o", "ɔ": "o",
+    # CHEROKEE (o casefold leva a minúscula à MAIÚSCULA: 'ꭱ' -> 'Ꭱ') e ARMÊNIO (casefold leva à minúscula)
+    "Ꭺ": "a", "Ᏼ": "b", "Ꮯ": "c", "Ꭰ": "d", "Ꭼ": "e", "Ꮐ": "g", "Ᏻ": "g", "Ꮋ": "h", "Ꭵ": "i", "Ꭻ": "j", "Ꮶ": "k",
+    "Ꮮ": "l", "Ꮇ": "m", "Ꮻ": "o", "Ꮲ": "p", "Ꭱ": "r", "Ꮢ": "r", "Ꮪ": "s", "Ꭲ": "t", "Ꮩ": "v", "Ꮃ": "w",
+    "Ꭹ": "y", "Ꮓ": "z",
+    "ց": "g", "օ": "o", "ս": "u", "հ": "h", "ո": "n", "ռ": "n", "զ": "q", "յ": "j",
+    # sinal ASCII no lugar do 'i' ('Regenerat!va', 'Regenerat|va'): sem isto o filtro ASCII o apagava
+    "!": "i", "|": "i", "¡": "i", "ǀ": "i", "@": "a"})
+# DOBRA do texto, igual à da chave (_reduz): I/l/1/i -> l e 0 -> o; e o "leet" das letras do radical (3 -> e, 4 -> a,
+# 7 -> t). Vale para o texto E para uma cópia do radical ('regenerativ' -> 'regeneratlv'), então 'Regenerat1va' e
+# 'Regeneratlva' casam. Sem 'rn' -> 'm' e 'vv' -> 'w' do _reduz: no texto o 'vv' comeria o 'v' do radical.
+_DOBRA_TEXTO = str.maketrans("i10347", "lloeat")
 
 
 @functools.lru_cache(maxsize=65536)
@@ -296,6 +319,18 @@ def _texto_comparavel(s):
     s = unicodedata.normalize("NFKD", s)
     s = "".join(c for c in s if not unicodedata.combining(c)).casefold().translate(_CONFUSAVEIS)
     return "".join(c for c in s if c.isascii() and c.isalnum())
+
+
+@functools.lru_cache(maxsize=65536)
+def _texto_dobrado(s):
+    """O texto comparável com a DOBRA (_DOBRA_TEXTO): é nele que se procura o radical, também dobrado."""
+    return _texto_comparavel(s).translate(_DOBRA_TEXTO)
+
+
+def _tem_radical_texto(t, radicais):
+    """Algum radical (dobrado do mesmo jeito) no texto dobrado."""
+    dob = _texto_dobrado(t)
+    return any(_texto_dobrado(r) in dob for r in radicais)
 
 
 PROFUNDIDADE_MAX_TEXTO = 64       # dict/lista aninhados além disto não se leem: dúvida, prende (os dados vão a 6)
@@ -328,7 +363,7 @@ def textos_so_ig(d):
     for t in _textos(d):
         if t is _FUNDO_DEMAIS:
             out.append(f"(estrutura com mais de {PROFUNDIDADE_MAX_TEXTO} níveis: não se lê; dúvida prende)")
-        elif any(r in _texto_comparavel(t) for r in RADICAIS_TEXTO_SO_IG):
+        elif _tem_radical_texto(t, RADICAIS_TEXTO_SO_IG):
             out.append(t)
     return out
 
