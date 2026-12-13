@@ -2707,11 +2707,20 @@
       "modo_reel": "normal",
       "rotulo_ia": true,
       "formato": "chama_o_var"
+    },
+    {
+      "id": "cf_retirada_fixador",
+      "kind": "reel",
+      "media_id": "18688422106003777",
+      "at": "2026-12-13T22:01:41.840209+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "formato": "como_funciona"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-12",
+  "last_reel_date": "2026-12-13",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
