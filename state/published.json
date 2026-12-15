@@ -2725,11 +2725,20 @@
       "modo_reel": "normal",
       "rotulo_ia": true,
       "formato": "como_funciona"
+    },
+    {
+      "id": "cf_qualdosdois2_dor_crescimento",
+      "kind": "reel",
+      "media_id": "18136513723688981",
+      "at": "2026-12-15T22:01:57.084553+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "formato": "qual_dos_dois"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-14",
+  "last_reel_date": "2026-12-15",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
