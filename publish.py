@@ -675,19 +675,63 @@ def _erro_transitorio(e):
 
 
 _FORMATO_REEL = None
+_CAPA_REEL = None                  # None = peca sem `capa`; "ajustada" = a Meta aceitou; "recusada"/"ausente" = saiu sem
+
+
+def _conteiner_com_capa(p, item):
+    """CAPA AJUSTADA (Rafael, 12/12/2026, "2 ok": teste em 1 reel). A grade do perfil corta a 1a linha do titulo;
+    item["capa"] = JPEG do repo com o quadro 0 descido 280 px, mandado em `cover_url`. So' a peca que tem o campo.
+    -> id do conteiner ja' FINISHED, ou None = siga sem capa (sem o campo, arquivo ausente, a Meta RECUSOU o parametro,
+    ou o conteiner deu ERROR/nao terminou: ele nunca recebeu media_publish, entao criar outro nao publica 2x). Auth e
+    erro transitorio sobem: nao sao recusa da capa."""
+    global _CAPA_REEL
+    _CAPA_REEL = None
+    capa = item.get("capa")
+    if not capa:
+        return None
+    if not (isinstance(capa, str) and os.path.isfile(capa)):
+        print(f"::warning::{item.get('id')}: capa {capa!r} nao esta no repo; publicando sem capa.", flush=True)
+        _CAPA_REEL = "ausente"
+        return None
+    try:
+        c = api_post(f"{IG_USER_ID}/media", dict(p, cover_url=raw_url(capa)))["id"]
+        for _ in range(30):
+            st = (api_get(c, {"fields": "status_code"}) or {}).get("status_code")
+            if st == "FINISHED":
+                _CAPA_REEL = "ajustada"
+                print(f"  capa ajustada: {capa}", flush=True)
+                return c
+            if st in ("ERROR", "EXPIRED"):
+                break
+            time.sleep(10)
+        motivo = f"conteiner {c} ficou em {st}"
+    except AuthError:
+        raise
+    except RuntimeError as e:
+        if _erro_transitorio(e):
+            raise
+        motivo = str(e)[:200]
+    print(f"::warning::{item.get('id')}: a Meta nao aceitou a capa ({motivo}); publicando sem capa.", flush=True)
+    _CAPA_REEL = "recusada"
+    return None
+
+
 def publish_reel(item, wa=None):
-    global _MODO_REEL, _FORMATO_REEL, _ROTULO_REEL
+    global _MODO_REEL, _FORMATO_REEL, _ROTULO_REEL, _CAPA_REEL
     _FORMATO_REEL = _formato(item)
+    _CAPA_REEL = None
     _cfm_guard(item)
     reuso = (wa or {}).get("entrada")
     if reuso:
         # write-ahead de um run anterior com o conteiner FINISHED: publica o MESMO (o ramo/rotulo vem do registro)
         _MODO_REEL = reuso.get("modo_reel") or "normal"
         _ROTULO_REEL = reuso.get("rotulo_ia")
+        _CAPA_REEL = reuso.get("capa")
         print(f"  reaproveitando o conteiner {reuso['container']} do write-ahead de {reuso.get('at')} (FINISHED: "
               "nao se cria outro)", flush=True)
         return _publicar_conteiner(reuso["container"], wa,
-                                   {"modo_reel": _MODO_REEL, "rotulo_ia": _ROTULO_REEL, "formato": _FORMATO_REEL})
+                                   {"modo_reel": _MODO_REEL, "rotulo_ia": _ROTULO_REEL, "formato": _FORMATO_REEL,
+                                    "capa": _CAPA_REEL})
     # alt_text NAO e' suportado em reels (so imagens); location_id e collaborators sao suportados.
     base = _rotulo_ia(_collab(_loc({"media_type": "REELS", "video_url": raw_url(item["video"]),
                                     "caption": item.get("caption", "")}), item), item)
@@ -719,9 +763,10 @@ def publish_reel(item, wa=None):
             _MODO_REEL = "fallback_normal"
     if cont is None:
         p = dict(base); p["share_to_feed"] = "true"
-        cont = api_post(f"{IG_USER_ID}/media", p)["id"]
+        cont = _conteiner_com_capa(p, item) or api_post(f"{IG_USER_ID}/media", p)["id"]
     wait_finished(cont, tries=30, delay=10)
-    return _publicar_conteiner(cont, wa, {"modo_reel": _MODO_REEL, "rotulo_ia": _ROTULO_REEL, "formato": _FORMATO_REEL})
+    return _publicar_conteiner(cont, wa, {"modo_reel": _MODO_REEL, "rotulo_ia": _ROTULO_REEL, "formato": _FORMATO_REEL,
+                                          "capa": _CAPA_REEL})
 def log(state, item_id, kind, mid, now):
     reg = {"id": item_id, "kind": kind, "media_id": mid, "at": now.isoformat()}
     if mid is None and _CONFIRMACAO:
@@ -733,6 +778,8 @@ def log(state, item_id, kind, mid, now):
         print(f"  modo do reel: {_MODO_REEL}", flush=True)
     if kind == "reel" and _ROTULO_REEL is not None:
         reg["rotulo_ia"] = _ROTULO_REEL
+    if kind == "reel" and _CAPA_REEL:
+        reg["capa"] = _CAPA_REEL           # prova por dado: a peca do teste saiu COM a capa, ou caiu no fallback
     if kind == "reel" and _FORMATO_REEL:
         # o formato vai no registro: a cota de laminas conta pelo que SAIU, nao pelo reels.json de
         # hoje (peca nova retirada da fila depois de publicada passava a contar como lamina)
@@ -788,7 +835,7 @@ def _resolver_write_ahead_feed(state, falhas):
         if stc == "PUBLISHED":
             reg = {"id": iid, "kind": kind, "media_id": None, "at": ent.get("at"), "container": c,
                    "confirmado_por": "status_code PUBLISHED (write-ahead de run anterior)"}
-            reg.update({k: ent[k] for k in ("modo_reel", "rotulo_ia", "formato") if ent.get(k) is not None})
+            reg.update({k: ent[k] for k in ("modo_reel", "rotulo_ia", "formato", "capa") if ent.get(k) is not None})
             state["published"].append(reg)
             _marcar_dia_do_write_ahead(state, kind, ent)
             state.pop(_chave_wa(kind), None); save_state(state)

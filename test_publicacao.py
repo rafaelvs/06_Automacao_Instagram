@@ -171,9 +171,15 @@ def fake_post(url, data=None, timeout=None, **kw):
             return R(400, {"error": {"message": "Invalid parameter", "type": "OAuthException", "code": 100}})
     if "is_ai_generated" in data:
         print("ROTULO_IA", data["is_ai_generated"], "media_type=", data.get("media_type", "IMAGE"))
+    if "cover_url" in data:
+        print("COVER_URL", data["cover_url"], "media_type=", data.get("media_type", "IMAGE"))
+        if CENARIO == "capa_500": return R(500, ERR_500)
+        if CENARIO == "capa_recusada":
+            return R(400, {"error": {"message": "Invalid parameter", "type": "OAuthException", "code": 100}})
     print("MIDIA_URL", data.get("video_url") or data.get("image_url") or "-")
     c["n_cont"] += 1; cid = "CONT%03d" % c["n_cont"]
-    c["conteineres"][cid] = {"status": "FINISHED", "media_type": data.get("media_type", "IMAGE"), "criado": _ts(FIXO)}
+    c["conteineres"][cid] = {"status": "ERROR" if CENARIO == "capa_error" and "cover_url" in data else "FINISHED",
+                             "media_type": data.get("media_type", "IMAGE"), "criado": _ts(FIXO)}
     _gravar(c)
     return R(200, {"id": cid})
 def fake_get(url, params=None, timeout=None, **kw):
@@ -964,6 +970,35 @@ tmp = preparar(); rc, out, st = rodar("trial_recusado", tmp, force_id="t-reel-1"
 checa("CONTROLE: trial_params RECUSADO pela Meta (400, code 100) cai no fallback normal", rc == 0
       and any(e.get("modo_reel") == "fallback_normal" for e in st["published"]), f"exit={rc} {st['published']}")
 shutil.rmtree(tmp, ignore_errors=True)
+
+print("\nS27b) CAPA AJUSTADA (12/12/2026): só a peça com `capa` manda cover_url; recusa da Meta publica sem capa, 1 vez")
+def _capa(cenario, capa="capas/t-reel-1.jpg", arquivo=True):
+    t = preparar(reels=[dict(x, trial=False, **({"capa": capa} if capa else {})) if x["id"] == "t-reel-1" else x
+                        for x in REELS])         # reel do grid: o ramo trial não passa pela capa
+    if arquivo:
+        (t / "capas").mkdir(); (t / "capas" / "t-reel-1.jpg").write_bytes(b"jpeg")
+    rc, out, st = rodar(cenario, t, force_id="t-reel-1"); na_conta = len(no_ar(t, "REELS")); n = conta(t)["n_cont"]
+    shutil.rmtree(t, ignore_errors=True)
+    return rc, out, st, na_conta, n
+_rec = lambda st: next((e for e in st["published"] if e.get("id") == "t-reel-1"), {})
+rc, out, st, ar, n = _capa("ok")
+checa("com `capa`: cover_url enviado no REELS, 1 contêiner, 1 reel, registro capa=ajustada", rc == 0 and ar == 1 and n == 1
+      and "/capas/t-reel-1.jpg media_type= REELS" in out and _rec(st).get("capa") == "ajustada", f"exit={rc} n={n} {_rec(st)}")
+rc, out, st, ar, n = _capa("ok", capa=None)
+checa("CONTROLE: sem `capa` nada muda (nenhum cover_url, sem campo no registro)", rc == 0 and ar == 1
+      and "COVER_URL" not in out and "capa" not in _rec(st), f"exit={rc} {_rec(st)}")
+rc, out, st, ar, n = _capa("capa_recusada")
+checa("a Meta RECUSA a capa (400, code 100): publica sem capa, 1 reel, registro capa=recusada", rc == 0 and ar == 1
+      and _rec(st).get("capa") == "recusada", f"exit={rc} {_rec(st)}")
+rc, out, st, ar, n = _capa("capa_error")
+checa("contêiner com capa dá ERROR: outro contêiner sem capa, 1 reel só", rc == 0 and ar == 1 and n == 2
+      and _rec(st).get("capa") == "recusada", f"exit={rc} n={n} {_rec(st)}")
+rc, out, st, ar, n = _capa("capa_500")
+checa("500 transitório com capa NÃO é recusa: vermelho, nada publicado, sem fallback", rc == 1 and ar == 0 and n == 0
+      and _rec(st) == {}, f"exit={rc} n={n} {out[-200:]}")
+rc, out, st, ar, n = _capa("ok", arquivo=False)
+checa("arquivo da capa ausente: avisa e publica sem capa", rc == 0 and ar == 1 and "COVER_URL" not in out
+      and _rec(st).get("capa") == "ausente", f"exit={rc} {_rec(st)}")
 
 print("\nS28) guardas do caminho da story que a verificação achou sem controle negativo")
 tmp = preparar_story(); rc, out, st = rodar("morre_antes_do_publish", tmp, agora=TER_17, extra=STORY_OFF)
