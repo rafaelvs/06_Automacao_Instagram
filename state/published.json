@@ -2734,11 +2734,20 @@
       "modo_reel": "normal",
       "rotulo_ia": true,
       "formato": "qual_dos_dois"
+    },
+    {
+      "id": "cf_palmilha_perna_curta",
+      "kind": "reel",
+      "media_id": "18069907262520166",
+      "at": "2026-12-16T20:24:37.871367+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "formato": "como_funciona"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-15",
+  "last_reel_date": "2026-12-16",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
