@@ -2761,11 +2761,20 @@
       "modo_reel": "normal",
       "rotulo_ia": true,
       "formato": "como_funciona"
+    },
+    {
+      "id": "cf_mito_estalar_joelho",
+      "kind": "reel",
+      "media_id": "18449579599199459",
+      "at": "2026-12-19T19:17:06.515750+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "formato": "mito_na_prova"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-18",
+  "last_reel_date": "2026-12-19",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
