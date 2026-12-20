@@ -2770,11 +2770,21 @@
       "modo_reel": "normal",
       "rotulo_ia": true,
       "formato": "mito_na_prova"
+    },
+    {
+      "id": "cf_frear_crescimento",
+      "kind": "reel",
+      "media_id": "17896469676645579",
+      "at": "2026-12-20T18:08:47.211914+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "capa": "ajustada",
+      "formato": "como_funciona"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-19",
+  "last_reel_date": "2026-12-20",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
