@@ -267,6 +267,8 @@ def rodar(cenario, tmp, force_id="", agora="", extra=None):
         env["FAKE_NOW"] = agora
     env.update({"IG_USER_ID": "1784", "IG_ACCESS_TOKEN": "fake",
                 "GITHUB_REPOSITORY": "rafaelvs/06_Automacao_Instagram",
+                # branch fixo: o CI de um branch/PR herda GITHUB_REF_NAME e quebrava o CONTROLE da URL
+                "GITHUB_REF_NAME": "main",
                 "FORCE_ID": force_id, "LOCATION_ID": "", "TRIAL_REELS": "false",
                 "ALARME_CURTIDAS": "on", "ALARME_N_PECAS": "6",
                 "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"})
