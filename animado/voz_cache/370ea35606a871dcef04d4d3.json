@@ -1,0 +1,503 @@
+{
+ "versao": 2,
+ "chave": "370ea35606a871dcef04d4d3",
+ "engine": "gemini",
+ "voz": "Sadaltager",
+ "modelo": "gemini-2.5-flash-tts",
+ "prompt": "Narre em português do Brasil, como um médico ortopedista explicando com calma e clareza para pais num vídeo curto de redes sociais: tom acolhedor, natural, ritmo levemente animado, sem exagero.",
+ "ritmo": "+10%",
+ "taxa": 1.05,
+ "gerado_em": "2026-12-21T23:53:13+00:00",
+ "texto": "Descer o escorregador com a criança no colo parece mais seguro. Em câmera lenta, olha o pé dela.\nO tênis encosta na lateral e prende.\nO adulto continua descendo, com todo o peso.\nA perninha torce, e o osso da canela pode quebrar.\nSozinha, se o pé prende, quem empurra é só o peso dela.\nMelhor assim: ela desce sozinha, num brinquedo da idade dela, com você do lado.\nManda pra quem leva criança ao parquinho.",
+ "duracao": 27.662,
+ "alinhamento": {
+  "modelo_whisper": "small",
+  "fracao": 1.0,
+  "buraco": 0,
+  "inseridas": [
+   {
+    "w": "a",
+    "t": 26.54,
+    "depois_de": 72
+   }
+  ],
+  "omitidas": [],
+  "trocadas": [],
+  "inseridas_pontas": [],
+  "tomada_aceita": 0,
+  "tomadas": [
+   {
+    "tomada": 0,
+    "dur": 27.66,
+    "problemas": [],
+    "fracao": 1.0,
+    "buraco": 0,
+    "inseridas": [
+     "a"
+    ],
+    "omitidas": [],
+    "trocadas": []
+   }
+  ]
+ },
+ "palavras": [
+  {
+   "t": 0.24,
+   "d": 0.3771,
+   "w": "Descer",
+   "casada": true
+  },
+  {
+   "t": 0.6171,
+   "d": 0.1029,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 0.72,
+   "d": 0.72,
+   "w": "escorregador",
+   "casada": true
+  },
+  {
+   "t": 1.44,
+   "d": 0.18,
+   "w": "com",
+   "casada": true
+  },
+  {
+   "t": 1.62,
+   "d": 0.12,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 1.76,
+   "d": 0.36,
+   "w": "criança",
+   "casada": true
+  },
+  {
+   "t": 2.12,
+   "d": 0.2,
+   "w": "no",
+   "casada": true
+  },
+  {
+   "t": 2.32,
+   "d": 0.38,
+   "w": "colo",
+   "casada": true
+  },
+  {
+   "t": 2.89,
+   "d": 0.31,
+   "w": "parece",
+   "casada": true
+  },
+  {
+   "t": 3.2,
+   "d": 0.28,
+   "w": "mais",
+   "casada": true
+  },
+  {
+   "t": 3.48,
+   "d": 0.48,
+   "w": "seguro.",
+   "casada": true
+  },
+  {
+   "t": 4.39,
+   "d": 0.13,
+   "w": "Em",
+   "casada": true
+  },
+  {
+   "t": 4.52,
+   "d": 0.3,
+   "w": "câmera",
+   "casada": true
+  },
+  {
+   "t": 4.82,
+   "d": 0.66,
+   "w": "lenta,",
+   "casada": true
+  },
+  {
+   "t": 5.48,
+   "d": 0.18,
+   "w": "olha",
+   "casada": true
+  },
+  {
+   "t": 5.66,
+   "d": 0.18,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 5.91,
+   "d": 0.11,
+   "w": "pé",
+   "casada": true
+  },
+  {
+   "t": 6.02,
+   "d": 0.45,
+   "w": "dela.",
+   "casada": true
+  },
+  {
+   "t": 6.86,
+   "d": 0.1,
+   "w": "O",
+   "casada": true
+  },
+  {
+   "t": 7.07,
+   "d": 0.31,
+   "w": "tênis",
+   "casada": true
+  },
+  {
+   "t": 7.38,
+   "d": 0.48,
+   "w": "encosta",
+   "casada": true
+  },
+  {
+   "t": 7.86,
+   "d": 0.22,
+   "w": "na",
+   "casada": true
+  },
+  {
+   "t": 8.08,
+   "d": 0.36,
+   "w": "lateral",
+   "casada": true
+  },
+  {
+   "t": 8.44,
+   "d": 0.24,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 8.78,
+   "d": 0.45,
+   "w": "prende.",
+   "casada": true
+  },
+  {
+   "t": 9.58,
+   "d": 0.1,
+   "w": "O",
+   "casada": true
+  },
+  {
+   "t": 9.68,
+   "d": 0.42,
+   "w": "adulto",
+   "casada": true
+  },
+  {
+   "t": 10.1,
+   "d": 0.58,
+   "w": "continua",
+   "casada": true
+  },
+  {
+   "t": 10.68,
+   "d": 0.5,
+   "w": "descendo,",
+   "casada": true
+  },
+  {
+   "t": 11.18,
+   "d": 0.22,
+   "w": "com",
+   "casada": true
+  },
+  {
+   "t": 11.4,
+   "d": 0.4,
+   "w": "todo",
+   "casada": true
+  },
+  {
+   "t": 11.8,
+   "d": 0.22,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 12.02,
+   "d": 0.36,
+   "w": "peso.",
+   "casada": true
+  },
+  {
+   "t": 12.71,
+   "d": 0.1,
+   "w": "A",
+   "casada": true
+  },
+  {
+   "t": 12.87,
+   "d": 0.35,
+   "w": "perninha",
+   "casada": true
+  },
+  {
+   "t": 13.22,
+   "d": 0.52,
+   "w": "torce,",
+   "casada": true
+  },
+  {
+   "t": 13.74,
+   "d": 0.2,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 13.94,
+   "d": 0.18,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 14.12,
+   "d": 0.26,
+   "w": "osso",
+   "casada": true
+  },
+  {
+   "t": 14.38,
+   "d": 0.12,
+   "w": "da",
+   "casada": true
+  },
+  {
+   "t": 14.53,
+   "d": 0.31,
+   "w": "canela",
+   "casada": true
+  },
+  {
+   "t": 14.84,
+   "d": 0.36,
+   "w": "pode",
+   "casada": true
+  },
+  {
+   "t": 15.2,
+   "d": 0.55,
+   "w": "quebrar.",
+   "casada": true
+  },
+  {
+   "t": 16.14,
+   "d": 0.68,
+   "w": "Sozinha,",
+   "casada": true
+  },
+  {
+   "t": 17.02,
+   "d": 0.14,
+   "w": "se",
+   "casada": true
+  },
+  {
+   "t": 17.16,
+   "d": 0.1,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 17.31,
+   "d": 0.09,
+   "w": "pé",
+   "casada": true
+  },
+  {
+   "t": 17.4,
+   "d": 0.65,
+   "w": "prende,",
+   "casada": true
+  },
+  {
+   "t": 18.05,
+   "d": 0.07,
+   "w": "quem",
+   "casada": true
+  },
+  {
+   "t": 18.12,
+   "d": 0.48,
+   "w": "empurra",
+   "casada": true
+  },
+  {
+   "t": 18.6,
+   "d": 0.2,
+   "w": "é",
+   "casada": true
+  },
+  {
+   "t": 18.8,
+   "d": 0.26,
+   "w": "só",
+   "casada": true
+  },
+  {
+   "t": 19.06,
+   "d": 0.1,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 19.28,
+   "d": 0.2,
+   "w": "peso",
+   "casada": true
+  },
+  {
+   "t": 19.48,
+   "d": 0.43,
+   "w": "dela.",
+   "casada": true
+  },
+  {
+   "t": 20.28,
+   "d": 0.4,
+   "w": "Melhor",
+   "casada": true
+  },
+  {
+   "t": 20.68,
+   "d": 0.41,
+   "w": "assim:",
+   "casada": true
+  },
+  {
+   "t": 21.39,
+   "d": 0.19,
+   "w": "ela",
+   "casada": true
+  },
+  {
+   "t": 21.58,
+   "d": 0.38,
+   "w": "desce",
+   "casada": true
+  },
+  {
+   "t": 21.96,
+   "d": 0.67,
+   "w": "sozinha,",
+   "casada": true
+  },
+  {
+   "t": 22.76,
+   "d": 0.12,
+   "w": "num",
+   "casada": true
+  },
+  {
+   "t": 22.88,
+   "d": 0.46,
+   "w": "brinquedo",
+   "casada": true
+  },
+  {
+   "t": 23.34,
+   "d": 0.16,
+   "w": "da",
+   "casada": true
+  },
+  {
+   "t": 23.5,
+   "d": 0.32,
+   "w": "idade",
+   "casada": true
+  },
+  {
+   "t": 23.82,
+   "d": 0.44,
+   "w": "dela,",
+   "casada": true
+  },
+  {
+   "t": 24.37,
+   "d": 0.13,
+   "w": "com",
+   "casada": true
+  },
+  {
+   "t": 24.5,
+   "d": 0.3,
+   "w": "você",
+   "casada": true
+  },
+  {
+   "t": 24.8,
+   "d": 0.16,
+   "w": "do",
+   "casada": true
+  },
+  {
+   "t": 24.96,
+   "d": 0.38,
+   "w": "lado.",
+   "casada": true
+  },
+  {
+   "t": 25.71,
+   "d": 0.29,
+   "w": "Manda",
+   "casada": true
+  },
+  {
+   "t": 26.0,
+   "d": 0.16,
+   "w": "pra",
+   "casada": true
+  },
+  {
+   "t": 26.16,
+   "d": 0.16,
+   "w": "quem",
+   "casada": true
+  },
+  {
+   "t": 26.32,
+   "d": 0.31,
+   "w": "leva",
+   "casada": true
+  },
+  {
+   "t": 26.67,
+   "d": 0.25,
+   "w": "criança",
+   "casada": true
+  },
+  {
+   "t": 26.92,
+   "d": 0.2,
+   "w": "ao",
+   "casada": true
+  },
+  {
+   "t": 27.14,
+   "d": 0.49,
+   "w": "parquinho.",
+   "casada": true
+  }
+ ],
+ "amostras": 1327760,
+ "pcm_sha256": "1f79d25ea3029bec10d372ec51bc1de12e7aa7386d44b12f8b9dfe1a2f2c7729"
+}
