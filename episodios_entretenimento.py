@@ -3431,4 +3431,631 @@ EPISODIOS_ENTRETENIMENTO = [
             "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
         ),
     },
+    {
+        "id": "cf_mancando_resfriado",
+        "formato": "como_funciona",
+        "serie": "Como funciona",
+        "tema": "mancando",
+        "familia": "pediatria",
+        "so_instagram": False,
+        "cena": "cf_mancando_resfriado",
+        "gancho": ["ACORDOU MANCANDO", "DEPOIS DE UM RESFRIADO?"],
+        "tela": [
+            "desenho ilustrativo",
+            "QUADRIL",
+            "INFLAMAÇÃO PASSAGEIRA",
+            "SINOVITE TRANSITÓRIA",
+            "LÍQUIDO NA ARTICULAÇÃO",
+            "DÓI PARA APOIAR",
+            "COSTUMA MELHORAR",
+            "REPOUSO",
+            "ACOMPANHAMENTO",
+            "FEBRE",
+            "NÃO CONSEGUE PISAR",
+            "PRONTO-SOCORRO",
+            "NO MESMO DIA",
+            "INFECÇÃO NA ARTICULAÇÃO",
+            "NÃO ESPERA",
+        ],
+        "roteiro": [
+            "A criança acordou mancando, dias depois de um resfriado?",
+            "Pode ser uma inflamação passageira do quadril, mais comum entre os três e os dez anos.",
+            "Junta líquido na articulação, e a perna dói para apoiar.",
+            "Costuma melhorar em uma ou duas semanas, com repouso e acompanhamento.",
+            "Mas com febre, ou se ela não consegue pisar de jeito nenhum: pronto-socorro no mesmo dia.",
+            "Pode ser infecção na articulação, e essa não espera.",
+            "Manda pra quem tem criança pequena em casa.",
+        ],
+        "cta": "Manda pra quem tem criança pequena em casa.",
+        "legenda": (
+            "Criança que acorda mancando, ou reclamando de dor na virilha, na coxa ou até no joelho, dias ou "
+            "poucas semanas depois de um resfriado ou de outra virose, pode estar com sinovite transitória do "
+            "quadril: uma inflamação passageira da membrana que reveste a articulação, a causa mais comum de "
+            "quadril dolorido sem trauma na criança, mais frequente entre os três e os dez anos. Junta um pouco "
+            "de líquido dentro do quadril, a articulação fica distendida e a criança evita apoiar a perna ou "
+            "anda mancando."
+            "\n\n"
+            "Na maioria das vezes melhora em uma ou duas semanas, com repouso relativo, remédio para dor e "
+            "inflamação quando o médico indicar e acompanhamento até voltar a andar normalmente. O diagnóstico é "
+            "de exclusão: quem confirma é o médico, que examina a criança e, quando precisa, pede exames de "
+            "sangue e de imagem para afastar outras causas."
+            "\n\n"
+            "Sinais de alerta: febre, criança que não consegue pisar de jeito nenhum, que piora em vez de "
+            "melhorar, que fica abatida ou não deixa mexer a perna. Com febre ou recusa total de apoio, "
+            "pronto-socorro no mesmo dia: pode ser artrite séptica (infecção dentro da articulação), uma das "
+            "urgências da ortopedia pediátrica, que precisa de tratamento rápido para proteger o quadril. "
+            "Os desenhos são ilustrativos: não são exame nem retrato de um caso real, nem servem de teste caseiro."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    {
+        "id": "cf_torcicolo_bebe",
+        "formato": "como_funciona",
+        "serie": "Como funciona",
+        "tema": "outros",
+        "familia": "pediatria",
+        "so_instagram": False,
+        "cena": "cf_torcicolo_bebe",
+        "gancho": ["CABEÇA SEMPRE DE LADO:", "TORCICOLO NO BEBÊ?"],
+        "tela": [
+            "CABEÇA INCLINADA",
+            "SEMPRE PARA O MESMO LADO",
+            "TORCICOLO CONGÊNITO",
+            "MÚSCULO DO PESCOÇO",
+            "MAIS CURTO",
+            "PUXA A CABEÇA",
+            "EM MUITOS BEBÊS",
+            "CAROCINHO",
+            "FISIOTERAPIA",
+            "QUANTO MAIS CEDO",
+            "MELHOR COSTUMA SER A RESPOSTA",
+            "A MAIORIA NÃO PRECISA DE CIRURGIA",
+            "APARECEU DE REPENTE",
+            "COM FEBRE",
+            "DEPOIS DE UMA QUEDA",
+            "PRONTO-SOCORRO",
+            "desenho ilustrativo",
+        ],
+        "roteiro": [
+            "O bebê fica com a cabeça sempre inclinada para o mesmo lado?",
+            "Pode ser torcicolo congênito: um músculo do pescoço, mais curto, puxa a cabeça.",
+            "Em muitos bebês, dá para sentir um carocinho nele.",
+            "Quanto mais cedo começa a fisioterapia, melhor costuma ser a resposta, e a maioria não precisa de cirurgia.",
+            "Se apareceu de repente, com febre ou depois de uma queda: pronto-socorro.",
+            "Manda pra quem está com um bebê novinho.",
+        ],
+        "cta": "Manda pra quem está com um bebê novinho.",
+        "legenda": (
+            "Bebê que mantém a cabeça sempre inclinada para o mesmo lado pode ter torcicolo congênito. Um "
+            "músculo do pescoço, o esternocleidomastóideo, que vai de trás da orelha até o osso do peito e a "
+            "clavícula, fica mais curto e puxa a cabeça: ela inclina para o lado desse músculo, e o queixo "
+            "costuma virar para o outro lado. Em muitos bebês dá para sentir um carocinho no músculo, nas "
+            "primeiras semanas de vida. Às vezes a cabeça fica também mais achatada de um lado."
+            "\n\n"
+            "O tratamento costuma começar pela fisioterapia, com alongamentos e orientação de posição feitos "
+            "junto com a família, e quanto mais cedo começa, melhor costuma ser a resposta. A maioria dos "
+            "bebês não precisa de cirurgia: num estudo que acompanhou 821 bebês com torcicolo congênito "
+            "(Cheng e colaboradores, 2001), 42 foram operados. Na consulta, o ortopedista pediátrico também "
+            "examina o quadril, porque os dois problemas podem aparecer juntos."
+            "\n\n"
+            "Torcicolo que aparece de repente, com febre ou depois de uma queda pode ter outra causa e é motivo "
+            "para pronto-socorro. Procure atendimento logo também se houver vômitos, moleza, choro forte ao "
+            "mexer o pescoço, dificuldade para mamar ou se o bebê parar de mexer um braço. Os desenhos são "
+            "ilustrativos: não são exame, retrato de um bebê real nem teste caseiro."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    {
+        "id": "cf_var_gesso_ferias",
+        "formato": "chama_o_var",
+        "serie": "Chama o VAR",
+        "tema": "gesso_placa",
+        "familia": "pediatria",
+        "so_instagram": False,
+        "cena": "cf_var_gesso_ferias",
+        "gancho": ["GESSO NAS FÉRIAS:", "PODE OU NÃO PODE?"],
+        "tela": [
+            "VAR",
+            "LANCE 1",
+            "LANCE 2",
+            "LANCE 3",
+            "LANCE 4",
+            "CHECANDO",
+            "ANULADO",
+            "VALIDADO",
+            "SÓ COM LIBERAÇÃO",
+            "ROXOS",
+            "FRIOS",
+            "DORMENTES",
+            "PRONTO-SOCORRO NA HORA",
+            "CHAMA O VAR",
+            "DESENHO ILUSTRATIVO",
+        ],
+        "roteiro": [
+            "Chama o VAR! Entrar na piscina com saco plástico no gesso: pode?",
+            "Anulado: se entra água, o forro fica úmido e machuca a pele.",
+            "Gesso na areia da praia: pode?",
+            "Anulado: o grão entra e vira ferida.",
+            "Avião logo depois de engessar: pode?",
+            "Só com liberação: nos primeiros dias o membro incha. Pergunte a quem engessou e à companhia aérea.",
+            "Passear com a perna apoiada para cima: pode?",
+            "Validado!",
+            "Dedos roxos, frios ou dormentes: pronto-socorro na hora.",
+            "Manda pra quem vai viajar engessado.",
+        ],
+        "cta": "Manda pra quem vai viajar engessado.",
+        "legenda": (
+            "Chama o VAR: gesso nas férias, pode ou não pode? Entrar na piscina com saco plástico no gesso: "
+            "não pode. O saco não garante vedação: se entra água, o forro macio que fica por baixo do gesso "
+            "fica úmido, demora a secar e machuca a pele. Gesso na areia da praia também não: o grão entra "
+            "pelas bordas, fica raspando a pele por baixo do gesso e pode virar ferida."
+            "\n\n"
+            "Avião logo depois de engessar: só com liberação. Nos primeiros dias o membro engessado costuma "
+            "inchar, e o gesso não acompanha o inchaço. Pergunte a quem engessou se já pode viajar e confira "
+            "a regra da companhia aérea: muitas pedem um intervalo depois do gesso, e esse tempo varia. "
+            "Passear com a perna apoiada para cima: pode, e ajuda a diminuir o inchaço."
+            "\n\n"
+            "Sinais de alerta: dedos roxos, frios ou dormentes, dor que só aumenta ou gesso que ficou "
+            "apertado. Nesses casos, pronto-socorro na hora, mesmo no meio da viagem."
+            "\n\n"
+            "Os desenhos são ilustrativos: não são exame nem teste caseiro."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    {
+        "id": "cf_fio_fino_peso",
+        "formato": "como_funciona",
+        "serie": "Como funciona",
+        "tema": "fixador_haste",
+        "familia": "reconstrucao",
+        "so_instagram": False,
+        "cena": "cf_fio_fino_peso",
+        "gancho": ["FIO FINO SEGURA", "O PESO DO CORPO?"],
+        "tela": [
+            "FIO FINO",
+            "PESO DO CORPO",
+            "RODA DE BICICLETA",
+            "RAIO FINO",
+            "ESTICADO",
+            "FIXADOR CIRCULAR",
+            "FIO",
+            "OSSO",
+            "ESTICADOS NO ANEL",
+            "CRUZADOS",
+            "SEGURAM O OSSO NO LUGAR",
+            "SE MEXE",
+            "UM POUQUINHO",
+            "A CADA PASSO",
+            "ESTIMULA A COLAR",
+            "QUANTO PESO?",
+            "QUANDO?",
+            "DEPENDE DO PLANO DE CADA CASO",
+            "desenho ilustrativo",
+        ],
+        "roteiro": [
+            "Como um fio tão fino ajuda a segurar o peso do corpo?",
+            "É o segredo da roda de bicicleta: o raio é fino, mas está esticado.",
+            "No fixador circular, os fios atravessam o osso e são esticados num anel.",
+            "Cruzados e esticados, eles seguram o osso no lugar.",
+            "E ainda deixam o osso se mexer um pouquinho a cada passo, o que estimula ele a colar.",
+            "Quanto peso pôr, e quando, depende do plano de cada caso.",
+            "Manda pra quem usa ou vai usar fixador.",
+        ],
+        "cta": "Manda pra quem usa ou vai usar fixador.",
+        "legenda": (
+            "Quem vê o fixador circular pela primeira vez estranha: como fios tão finos conseguem segurar o "
+            "osso, e ainda com a pessoa apoiando o pé no chão? O princípio é o mesmo da roda de bicicleta. "
+            "Cada raio, sozinho, é fino e se dobraria fácil; esticado entre o cubo e o aro, junto com os "
+            "outros, ele deixa a roda firme o bastante para carregar uma pessoa."
+            "\n\n"
+            "No fixador circular, os fios atravessam o osso e são presos e esticados no anel, com uma "
+            "tensão controlada pela equipe na cirurgia. Em cada anel, os fios passam cruzados, em ângulos "
+            "diferentes: cruzados e esticados, eles seguram o osso no lugar. E ainda há um detalhe "
+            "importante: os fios esticados cedem um pouquinho quando o peso chega, como uma cama elástica, "
+            "e o osso se mexe um tiquinho no sentido do seu comprimento a cada passo. Esse micromovimento "
+            "controlado é um estímulo para o osso colar. Quanto peso pôr, e quando, quem define é a equipe, "
+            "pelo plano de cada caso: não existe uma regra igual para todo mundo."
+            "\n\n"
+            "Durante o tratamento com fixador, procure a equipe logo se houver dor que piora muito, "
+            "vermelhidão, calor, secreção ou cheiro forte em volta de um fio, febre, um fio que parece "
+            "frouxo ou uma peça solta, formigamento ou perda de força no pé. E não ajuste nem aperte peça "
+            "por conta própria. Os desenhos são ilustrativos: não são exame nem retrato de um tratamento real."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    {
+        "id": "cf_osso_nuvem",
+        "formato": "como_funciona",
+        "serie": "Como funciona",
+        "tema": "alongamento",
+        "familia": "reconstrucao",
+        "so_instagram": False,
+        "cena": "cf_osso_nuvem",
+        "gancho": ["OSSO NOVO NO RAIO-X:", "POR QUE PARECE NUVEM?"],
+        "tela": [
+            "RAIO-X (ESQUEMA)",
+            "desenho ilustrativo",
+            "ESPAÇO ESCURO",
+            "?",
+            "OSSO NOVO",
+            "SE FORMANDO",
+            "POUCO CÁLCIO",
+            "QUASE NÃO MOSTRA",
+            "COM AS SEMANAS",
+            "NUVEM CLARA",
+            "CÁLCIO CHEGANDO",
+            "NUVEM DENSA",
+            "PAREDE DO OSSO",
+            "FRENTE",
+            "PERFIL",
+            "QUASE TODA A VOLTA",
+            "AJUDA A DECIDIR",
+            "A HORA DE TIRAR O APARELHO",
+        ],
+        "roteiro": [
+            "No começo do alongamento, o raio-X mostra um espaço escuro. Cadê o osso novo?",
+            "Ele já está se formando, mas tem pouco cálcio, e o raio-X quase não mostra.",
+            "Com as semanas, aparece uma nuvem clara: é o cálcio chegando.",
+            "A nuvem vai ficando densa, até formar a parede do osso.",
+            "É essa parede, vista em quase toda a volta, que ajuda a decidir a hora de tirar o aparelho.",
+            "Manda pra quem está no meio de um alongamento ósseo.",
+        ],
+        "cta": "Manda pra quem está no meio de um alongamento ósseo.",
+        "legenda": (
+            "No alongamento ósseo, o osso é cortado e as duas partes se afastam devagar. No começo, o "
+            "raio-X mostra um espaço escuro entre elas, e isso costuma assustar. Mas o osso novo (o "
+            "regenerado) já está se formando ali: no início ele é um tecido com pouco cálcio, e o raio-X "
+            "quase não mostra o que tem pouco cálcio."
+            "\n\n"
+            "Com as semanas, o cálcio vai chegando e aparece uma nuvem clara no espaço, em geral primeiro "
+            "perto das pontas do osso. A nuvem vai ficando densa até formar a parede do osso (a cortical). "
+            "Para decidir a hora de tirar o aparelho, a equipe procura essa parede contínua em quase toda a "
+            "volta do osso: a referência usual é ver três das quatro corticais nas incidências de frente e de "
+            "perfil, junto com a avaliação clínica. O tempo varia de pessoa para pessoa, e é por isso que "
+            "os raios-X de controle fazem parte do tratamento."
+            "\n\n"
+            "Durante o alongamento, dor intensa e progressiva, formigamento, perda de força, febre, "
+            "vermelhidão ou secreção em volta dos pinos, ou dificuldade crescente de mexer a articulação "
+            "vizinha pedem contato precoce com a equipe. Os desenhos são ilustrativos: o raio-X da animação "
+            "é um esquema, não é exame nem retrato de um tratamento real."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    {
+        "id": "cf_cameralenta_pula_pula",
+        "formato": "camera_lenta",
+        "serie": "Câmera lenta",
+        "tema": "fratura_crianca",
+        "familia": "pediatria",
+        "so_instagram": False,
+        "cena": "cf_cameralenta_pula_pula",
+        "gancho": ["DOIS NO PULA-PULA:", "QUEM SE MACHUCA?"],
+        "tela": [
+            "CÂMERA LENTA",
+            "1×",
+            "0,25×",
+            "GRANDE",
+            "PEQUENO",
+            "A LONA AFUNDA",
+            "A LONA VOLTA",
+            "FORÇA QUE NÃO É DELE",
+            "CAI TORTO",
+            "QUEM MAIS SE MACHUCA",
+            "UM DE CADA VEZ",
+            "ANTES DOS SEIS ANOS",
+            "NUNCA PULAR",
+            "ACADEMIA AMERICANA DE PEDIATRIA",
+            "DESENHO ILUSTRATIVO",
+        ],
+        "roteiro": [
+            "Dois no pula-pula: um grande e um pequeno. Agora, em câmera lenta.",
+            "O grande cai, e a lona afunda.",
+            "O pequeno chega bem na hora em que ela volta.",
+            "Ele é jogado para cima com uma força que não é dele, e cai torto.",
+            "Por isso, o menor é quem mais se machuca.",
+            "Um de cada vez é a regra. E, antes dos seis anos, a Academia Americana de Pediatria diz para nunca pular.",
+            "Manda pra quem vai alugar um para a festa.",
+        ],
+        "cta": "Manda pra quem vai alugar um para a festa.",
+        "legenda": (
+            "Dois no pula-pula, um grande e um pequeno, vistos em câmera lenta. A lona é uma só: quando o maior "
+            "cai, ela afunda, e o afundamento se espalha pela lona inteira. Se o menor toca a lona bem na hora "
+            "em que ela volta, ele é jogado para cima com uma força que não é dele, mais alto do que o próprio "
+            "pulo, e tende a cair torto. Por isso, quando crianças de tamanhos diferentes pulam juntas, o menor "
+            "é quem mais se machuca."
+            "\n\n"
+            "Um de cada vez é a regra. E, antes dos seis anos, a Academia Americana de Pediatria (AAP) diz para "
+            "nunca pular: é a faixa de idade com mais risco de lesão no pula-pula. A AAP desaconselha o "
+            "pula-pula para criança de qualquer idade; se uma criança maior for pular, a orientação é uma de "
+            "cada vez, com um adulto olhando o tempo todo. Fonte: AAP, healthychildren.org "
+            "(“Trampolines: What You Need to Know”) e a declaração oficial da AAP sobre segurança no trampolim "
+            "(Pediatrics, 2012)."
+            "\n\n"
+            "Depois de uma queda, procure avaliação se a dor não passa, se a criança não quer apoiar o pé ou "
+            "mexer o braço, se passa a mancar ou se há inchaço ou deformidade. Pancada na cabeça ou no "
+            "pescoço: pronto-socorro. As crianças, a lona e a câmera lenta do vídeo são desenhos ilustrativos, "
+            "não são imagem de paciente."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    {
+        "id": "cf_cisto_joelho",
+        "formato": "como_funciona",
+        "serie": "Como funciona",
+        "tema": "joelho",
+        "familia": "pediatria",
+        "so_instagram": False,
+        "cena": "cf_cisto_joelho",
+        "gancho": ["CAROÇO ATRÁS DO JOELHO", "DA CRIANÇA: É GRAVE?"],
+        "tela": [
+            "CAROÇO MACIO",
+            "CISTO",
+            "BOLSINHA COM LÍQUIDO",
+            "PARECIDO COM O DA ARTICULAÇÃO",
+            "COSTUMA NÃO DOER",
+            "EM MUITAS CRIANÇAS",
+            "SOME SOZINHO",
+            "MESES OU ANOS",
+            "NA MAIORIA DAS VEZES",
+            "ACOMPANHAR",
+            "SEM OPERAR",
+            "CAROÇO DURO",
+            "VERMELHO",
+            "CRESCE RÁPIDO",
+            "DOR QUE ACORDA À NOITE",
+            "AVALIAÇÃO SEM DEMORA",
+            "desenho ilustrativo",
+        ],
+        "roteiro": [
+            "Apareceu um caroço macio atrás do joelho da criança?",
+            "Em geral é um cisto: uma bolsinha com líquido parecido com o da articulação.",
+            "Costuma não doer e, em muitas crianças, some sozinho, às vezes depois de meses ou anos.",
+            "Por isso, na maioria das vezes se acompanha, sem operar.",
+            "Caroço duro, vermelho, que cresce rápido, ou dor que acorda à noite: avaliação sem demora.",
+            "Manda pra quem achou um carocinho no filho.",
+        ],
+        "cta": "Manda pra quem achou um carocinho no filho.",
+        "legenda": (
+            "Um caroço macio atrás do joelho da criança, em geral, é um cisto poplíteo, também chamado de cisto "
+            "de Baker: uma bolsinha com líquido parecido com o líquido da articulação do joelho. Muitas vezes a "
+            "família percebe por acaso, no banho ou ao trocar a roupa."
+            "\n\n"
+            "Na criança, costuma não doer e, em muitos casos, diminui ou some sozinho com o tempo, às vezes "
+            "depois de meses ou anos. Num estudo que acompanhou esses cistos em crianças, 17 de 20 diminuíram "
+            "ou sumiram (Akagi, 2013). Por isso, na maioria das vezes a conduta é acompanhar, sem operar. A "
+            "consulta serve para confirmar que é mesmo um cisto e combinar o acompanhamento."
+            "\n\n"
+            "Sinais de alerta: caroço duro, vermelho, que cresce rápido, ou dor que acorda a criança à noite. "
+            "Com esses sinais, avaliação sem demora. Os desenhos do vídeo são ilustrativos: não são exame nem "
+            "teste para fazer em casa."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    {
+        "id": "cf_var_sentar_w",
+        "formato": "chama_o_var",
+        "serie": "Chama o VAR",
+        "tema": "pe_virado",
+        "familia": "pediatria",
+        "so_instagram": False,
+        "cena": "cf_var_sentar_w",
+        "gancho": ["SENTAR EM W:", "PODE OU NÃO PODE?"],
+        "tela": [
+            "VAR",
+            "LANCE 1",
+            "LANCE 2",
+            "LANCE 3",
+            "CHECANDO",
+            "VALIDADO",
+            "ANULADO",
+            "AVALIAÇÃO",
+            "MANCA",
+            "DOR",
+            "SÓ UMA PERNA",
+            "DESENHO ILUSTRATIVO",
+            "CHAMA O VAR",
+        ],
+        "roteiro": [
+            "Chama o VAR! Criança que senta em W e troca de posição toda hora: pode?",
+            "Validado: é comum, e não há prova de que estrague o quadril.",
+            "Corrigir a posição o dia inteiro: precisa?",
+            "Anulado: o osso do quadril vai girando sozinho com o crescimento.",
+            "Só consegue sentar em W: deixa pra lá?",
+            "Anulado: merece avaliação.",
+            "Manca, sente dor, ou só uma perna vira para dentro?",
+            "Avaliação também.",
+            "Manda pra quem vive corrigindo esse jeito de sentar.",
+        ],
+        "cta": "Manda pra quem vive corrigindo esse jeito de sentar.",
+        "legenda": (
+            "Chama o VAR: sentar em W, pode ou não pode? Criança que senta em W (bumbum no chão, joelhos juntos "
+            "na frente e os pés abertos para os lados) e troca de posição toda hora: pode. É uma posição comum "
+            "na infância, porque dá uma base larga e firme para brincar com as mãos livres, e não há prova de "
+            "que ela estrague o quadril."
+            "\n\n"
+            "Corrigir a posição o dia inteiro: não precisa. Muitas crianças sentam em W porque o osso da coxa "
+            "nasce mais girado para dentro perto do quadril, e esse giro costuma diminuir sozinho com o "
+            "crescimento, ao longo dos primeiros anos. Ficar tirando a criança do W o tempo todo não acelera "
+            "isso. Oferecer outras posições na brincadeira, sem briga, já basta."
+            "\n\n"
+            "Quando merece avaliação com o ortopedista: a criança que só consegue sentar em W e não troca de "
+            "posição, a que manca, sente dor ou tem só uma perna (ou um pé só) virando para dentro, e também "
+            "quando o jeito de andar piora em vez de melhorar com o tempo. Os desenhos são ilustrativos: não "
+            "são exame, diagnóstico nem teste caseiro."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    # ------------------------------------------------------------ lote de fim de ano (roteiro aprovado pelo Dr. em 16/12/2026)
+    {
+        "id": "cf_coxa_cresce_mais",
+        "formato": "como_funciona",
+        "serie": "Como funciona",
+        "tema": "discrepancia",
+        "familia": "pediatria",
+        "so_instagram": False,
+        "cena": "cf_coxa_cresce_mais",
+        "gancho": ["QUEBROU A COXA:", "A PERNA CRESCE MAIS?"],
+        "tela": [
+            "?",
+            "OSSO DA COXA",
+            "MAIS SANGUE PARA A REGIÃO",
+            "PLACA DE CRESCIMENTO",
+            "PRIMEIRO ANO E MEIO",
+            "COSTUMA SER PEQUENA",
+            "MEDIR DE NOVO",
+            "MESMO DEPOIS QUE O OSSO COLOU",
+            "desenho ilustrativo",
+        ],
+        "roteiro": [
+            "Criança que quebra o osso da coxa pode ficar com essa perna um pouco mais comprida. Por quê?",
+            "Para colar a fratura, o corpo leva mais sangue para a região.",
+            "E esse sangue a mais parece estimular também a placa de crescimento.",
+            "A maior parte acontece no primeiro ano e meio.",
+            "A diferença costuma ser pequena.",
+            "Por isso se mede de novo, mesmo depois que o osso colou.",
+            "Manda pra quem tem criança que já quebrou a perna.",
+        ],
+        "cta": "Manda pra quem tem criança que já quebrou a perna.",
+        "legenda": (
+            "Na criança, depois de uma fratura do osso da coxa (o fêmur), a perna que quebrou pode ficar um "
+            "pouco mais comprida que a outra. Para colar a fratura, o corpo leva mais sangue para a região, e "
+            "esse aumento de circulação parece estimular também a placa de crescimento do osso, que cresce um "
+            "pouco mais por um tempo. A maior parte desse crescimento a mais acontece no primeiro ano e meio "
+            "depois da fratura."
+            "\n\n"
+            "Na maioria das vezes, a diferença é pequena. Por isso as pernas são medidas de novo nas consultas "
+            "de acompanhamento, mesmo depois que o osso já colou: o comprimento e o alinhamento são conferidos "
+            "enquanto a criança cresce."
+            "\n\n"
+            "Vale levar a criança para reavaliação se ela passar a mancar, se a família notar uma perna maior "
+            "que a outra, a bacia mais baixa de um lado ou um joelho dobrado quando ela fica em pé, ou se "
+            "aparecer dor ou desvio na perna que quebrou. Os desenhos são ilustrativos: não são exame, medida "
+            "nem teste caseiro."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    {
+        "id": "cf_cameralenta_escorregador",
+        "formato": "camera_lenta",
+        "serie": "Câmera lenta",
+        "tema": "fratura_crianca",
+        "familia": "pediatria",
+        "so_instagram": False,
+        "cena": "cf_cameralenta_escorregador",
+        "gancho": ["ESCORREGADOR NO COLO:", "POR QUE QUEBRA A PERNA?"],
+        "tela": [
+            "CÂMERA LENTA",
+            "1×",
+            "0,25×",
+            "PRENDEU",
+            "TODO O PESO",
+            "TORÇÃO NA CANELA",
+            "SÓ O PESO DELA",
+            "BRINQUEDO DA IDADE",
+            "VOCÊ DO LADO",
+            "DESENHO ILUSTRATIVO",
+            "Fonte: Jennissen et al., 2018",
+        ],
+        "roteiro": [
+            "Descer o escorregador com a criança no colo parece mais seguro. Em câmera lenta, olha o pé dela.",
+            "O tênis encosta na lateral e prende.",
+            "O adulto continua descendo, com todo o peso.",
+            "A perninha torce, e o osso da canela pode quebrar.",
+            "Sozinha, se o pé prende, quem empurra é só o peso dela.",
+            "Melhor assim: ela desce sozinha, num brinquedo da idade dela, com você do lado.",
+            "Manda pra quem leva criança ao parquinho.",
+        ],
+        "cta": "Manda pra quem leva criança ao parquinho.",
+        "legenda": (
+            "Descer o escorregador com a criança no colo parece o jeito mais seguro, mas é uma causa conhecida "
+            "de fratura da perna em criança pequena. Na descida, o tênis encosta na lateral ou no piso do "
+            "escorregador e prende. Sozinha, a criança simplesmente para. No colo, o adulto continua descendo "
+            "com todo o peso dele, a perninha fica para trás e torce, e o osso da canela (a tíbia) pode "
+            "quebrar. Num estudo de Jennissen e colegas (2018), descer no colo aparece como causa frequente "
+            "dessa fratura, e a Academia Americana de Pediatria também alerta para esse risco."
+            "\n\n"
+            "Melhor assim: a criança desce sozinha, num brinquedo adequado à idade e ao tamanho dela, com "
+            "você do lado. Se ela ainda não consegue descer sozinha, espere mais um pouco para esse brinquedo. "
+            "Depois de uma descida assim, fique de olho se a criança não quer apoiar a perna, passa a mancar, "
+            "chora ao ficar em pé ou sente dor num ponto da canela: na criança pequena, essa fratura pode não "
+            "inchar nem deformar a perna. Com esses sinais, procure avaliação."
+            "\n\n"
+            "Fonte: Jennissen e colegas, 2018."
+            "\n\n"
+            "A câmera lenta e as figuras do vídeo são desenhos ilustrativos: não são exame nem retrato de "
+            "paciente."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
+    {
+        "id": "cf_tirou_gesso",
+        "formato": "como_funciona",
+        "serie": "Como funciona",
+        "tema": "gesso_placa",
+        "familia": "pediatria",
+        "so_instagram": False,
+        "cena": "cf_tirou_gesso",
+        "gancho": ["TIROU O GESSO:", "CADÊ O MÚSCULO?"],
+        "tela": [
+            "FINA",
+            "DURA",
+            "DESCASCANDO",
+            "?",
+            "COSTUMA SER NORMAL",
+            "MÚSCULO PARADO AFINA",
+            "EM POUCAS SEMANAS",
+            "ARTICULAÇÃO PARADA",
+            "ENDURECE",
+            "A PELE SE SOLTA",
+            "COM O USO",
+            "VOLTA AOS POUCOS",
+            "NA CRIANÇA",
+            "COSTUMA SER MAIS RÁPIDO",
+            "NÃO ESFREGUE",
+            "ÁGUA MORNA",
+            "HIDRATANTE",
+            "SINAIS DE ALERTA",
+            "DOR QUE AUMENTA",
+            "INCHAÇO FORTE",
+            "PERNA VERMELHA",
+            "E QUENTE",
+            "ATENDIMENTO NO MESMO DIA",
+            "desenho ilustrativo",
+        ],
+        "roteiro": [
+            "Tirou o gesso, e a perna está fina, dura e descascando. É normal?",
+            "Costuma ser, sim. Músculo parado afina em poucas semanas.",
+            "Articulação parada endurece. E a pele que ficou coberta se solta.",
+            "Com o uso, o músculo volta aos poucos. Na criança, costuma ser mais rápido.",
+            "Não esfregue a pele: água morna e hidratante.",
+            "Dor que aumenta, inchaço forte ou perna vermelha e quente: procure atendimento no mesmo dia.",
+            "Manda pra quem está contando os dias para tirar o gesso.",
+        ],
+        "cta": "Manda pra quem está contando os dias para tirar o gesso.",
+        "legenda": (
+            "Tirou o gesso e a perna apareceu fina, dura e descascando? Costuma ser normal. O músculo que fica "
+            "parado perde volume em poucas semanas, a articulação que ficou imobilizada endurece, e a pele que "
+            "passou esse tempo coberta acumula camadas que se soltam. Com o uso, no dia a dia, o músculo volta "
+            "aos poucos; na criança, costuma ser mais rápido."
+            "\n\n"
+            "Com a pele, vá com calma: não esfregue nem puxe as casquinhas. Lave com água morna e passe "
+            "hidratante. Como e quando voltar às atividades é orientação de quem acompanha o caso."
+            "\n\n"
+            "Sinais de alerta: dor que aumenta em vez de melhorar, inchaço forte, ou perna vermelha e quente. "
+            "Com qualquer um deles, procure atendimento no mesmo dia, sem esperar a próxima consulta. "
+            "Os desenhos são ilustrativos: não são exame nem diagnóstico."
+            "\n\n"
+            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+        ),
+    },
 ]
