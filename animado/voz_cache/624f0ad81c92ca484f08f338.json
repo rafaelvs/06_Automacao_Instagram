@@ -1,0 +1,525 @@
+{
+ "versao": 2,
+ "chave": "624f0ad81c92ca484f08f338",
+ "engine": "gemini",
+ "voz": "Sadaltager",
+ "modelo": "gemini-2.5-flash-tts",
+ "prompt": "Narre em português do Brasil, como um médico ortopedista explicando com calma e clareza para pais num vídeo curto de redes sociais: tom acolhedor, natural, ritmo levemente animado, sem exagero.",
+ "ritmo": "+10%",
+ "taxa": 1.05,
+ "gerado_em": "2026-12-21T23:53:43+00:00",
+ "texto": "Tirou o gesso, e a perna está fina, dura e descascando. É normal?\nCostuma ser, sim. Músculo parado afina em poucas semanas.\nArticulação parada endurece. E a pele que ficou coberta se solta.\nCom o uso, o músculo volta aos poucos. Na criança, costuma ser mais rápido.\nNão esfregue a pele: água morna e hidratante.\nDor que aumenta, inchaço forte ou perna vermelha e quente: procure atendimento no mesmo dia.\nManda pra quem está contando os dias para tirar o gesso.",
+ "duracao": 33.759,
+ "alinhamento": {
+  "modelo_whisper": "small",
+  "fracao": 1.0,
+  "buraco": 0,
+  "inseridas": [],
+  "omitidas": [],
+  "trocadas": [],
+  "inseridas_pontas": [],
+  "tomada_aceita": 0,
+  "tomadas": [
+   {
+    "tomada": 0,
+    "dur": 33.76,
+    "problemas": [],
+    "fracao": 1.0,
+    "buraco": 0,
+    "inseridas": [],
+    "omitidas": [],
+    "trocadas": []
+   }
+  ]
+ },
+ "palavras": [
+  {
+   "t": 0.27,
+   "d": 0.33,
+   "w": "Tirou",
+   "casada": true
+  },
+  {
+   "t": 0.6,
+   "d": 0.18,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 0.78,
+   "d": 0.46,
+   "w": "gesso,",
+   "casada": true
+  },
+  {
+   "t": 1.37,
+   "d": 0.07,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 1.44,
+   "d": 0.14,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 1.6,
+   "d": 0.22,
+   "w": "perna",
+   "casada": true
+  },
+  {
+   "t": 1.82,
+   "d": 0.22,
+   "w": "está",
+   "casada": true
+  },
+  {
+   "t": 2.04,
+   "d": 0.86,
+   "w": "fina,",
+   "casada": true
+  },
+  {
+   "t": 2.9,
+   "d": 0.38,
+   "w": "dura",
+   "casada": true
+  },
+  {
+   "t": 3.28,
+   "d": 0.24,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 3.52,
+   "d": 0.89,
+   "w": "descascando.",
+   "casada": true
+  },
+  {
+   "t": 4.74,
+   "d": 0.08,
+   "w": "É",
+   "casada": true
+  },
+  {
+   "t": 4.82,
+   "d": 0.47,
+   "w": "normal?",
+   "casada": true
+  },
+  {
+   "t": 5.82,
+   "d": 0.38,
+   "w": "Costuma",
+   "casada": true
+  },
+  {
+   "t": 6.2,
+   "d": 0.24,
+   "w": "ser,",
+   "casada": true
+  },
+  {
+   "t": 6.44,
+   "d": 0.35,
+   "w": "sim.",
+   "casada": true
+  },
+  {
+   "t": 7.18,
+   "d": 0.44,
+   "w": "Músculo",
+   "casada": true
+  },
+  {
+   "t": 7.62,
+   "d": 0.5,
+   "w": "parado",
+   "casada": true
+  },
+  {
+   "t": 8.12,
+   "d": 0.62,
+   "w": "afina",
+   "casada": true
+  },
+  {
+   "t": 8.74,
+   "d": 0.16,
+   "w": "em",
+   "casada": true
+  },
+  {
+   "t": 8.98,
+   "d": 0.3,
+   "w": "poucas",
+   "casada": true
+  },
+  {
+   "t": 9.28,
+   "d": 0.64,
+   "w": "semanas.",
+   "casada": true
+  },
+  {
+   "t": 10.3,
+   "d": 0.74,
+   "w": "Articulação",
+   "casada": true
+  },
+  {
+   "t": 11.04,
+   "d": 0.5,
+   "w": "parada",
+   "casada": true
+  },
+  {
+   "t": 11.54,
+   "d": 0.88,
+   "w": "endurece.",
+   "casada": true
+  },
+  {
+   "t": 12.8,
+   "d": 0.08,
+   "w": "E",
+   "casada": true
+  },
+  {
+   "t": 12.88,
+   "d": 0.12,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 13.07,
+   "d": 0.17,
+   "w": "pele",
+   "casada": true
+  },
+  {
+   "t": 13.24,
+   "d": 0.18,
+   "w": "que",
+   "casada": true
+  },
+  {
+   "t": 13.42,
+   "d": 0.26,
+   "w": "ficou",
+   "casada": true
+  },
+  {
+   "t": 13.68,
+   "d": 0.52,
+   "w": "coberta",
+   "casada": true
+  },
+  {
+   "t": 14.2,
+   "d": 0.18,
+   "w": "se",
+   "casada": true
+  },
+  {
+   "t": 14.38,
+   "d": 0.5,
+   "w": "solta.",
+   "casada": true
+  },
+  {
+   "t": 15.34,
+   "d": 0.14,
+   "w": "Com",
+   "casada": true
+  },
+  {
+   "t": 15.48,
+   "d": 0.16,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 15.64,
+   "d": 0.31,
+   "w": "uso,",
+   "casada": true
+  },
+  {
+   "t": 16.07,
+   "d": 0.11,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 16.18,
+   "d": 0.38,
+   "w": "músculo",
+   "casada": true
+  },
+  {
+   "t": 16.56,
+   "d": 0.4,
+   "w": "volta",
+   "casada": true
+  },
+  {
+   "t": 16.96,
+   "d": 0.26,
+   "w": "aos",
+   "casada": true
+  },
+  {
+   "t": 17.22,
+   "d": 0.51,
+   "w": "poucos.",
+   "casada": true
+  },
+  {
+   "t": 18.06,
+   "d": 0.14,
+   "w": "Na",
+   "casada": true
+  },
+  {
+   "t": 18.2,
+   "d": 0.57,
+   "w": "criança,",
+   "casada": true
+  },
+  {
+   "t": 18.88,
+   "d": 0.36,
+   "w": "costuma",
+   "casada": true
+  },
+  {
+   "t": 19.24,
+   "d": 0.24,
+   "w": "ser",
+   "casada": true
+  },
+  {
+   "t": 19.48,
+   "d": 0.32,
+   "w": "mais",
+   "casada": true
+  },
+  {
+   "t": 19.8,
+   "d": 0.53,
+   "w": "rápido.",
+   "casada": true
+  },
+  {
+   "t": 20.74,
+   "d": 0.26,
+   "w": "Não",
+   "casada": true
+  },
+  {
+   "t": 21.0,
+   "d": 0.5,
+   "w": "esfregue",
+   "casada": true
+  },
+  {
+   "t": 21.5,
+   "d": 0.1,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 21.65,
+   "d": 0.32,
+   "w": "pele:",
+   "casada": true
+  },
+  {
+   "t": 22.25,
+   "d": 0.25,
+   "w": "água",
+   "casada": true
+  },
+  {
+   "t": 22.5,
+   "d": 0.48,
+   "w": "morna",
+   "casada": true
+  },
+  {
+   "t": 22.98,
+   "d": 0.24,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 23.22,
+   "d": 0.75,
+   "w": "hidratante.",
+   "casada": true
+  },
+  {
+   "t": 24.44,
+   "d": 0.26,
+   "w": "Dor",
+   "casada": true
+  },
+  {
+   "t": 24.7,
+   "d": 0.1,
+   "w": "que",
+   "casada": true
+  },
+  {
+   "t": 24.8,
+   "d": 0.72,
+   "w": "aumenta,",
+   "casada": true
+  },
+  {
+   "t": 25.52,
+   "d": 0.5,
+   "w": "inchaço",
+   "casada": true
+  },
+  {
+   "t": 26.02,
+   "d": 0.44,
+   "w": "forte",
+   "casada": true
+  },
+  {
+   "t": 26.46,
+   "d": 0.26,
+   "w": "ou",
+   "casada": true
+  },
+  {
+   "t": 26.72,
+   "d": 0.4,
+   "w": "perna",
+   "casada": true
+  },
+  {
+   "t": 27.12,
+   "d": 0.6,
+   "w": "vermelha",
+   "casada": true
+  },
+  {
+   "t": 27.72,
+   "d": 0.0,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 27.75,
+   "d": 0.39,
+   "w": "quente:",
+   "casada": true
+  },
+  {
+   "t": 28.48,
+   "d": 0.42,
+   "w": "procure",
+   "casada": true
+  },
+  {
+   "t": 28.9,
+   "d": 0.57,
+   "w": "atendimento",
+   "casada": true
+  },
+  {
+   "t": 29.5,
+   "d": 0.18,
+   "w": "no",
+   "casada": true
+  },
+  {
+   "t": 29.68,
+   "d": 0.38,
+   "w": "mesmo",
+   "casada": true
+  },
+  {
+   "t": 30.06,
+   "d": 0.47,
+   "w": "dia.",
+   "casada": true
+  },
+  {
+   "t": 30.96,
+   "d": 0.32,
+   "w": "Manda",
+   "casada": true
+  },
+  {
+   "t": 31.28,
+   "d": 0.16,
+   "w": "pra",
+   "casada": true
+  },
+  {
+   "t": 31.44,
+   "d": 0.18,
+   "w": "quem",
+   "casada": true
+  },
+  {
+   "t": 31.62,
+   "d": 0.2,
+   "w": "está",
+   "casada": true
+  },
+  {
+   "t": 31.82,
+   "d": 0.5,
+   "w": "contando",
+   "casada": true
+  },
+  {
+   "t": 32.32,
+   "d": 0.16,
+   "w": "os",
+   "casada": true
+  },
+  {
+   "t": 32.48,
+   "d": 0.28,
+   "w": "dias",
+   "casada": true
+  },
+  {
+   "t": 32.76,
+   "d": 0.22,
+   "w": "para",
+   "casada": true
+  },
+  {
+   "t": 32.98,
+   "d": 0.24,
+   "w": "tirar",
+   "casada": true
+  },
+  {
+   "t": 33.22,
+   "d": 0.16,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 33.38,
+   "d": 0.37,
+   "w": "gesso.",
+   "casada": true
+  }
+ ],
+ "amostras": 1620416,
+ "pcm_sha256": "df76706ca138fb6134f7830215f0862e6ce930059182cf63adcb7806e5224378"
+}
