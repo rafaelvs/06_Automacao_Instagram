@@ -1,0 +1,537 @@
+{
+ "versao": 2,
+ "chave": "7889a806e6e67ee8ec12b107",
+ "engine": "gemini",
+ "voz": "Sadaltager",
+ "modelo": "gemini-2.5-flash-tts",
+ "prompt": "Narre em português do Brasil, como um médico ortopedista explicando com calma e clareza para pais num vídeo curto de redes sociais: tom acolhedor, natural, ritmo levemente animado, sem exagero.",
+ "ritmo": "+10%",
+ "taxa": 1.05,
+ "gerado_em": "2026-12-21T23:53:23+00:00",
+ "texto": "Dois no pula-pula: um grande e um pequeno. Agora, em câmera lenta.\nO grande cai, e a lona afunda.\nO pequeno chega bem na hora em que ela volta.\nEle é jogado para cima com uma força que não é dele, e cai torto.\nPor isso, o menor é quem mais se machuca.\nUm de cada vez é a regra. E, antes dos seis anos, a Academia Americana de Pediatria diz para nunca pular.\nManda pra quem vai alugar um para a festa.",
+ "duracao": 30.208,
+ "alinhamento": {
+  "modelo_whisper": "small",
+  "fracao": 1.0,
+  "buraco": 0,
+  "inseridas": [],
+  "omitidas": [],
+  "trocadas": [],
+  "inseridas_pontas": [],
+  "tomada_aceita": 0,
+  "tomadas": [
+   {
+    "tomada": 0,
+    "dur": 30.21,
+    "problemas": [],
+    "fracao": 1.0,
+    "buraco": 0,
+    "inseridas": [],
+    "omitidas": [],
+    "trocadas": []
+   }
+  ]
+ },
+ "palavras": [
+  {
+   "t": 0.23,
+   "d": 0.51,
+   "w": "Dois",
+   "casada": true
+  },
+  {
+   "t": 0.74,
+   "d": 0.12,
+   "w": "no",
+   "casada": true
+  },
+  {
+   "t": 0.86,
+   "d": 0.71,
+   "w": "pula-pula:",
+   "casada": true
+  },
+  {
+   "t": 1.86,
+   "d": 0.14,
+   "w": "um",
+   "casada": true
+  },
+  {
+   "t": 2.0,
+   "d": 0.58,
+   "w": "grande",
+   "casada": true
+  },
+  {
+   "t": 2.73,
+   "d": 0.11,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 2.84,
+   "d": 0.13,
+   "w": "um",
+   "casada": true
+  },
+  {
+   "t": 3.01,
+   "d": 0.49,
+   "w": "pequeno.",
+   "casada": true
+  },
+  {
+   "t": 3.87,
+   "d": 0.44,
+   "w": "Agora,",
+   "casada": true
+  },
+  {
+   "t": 4.44,
+   "d": 0.15,
+   "w": "em",
+   "casada": true
+  },
+  {
+   "t": 4.73,
+   "d": 0.29,
+   "w": "câmera",
+   "casada": true
+  },
+  {
+   "t": 5.02,
+   "d": 0.61,
+   "w": "lenta.",
+   "casada": true
+  },
+  {
+   "t": 6.22,
+   "d": 0.08,
+   "w": "O",
+   "casada": true
+  },
+  {
+   "t": 6.3,
+   "d": 0.42,
+   "w": "grande",
+   "casada": true
+  },
+  {
+   "t": 6.72,
+   "d": 0.5,
+   "w": "cai,",
+   "casada": true
+  },
+  {
+   "t": 7.47,
+   "d": 0.11,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 7.58,
+   "d": 0.068,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 7.648,
+   "d": 0.272,
+   "w": "lona",
+   "casada": true
+  },
+  {
+   "t": 7.92,
+   "d": 0.85,
+   "w": "afunda.",
+   "casada": true
+  },
+  {
+   "t": 9.22,
+   "d": 0.1,
+   "w": "O",
+   "casada": true
+  },
+  {
+   "t": 9.36,
+   "d": 0.4,
+   "w": "pequeno",
+   "casada": true
+  },
+  {
+   "t": 9.76,
+   "d": 0.32,
+   "w": "chega",
+   "casada": true
+  },
+  {
+   "t": 10.08,
+   "d": 0.5,
+   "w": "bem",
+   "casada": true
+  },
+  {
+   "t": 10.58,
+   "d": 0.2,
+   "w": "na",
+   "casada": true
+  },
+  {
+   "t": 10.78,
+   "d": 0.22,
+   "w": "hora",
+   "casada": true
+  },
+  {
+   "t": 11.0,
+   "d": 0.13,
+   "w": "em",
+   "casada": true
+  },
+  {
+   "t": 11.15,
+   "d": 0.07,
+   "w": "que",
+   "casada": true
+  },
+  {
+   "t": 11.22,
+   "d": 0.14,
+   "w": "ela",
+   "casada": true
+  },
+  {
+   "t": 11.36,
+   "d": 0.58,
+   "w": "volta.",
+   "casada": true
+  },
+  {
+   "t": 12.37,
+   "d": 0.15,
+   "w": "Ele",
+   "casada": true
+  },
+  {
+   "t": 12.52,
+   "d": 0.1,
+   "w": "é",
+   "casada": true
+  },
+  {
+   "t": 12.62,
+   "d": 0.58,
+   "w": "jogado",
+   "casada": true
+  },
+  {
+   "t": 13.2,
+   "d": 0.2,
+   "w": "para",
+   "casada": true
+  },
+  {
+   "t": 13.4,
+   "d": 0.32,
+   "w": "cima",
+   "casada": true
+  },
+  {
+   "t": 13.72,
+   "d": 0.22,
+   "w": "com",
+   "casada": true
+  },
+  {
+   "t": 13.94,
+   "d": 0.18,
+   "w": "uma",
+   "casada": true
+  },
+  {
+   "t": 14.12,
+   "d": 0.28,
+   "w": "força",
+   "casada": true
+  },
+  {
+   "t": 14.4,
+   "d": 0.22,
+   "w": "que",
+   "casada": true
+  },
+  {
+   "t": 14.62,
+   "d": 0.26,
+   "w": "não",
+   "casada": true
+  },
+  {
+   "t": 14.88,
+   "d": 0.18,
+   "w": "é",
+   "casada": true
+  },
+  {
+   "t": 15.06,
+   "d": 0.38,
+   "w": "dele,",
+   "casada": true
+  },
+  {
+   "t": 15.67,
+   "d": 0.11,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 15.82,
+   "d": 0.18,
+   "w": "cai",
+   "casada": true
+  },
+  {
+   "t": 16.13,
+   "d": 0.4,
+   "w": "torto.",
+   "casada": true
+  },
+  {
+   "t": 17.06,
+   "d": 0.14,
+   "w": "Por",
+   "casada": true
+  },
+  {
+   "t": 17.2,
+   "d": 0.33,
+   "w": "isso,",
+   "casada": true
+  },
+  {
+   "t": 17.78,
+   "d": 0.12,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 17.9,
+   "d": 0.32,
+   "w": "menor",
+   "casada": true
+  },
+  {
+   "t": 18.22,
+   "d": 0.3,
+   "w": "é",
+   "casada": true
+  },
+  {
+   "t": 18.57,
+   "d": 0.11,
+   "w": "quem",
+   "casada": true
+  },
+  {
+   "t": 18.68,
+   "d": 0.4,
+   "w": "mais",
+   "casada": true
+  },
+  {
+   "t": 19.08,
+   "d": 0.16,
+   "w": "se",
+   "casada": true
+  },
+  {
+   "t": 19.24,
+   "d": 0.54,
+   "w": "machuca.",
+   "casada": true
+  },
+  {
+   "t": 20.41,
+   "d": 0.19,
+   "w": "Um",
+   "casada": true
+  },
+  {
+   "t": 20.6,
+   "d": 0.16,
+   "w": "de",
+   "casada": true
+  },
+  {
+   "t": 20.76,
+   "d": 0.26,
+   "w": "cada",
+   "casada": true
+  },
+  {
+   "t": 21.02,
+   "d": 0.36,
+   "w": "vez",
+   "casada": true
+  },
+  {
+   "t": 21.38,
+   "d": 0.34,
+   "w": "é",
+   "casada": true
+  },
+  {
+   "t": 21.72,
+   "d": 0.1,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 21.82,
+   "d": 0.43,
+   "w": "regra.",
+   "casada": true
+  },
+  {
+   "t": 22.66,
+   "d": 0.18,
+   "w": "E,",
+   "casada": true
+  },
+  {
+   "t": 22.84,
+   "d": 0.26,
+   "w": "antes",
+   "casada": true
+  },
+  {
+   "t": 23.1,
+   "d": 0.18,
+   "w": "dos",
+   "casada": true
+  },
+  {
+   "t": 23.28,
+   "d": 0.24,
+   "w": "seis",
+   "casada": true
+  },
+  {
+   "t": 23.52,
+   "d": 0.48,
+   "w": "anos,",
+   "casada": true
+  },
+  {
+   "t": 24.18,
+   "d": 0.1,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 24.28,
+   "d": 0.46,
+   "w": "Academia",
+   "casada": true
+  },
+  {
+   "t": 24.74,
+   "d": 0.66,
+   "w": "Americana",
+   "casada": true
+  },
+  {
+   "t": 25.4,
+   "d": 0.18,
+   "w": "de",
+   "casada": true
+  },
+  {
+   "t": 25.58,
+   "d": 0.69,
+   "w": "Pediatria",
+   "casada": true
+  },
+  {
+   "t": 26.46,
+   "d": 0.18,
+   "w": "diz",
+   "casada": true
+  },
+  {
+   "t": 26.64,
+   "d": 0.22,
+   "w": "para",
+   "casada": true
+  },
+  {
+   "t": 26.86,
+   "d": 0.36,
+   "w": "nunca",
+   "casada": true
+  },
+  {
+   "t": 27.22,
+   "d": 0.6,
+   "w": "pular.",
+   "casada": true
+  },
+  {
+   "t": 28.23,
+   "d": 0.29,
+   "w": "Manda",
+   "casada": true
+  },
+  {
+   "t": 28.52,
+   "d": 0.16,
+   "w": "pra",
+   "casada": true
+  },
+  {
+   "t": 28.68,
+   "d": 0.2,
+   "w": "quem",
+   "casada": true
+  },
+  {
+   "t": 28.88,
+   "d": 0.18,
+   "w": "vai",
+   "casada": true
+  },
+  {
+   "t": 29.06,
+   "d": 0.42,
+   "w": "alugar",
+   "casada": true
+  },
+  {
+   "t": 29.48,
+   "d": 0.12,
+   "w": "um",
+   "casada": true
+  },
+  {
+   "t": 29.6,
+   "d": 0.112,
+   "w": "para",
+   "casada": true
+  },
+  {
+   "t": 29.712,
+   "d": 0.028,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 29.74,
+   "d": 0.46,
+   "w": "festa.",
+   "casada": true
+  }
+ ],
+ "amostras": 1449968,
+ "pcm_sha256": "51eaeb7f8bf87c42f283a236aa4f581ba63380289e8266a27f35ee8ddc9a329e"
+}
