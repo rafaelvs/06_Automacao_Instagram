@@ -1219,6 +1219,64 @@
      "hash_roteiro": "sha256:17301182b71ff91cf206c7f0a2d7e67e78e5d4fcafe0bf48092eafafaed0e34b"
     }
    ]
+  },
+  {
+   "lote": "LOTE-FIM-DE-ANO-11-ROTEIROS-2026-12-16",
+   "nome": "Lote de fim de ano: 11 roteiros (Como funciona, Chama o VAR, Câmera lenta), 23/12/2026 a 03/01/2027",
+   "escopo": [
+    "instagram-reels"
+   ],
+   "status": "aprovado",
+   "aprovado_por": "Dr. Rafael Vargas (CRM-SP 226103, RQE 137901)",
+   "data": "2026-12-16",
+   "evidencia": "Chat Instagram, 16/12/2026: depois de receber Instagram_3_decisoes_16-12-2026.pdf (roteiros_lote_fim_de_ano_2026/lote.py, 11 roteiros com gancho e fala), o Rafael respondeu: 'Seguinte, 1 ok, 2 ok, 3 ok' (1 = os 11 roteiros). Lista única p1797458428319. Em 21/12 respondeu 'Ok' para produzir e colocar no robô. A fala e o gancho de cada episódio conferem literalmente com lote.py.",
+   "observacoes": "Cenas, rótulos de tela e legendas escritos depois do OK, conferidos quadro a quadro pelo chat Instagram e pelos portões CFM/legenda; legendas com acréscimos sinalizados ao Dr. em 21/12 (revisão passiva antes da data). Capa ajustada (frame 0 descido 280 px) nos 11, aprovada em 16/12 e testada em 20/12.",
+   "episodios": [
+    {
+     "id": "cf_mancando_resfriado",
+     "hash_roteiro": "sha256:7813f26f2c76d8e5c9b53ca0ba421219dd77e881dbf21f3d15ef86fa90ad7f6a"
+    },
+    {
+     "id": "cf_torcicolo_bebe",
+     "hash_roteiro": "sha256:c928518d4b0eca9d801d79e9c939ee9a347dc7626cf20871cbccf12f0b681289"
+    },
+    {
+     "id": "cf_var_gesso_ferias",
+     "hash_roteiro": "sha256:436cafd04a3a9c1454e535ba414bee2ec1bc83a795593d1ede26755d3979911a"
+    },
+    {
+     "id": "cf_fio_fino_peso",
+     "hash_roteiro": "sha256:197b469692d77cab9af60c66d9f042fb8a5832e95b36b8a9e80c1a4b5e663f57"
+    },
+    {
+     "id": "cf_osso_nuvem",
+     "hash_roteiro": "sha256:8062d8ca565eb31283261dc51e3c3abdf6a8c328b291cf544da3b0f9eb839f12"
+    },
+    {
+     "id": "cf_cameralenta_pula_pula",
+     "hash_roteiro": "sha256:3aa6a7378d22c5124a43364bea8d98743e2334dc595fe16b90484f5b6e948b75"
+    },
+    {
+     "id": "cf_cisto_joelho",
+     "hash_roteiro": "sha256:e4f1c3fb61d27e3e5d9573813fe5ca2a1e0bb1cb5ca4efdb34a5f5554e6bf698"
+    },
+    {
+     "id": "cf_var_sentar_w",
+     "hash_roteiro": "sha256:f0d1d4d08b6385d654a61f633c9da78dd3bae10e512c3a521534372514532336"
+    },
+    {
+     "id": "cf_coxa_cresce_mais",
+     "hash_roteiro": "sha256:e67cbe689fae06cd962eb399945d35cb49390f50a433aa580ae8b5c0e069c13f"
+    },
+    {
+     "id": "cf_cameralenta_escorregador",
+     "hash_roteiro": "sha256:7a5a069a53b1ebed40edd504d3ed2660fdc58f019e3a1179c8c664b0be489430"
+    },
+    {
+     "id": "cf_tirou_gesso",
+     "hash_roteiro": "sha256:bf10f9e45ba0fbbcf66bd822c412e150356d786c602df67af6b9aad869fadc10"
+    }
+   ]
   }
  ]
 }
