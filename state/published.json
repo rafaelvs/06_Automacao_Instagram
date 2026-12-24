@@ -2809,11 +2809,21 @@
       "rotulo_ia": true,
       "capa": "ajustada",
       "formato": "como_funciona"
+    },
+    {
+      "id": "cf_cameralenta_escorregador",
+      "kind": "reel",
+      "media_id": "18116558435624297",
+      "at": "2026-12-24T20:30:25.141761+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "capa": "ajustada",
+      "formato": "camera_lenta"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-23",
+  "last_reel_date": "2026-12-24",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
