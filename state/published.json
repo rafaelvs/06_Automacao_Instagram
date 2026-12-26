@@ -2829,11 +2829,21 @@
       "rotulo_ia": true,
       "capa": "ajustada",
       "formato": "como_funciona"
+    },
+    {
+      "id": "cf_var_gesso_ferias",
+      "kind": "reel",
+      "media_id": "17960978169293367",
+      "at": "2026-12-26T19:41:40.840304+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "capa": "ajustada",
+      "formato": "chama_o_var"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-25",
+  "last_reel_date": "2026-12-26",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
