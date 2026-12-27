@@ -1,7 +1,7 @@
 {
  "id": "cf_qualdosdois_perna_o",
  "hash_episodio": "sha256:8efcbf0773004e088446790fbecbcc1e8669936e90b7c25417057a7383debeb5",
- "hash_motor": "sha256:e5a1843d0cb5d564a929f83d9ceb3fb8a9ed9286a833edf540de4e6dcccb34f6",
+ "hash_motor": "sha256:5fa315abbb7848b3e6bdb7a9910922581e6a3cbfb62966226ae369b84052070f",
  "modulos": [
   "alinhar",
   "base",
@@ -19,6 +19,7 @@
   "1",
   "1 ANO E MEIO",
   "2",
+  "@rafaelvargasmd",
   "A",
   "A?",
   "ANDANDO",
@@ -36,7 +37,7 @@
   "COSTUMA",
   "COSTUMA SER FASE",
   "CRIANÇAS,",
-  "CRM-SP 226103 · RQE 137901 · @rafaelvargasmd",
+  "CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901",
   "CURVA",
   "CURVA.",
   "Conteúdo educativo · não substitui avaliação médica · voz digital (IA)",
@@ -47,8 +48,8 @@
   "DOIS",
   "DOS",
   "DUAS",
-  "Dr. Rafael Vargas · Médico ortopedista",
-  "Dr. Rafael Vargas · Médico · CRM-SP 226103 · RQE 137901",
+  "Dr. Rafael Vargas · Médico",
+  "Dr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901",
   "DÚVIDA,",
   "E",
   "ENDIREITA",
@@ -81,5 +82,5 @@
   "É"
  ],
  "dur": 29.2,
- "renderizado_em": "2026-11-29T04:10:16+00:00"
+ "renderizado_em": "2026-12-27T10:24:00+00:00"
 }
