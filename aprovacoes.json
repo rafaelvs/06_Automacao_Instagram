@@ -1277,6 +1277,24 @@
      "hash_roteiro": "sha256:bf10f9e45ba0fbbcf66bd822c412e150356d786c602df67af6b9aad869fadc10"
     }
    ]
+  },
+  {
+   "lote": "FRENTE-NOVA-LAUDO-COLUNA-2026-12-27",
+   "nome": "Frente nova: 1 reel, laudo de coluna (Como funciona)",
+   "escopo": [
+    "instagram-reels"
+   ],
+   "status": "aprovado",
+   "aprovado_por": "Dr. Rafael Vargas (CRM-SP 226103, RQE 137901)",
+   "data": "2026-12-27",
+   "evidencia": "Chat Instagram: em 16/12/2026 o Rafael aprovou o texto e o desenho ('1 ok, 2 ok, 3 ok'). Em 27/12/2026 recebeu o vídeo pronto (laudo_de_coluna_para_aprovar.mp4) e, à pergunta '1. Vídeo do laudo de coluna: posso colocar na fila?', respondeu '1. Beleza'.",
+   "observacoes": "Vídeo renderizado com a voz F (render-animado na branch laudo-coluna). Capa = quadro 0 descido 280 px, padrão aprovado em 16/12.",
+   "episodios": [
+    {
+     "id": "cf_laudo_coluna",
+     "hash_roteiro": "sha256:ca3d73158eb634a2a5696d52476898db7cd46816b8015f47cc47d986ac7775d5"
+    }
+   ]
   }
  ]
 }

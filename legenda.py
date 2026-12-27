@@ -122,6 +122,9 @@ CTAS[("post", "pe_torto")] = CTAS[("post", "pediatria")]
 ASSINATURA = "Dr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901"
 
 # CTA específica por peça (os reels-caso já pediam envio com contexto; UMA cta, com o contexto).
+# Tema fora das famílias: a sociedade certa por peça (laudo de coluna não é assunto da ASAMI).
+MENCAO_POR_ID = {"cf_laudo_coluna": MENCOES["regenerativa"]}   # @sbotnacional
+
 CTA_POR_ID = {
     "caso_transporte_tibia": "Envia para quem precisa entender como o transporte ósseo funciona.",
     "caso_osteomielite_0cm": "Envia para quem convive há anos com uma sequela e acha que não tem mais jeito.",
@@ -267,7 +270,7 @@ def normalizar(caption, formato, item_id="", fam=None, motif_family=None):
         elif novo not in texto:                        # nem o velho nem o novo: o texto-base mudou
             raise ValueError(f"{item_id}: trecho da PRIMEIRA_LINHA não encontrado: {velho[:60]!r}")
     cta = CTA_POR_ID.get(item_id) or _escolha(CTAS[(formato, fam)], item_id)
-    mencao = MENCOES[fam]
+    mencao = MENCAO_POR_ID.get(item_id) or MENCOES[fam]
     if not tail["sig"]:
         tail["sig"] = [ASSINATURA]
     if not tail["disc"]:

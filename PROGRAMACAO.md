@@ -1,6 +1,6 @@
 # PROGRAMAÇÃO — o que vai ao ar e quando
 
-Regenerado em 21/12/2026 por `_gen_programacao.py`. **Datas são projeção da fila FIFO** a partir do último publicado — job vermelho, alarme de curtidas ou mudança na fila desloca tudo; a fonte de verdade é a fila.
+Regenerado em 27/12/2026 por `_gen_programacao.py`. **Datas são projeção da fila FIFO** a partir do último publicado — job vermelho, alarme de curtidas ou mudança na fila desloca tudo; a fonte de verdade é a fila.
 
 **Como revisar/suspender (regra de 30/08):** os itens ficam dias na fila antes de publicar — confira por aqui; para suspender ou editar, avise o chat da auditoria (ou remova a entrada do JSON, com lock `motor-instagram`). Piloto ativo só para formato/estratégia NOVA ou mudança de voz.
 
@@ -17,17 +17,14 @@ Regenerado em 21/12/2026 por `_gen_programacao.py`. **Datas são projeção da f
 |---|---|---|---|
 | **QUAL DOS DOIS?** (`qual_dos_dois`) | 1 | 15/12/2026 | sáb 02/01 |
 | **MITO NA PROVA** (`mito_na_prova`) | 1 | 19/12/2026 | qui 31/12 |
-| **CÂMERA LENTA** (`camera_lenta`) | 2 | 08/12/2026 | ter 22/12, qui 24/12 |
-| **CHAMA O VAR** (`chama_o_var`) | 2 | 12/12/2026 | sáb 26/12, ter 29/12 |
+| **CÂMERA LENTA** (`camera_lenta`) | 0 | 24/12/2026 | — (sem peça pronta) |
+| **CHAMA O VAR** (`chama_o_var`) | 1 | 26/12/2026 | ter 29/12 |
+
+**Vagas de formato novo SEM peça pronta (sem reel nesses dias) até 10/01: 3** — ter 05/01, qui 07/01, sáb 09/01. Cada peça pronta de formato novo anexada à fila ocupa a próxima vaga.
+
 
 | Data | Formato | Peça | Série | Vídeo |
 |---|---|---|---|---|
-| ter 22/12 | **CÂMERA LENTA** | `cf_cameralenta_pula_pula`  | Câmera lenta | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_cameralenta_pula_pula.mp4) |
-| qua 23/12 | **COMO FUNCIONA** | `cf_mancando_resfriado`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_mancando_resfriado.mp4) |
-| qui 24/12 | **CÂMERA LENTA** | `cf_cameralenta_escorregador`  | Câmera lenta | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_cameralenta_escorregador.mp4) |
-| sex 25/12 | **COMO FUNCIONA** | `cf_torcicolo_bebe`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_torcicolo_bebe.mp4) |
-| sáb 26/12 | **CHAMA O VAR** | `cf_var_gesso_ferias`  | Chama o VAR | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_var_gesso_ferias.mp4) |
-| dom 27/12 | **COMO FUNCIONA** | `cf_fio_fino_peso`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_fio_fino_peso.mp4) |
 | seg 28/12 | **COMO FUNCIONA** | `cf_osso_nuvem`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_osso_nuvem.mp4) |
 | ter 29/12 | **CHAMA O VAR** | `cf_var_sentar_w`  | Chama o VAR | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_var_sentar_w.mp4) |
 | qua 30/12 | **COMO FUNCIONA** | `cf_cisto_joelho`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_cisto_joelho.mp4) |
@@ -35,8 +32,9 @@ Regenerado em 21/12/2026 por `_gen_programacao.py`. **Datas são projeção da f
 | sex 01/01 | **COMO FUNCIONA** | `cf_coxa_cresce_mais`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_coxa_cresce_mais.mp4) |
 | sáb 02/01 | **QUAL DOS DOIS?** | `cf_qualdosdois_perna_o`  | Qual dos dois | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_qualdosdois_perna_o.mp4) |
 | dom 03/01 | **COMO FUNCIONA** | `cf_tirou_gesso`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_tirou_gesso.mp4) |
+| seg 04/01 | **COMO FUNCIONA** | `cf_laudo_coluna`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_laudo_coluna.mp4) |
 
-*Parados na fila (all-in no formato novo, 24/10 — nada apagado, religar em regra_reels.py): 0 conversa(s) e 26 lâmina(s).*
+*Parados na fila (all-in no formato novo, 24/10 — nada apagado, religar em regra_reels.py): 0 conversa(s) e 25 lâmina(s).*
 
 ## Posts de feed (ter · qui · sáb 15h · dom 11h)
 
@@ -54,6 +52,6 @@ Regenerado em 21/12/2026 por `_gen_programacao.py`. **Datas são projeção da f
 
 **Aguardando aprovação do Rafael** (fora da conta: não saem e não travam as aprovadas):
 
-- `stn_torta_ou_curta` (reel `cf_eixo_perna`): pendente — sem lote de aprovação. Render: em dia. Se aprovada hoje (com o render do CI): ter 22/12.
+- `stn_torta_ou_curta` (reel `cf_eixo_perna`): pendente — sem lote de aprovação. Render: em dia. Se aprovada hoje (com o render do CI): ter 29/12.
 
-*Sequências de stories antigas: SUSPENSAS — all-in no formato novo (24/10); 35 parada(s) na fila (os temas voltam como stories da geração nova).*
+*Sequências de stories antigas: SUSPENSAS — all-in no formato novo (24/10); 34 parada(s) na fila (os temas voltam como stories da geração nova).*

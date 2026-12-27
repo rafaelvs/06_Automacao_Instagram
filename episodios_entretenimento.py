@@ -4058,7 +4058,7 @@ EPISODIOS_ENTRETENIMENTO = [
             "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
         ),
     },
-    # frente nova (texto e desenho aprovados em 16/12/2026; o vídeo ainda depende do OK do Dr.)
+    # frente nova (texto e desenho aprovados em 16/12/2026; vídeo aprovado em 27/12/2026)
     {
         "id": "cf_laudo_coluna",
         "formato": "como_funciona",
