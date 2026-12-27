@@ -2869,11 +2869,21 @@
       "kind": "story",
       "media_id": "18115807916104956",
       "at": "2026-12-27T10:45:35.266039+00:00"
+    },
+    {
+      "id": "cf_fio_fino_peso",
+      "kind": "reel",
+      "media_id": "17917418916578383",
+      "at": "2026-12-27T18:42:34.133375+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "capa": "ajustada",
+      "formato": "como_funciona"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-26",
+  "last_reel_date": "2026-12-27",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
