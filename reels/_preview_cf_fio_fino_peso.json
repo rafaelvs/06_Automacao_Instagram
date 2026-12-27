@@ -1,7 +1,7 @@
 {
  "id": "cf_fio_fino_peso",
  "hash_episodio": "sha256:197b469692d77cab9af60c66d9f042fb8a5832e95b36b8a9e80c1a4b5e663f57",
- "hash_motor": "sha256:da7f695658fae820b711395f63cb0bc180d0b1f518012a954313b5efb7df44bf",
+ "hash_motor": "sha256:7f1d829cd8abced280f5ada68481bcfe33f297d822d6c642ff34ab765149001c",
  "modulos": [
   "alinhar",
   "base",
@@ -15,6 +15,7 @@
   "voz"
  ],
  "textos_tela": [
+  "@rafaelvargasmd",
   "A",
   "A CADA PASSO",
   "AINDA",
@@ -29,7 +30,7 @@
   "COMO",
   "COMO FUNCIONA",
   "CORPO?",
-  "CRM-SP 226103 · RQE 137901 · @rafaelvargasmd",
+  "CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901",
   "CRUZADOS",
   "Conteúdo educativo · não substitui avaliação médica · voz digital (IA)",
   "DA",
@@ -38,8 +39,8 @@
   "DEPENDE",
   "DEPENDE DO PLANO DE CADA CASO",
   "DO",
-  "Dr. Rafael Vargas · Médico ortopedista",
-  "Dr. Rafael Vargas · Médico · CRM-SP 226103 · RQE 137901",
+  "Dr. Rafael Vargas · Médico",
+  "Dr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901",
   "E",
   "ELE",
   "ELES",
@@ -105,5 +106,5 @@
   "É"
  ],
  "dur": 32.73,
- "renderizado_em": "2026-12-21T23:54:37+00:00"
+ "renderizado_em": "2026-12-27T10:23:33+00:00"
 }
