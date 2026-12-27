@@ -1,7 +1,7 @@
 {
  "id": "cf_osso_nuvem",
  "hash_episodio": "sha256:8062d8ca565eb31283261dc51e3c3abdf6a8c328b291cf544da3b0f9eb839f12",
- "hash_motor": "sha256:77e1f0446dc7a6293dd8ffd411bcdd8b592a37788c0039fac517ce1970137af4",
+ "hash_motor": "sha256:7eacca3de9d5b5ae60c97fbbb4f7828d5f28a4088157bc2ac01878689bbe0e6c",
  "modulos": [
   "alinhar",
   "base",
@@ -16,6 +16,7 @@
  ],
  "textos_tela": [
   "?",
+  "@rafaelvargasmd",
   "A",
   "A HORA DE TIRAR O APARELHO",
   "AJUDA",
@@ -33,7 +34,7 @@
   "COM AS SEMANAS",
   "COMEÇO",
   "COMO FUNCIONA",
-  "CRM-SP 226103 · RQE 137901 · @rafaelvargasmd",
+  "CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901",
   "Conteúdo educativo · não substitui avaliação médica · voz digital (IA)",
   "CÁLCIO",
   "CÁLCIO CHEGANDO",
@@ -42,8 +43,8 @@
   "DECIDIR",
   "DENSA,",
   "DO",
-  "Dr. Rafael Vargas · Médico ortopedista",
-  "Dr. Rafael Vargas · Médico · CRM-SP 226103 · RQE 137901",
+  "Dr. Rafael Vargas · Médico",
+  "Dr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901",
   "E",
   "ELE",
   "EM",
@@ -105,5 +106,5 @@
   "ÓSSEO."
  ],
  "dur": 32.27,
- "renderizado_em": "2026-12-21T23:55:00+00:00"
+ "renderizado_em": "2026-12-27T10:23:23+00:00"
 }
