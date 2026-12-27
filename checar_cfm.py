@@ -14,7 +14,7 @@ que antes NÃO passavam por auditar(). É só AVISO: não entra nas VIOLACOES/BL
 """
 import json
 import os
-from cfm_guardrails import auditar
+from cfm_guardrails import auditar, problemas_regenerativa
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -83,6 +83,10 @@ def auditar_seo_youtube(caminho=None):
                     continue
                 alvo = violacoes if sev == "VIOLACAO" else revisar
                 alvo.append((f"seo_yt:{campo}", _id, sev, regra, det))
+        # a entrada inteira (27/12/2026): a Regenerativa pode ir ao YouTube, desde que na forma do CFM
+        inteiro = "\n".join(str(ent.get(c) or "") for c in ("title", "title_alt", "description", "tags"))
+        violacoes += [("seo_yt:regenerativa", _id, "VIOLACAO", "regenerativa", x) for x in problemas_regenerativa(
+            inteiro, f"{ent.get('title', '')}\n{ent.get('title_alt', '')}")]
         # tags juntas: contexto 'mensagem' (não exige assinatura)
         tags = ent.get("tags")
         if isinstance(tags, list) and tags:
@@ -138,7 +142,9 @@ def main(seo_advisory_inline=True):
         from episodios_pe_no_chao import EPISODES
         for ep in EPISODES:
             registra("episodio:legenda", ep["id"], auditar(ep.get("caption", ""), "publico"))
-            registra("episodio:cenas", ep["id"], auditar(texto_cenas(ep), "mensagem"))
+            registra("episodio:cenas", ep["id"], auditar(texto_cenas(ep), "mensagem")
+                     + [("VIOLACAO", "regenerativa", x) for x in problemas_regenerativa(
+                         f"{ep.get('caption', '')}\n{texto_cenas(ep)}", f"{ep.get('serie', '')}\n{ep.get('title', '')}")])
         print(f"EPISODES auditados: {len(EPISODES)}")
     except Exception as e:
         print("AVISO: nao carregou EPISODES:", e)
@@ -220,7 +226,10 @@ def main(seo_advisory_inline=True):
                     # VIOLACAO (e' o que pegou qa_gesso_molhar, qa_tirar_placa e qa_cigarro_osso).
                     assina_no_texto = arq in ("reels.json", "posts.json")
                     registra(arq, it.get("id", "?"),
-                             auditar(texto, "publico", exigir_assinatura_texto=assina_no_texto))
+                             auditar(texto, "publico", exigir_assinatura_texto=assina_no_texto)
+                             + [("VIOLACAO", "regenerativa", x) for x in problemas_regenerativa(
+                                 texto, "\n".join(str(it.get(k) or "") for k in
+                                                  ("serie", "label", "theme", "titulo", "title")), it.get("familia"))])
                     n += 1
                 else:
                     sem_texto.append(f"{arq}:{it.get('id','?')}")
@@ -248,8 +257,18 @@ def main(seo_advisory_inline=True):
         print(f"::warning::checar_cfm: nao consegui ler state/published.json ({e}) — "
               f"tratando TODA violacao como viva (fail-CLOSED).")
         _pub = set()
-    historicas = [v for v in violacoes if v[1] in _pub]
-    violacoes = [v for v in violacoes if v[1] not in _pub]
+    # 27/12/2026: peça TIRADA da fila por decisão (acervo_fora_da_fila/*.json) não vai ao ar; a fonte dela fica como está
+    # (episódio legado tem hash congelado). Se o id voltar a QUALQUER fila, volta a bloquear.
+    import glob
+    _fila, _fora = set(), set()
+    for _a in ("reels.json", "posts.json", "sequences.json", "stories.json", "stories_cf.json"):
+        if os.path.exists(os.path.join(ROOT, _a)):
+            _fila |= {i.get("id") for i in json.load(open(os.path.join(ROOT, _a), encoding="utf-8")) if isinstance(i, dict)}
+    for _a in glob.glob(os.path.join(ROOT, "acervo_fora_da_fila", "*.json")):
+        _fora |= {i["id"] for i in json.load(open(_a, encoding="utf-8"))["itens"]}
+    _fora -= _fila
+    historicas = [v for v in violacoes if v[1] in _pub or v[1] in _fora]
+    violacoes = [v for v in violacoes if v[1] not in _pub and v[1] not in _fora]
 
     cobertura = (100.0 * total_auditados / total_itens) if total_itens else 0.0
     print(f"COBERTURA: {total_auditados} de {total_itens} itens de biblioteca com texto auditado "

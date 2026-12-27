@@ -1780,18 +1780,6 @@
     "theme": "Osso Novo"
   },
   {
-    "id": "s_on_nao_estetica",
-    "images": [
-      "images/s_on_nao_estetica_1.jpg",
-      "images/s_on_nao_estetica_2.jpg",
-      "images/s_on_nao_estetica_3.jpg",
-      "images/s_on_nao_estetica_4.jpg",
-      "images/s_on_nao_estetica_5.jpg"
-    ],
-    "label": "Osso Novo · O fecho da série",
-    "theme": "Osso Novo"
-  },
-  {
     "id": "s_pnc_marcos_andar",
     "images": [
       "images/s_pnc_marcos_andar_1.jpg",

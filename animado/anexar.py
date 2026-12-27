@@ -12,10 +12,10 @@ revisão do Rafael é passiva (ele olha a fila antes da data), e pôr cada peça
 a peça recém-feita sair no mesmo dia, sem janela. `--depois-de <id>` encaixa logo depois de outra
 peça pendente; `--frente` põe na frente de tudo (só com motivo).
 
-Trava só-Instagram (09/12/2026, decisão do Dr. de 08/12: regenerativa e rosto gravado só no Instagram): a entrada
+Trava só-Instagram (09/12/2026, decisão do Dr. de 08/12: rosto gravado só no Instagram; a regenerativa saiu da trava em 27/12/2026): a entrada
 COPIA `familia` e `so_instagram` do episódio (distribuicao.marcador_do_episodio, nunca valor padrão) e é recusada
 antes de tocar em disco se o portão a reprovaria (episódio novo ou legado REESCRITO sem so_instagram explícito,
-regenerativa/gravado sem true). O item é AMARRADO ao episódio de mesmo id (o portão confere vídeo, legenda, `scenes`
+gravado sem true). O item é AMARRADO ao episódio de mesmo id (o portão confere vídeo, legenda, `scenes`
 e irmão): episódio legado intacto ainda não anexado (os cv_* e o cf_qualdosdois_pino aprovados) entra sem marcador.
 """
 import argparse
@@ -34,7 +34,7 @@ sys.path.insert(0, ROOT)
 def entrada(ep, legado=None):
     """Item de reels.json do episódio. Trava só-Instagram (09/12/2026, distribuicao.py): `familia` e `so_instagram`
     são COPIADOS do episódio (nunca valor padrão) e o item passa pela regra de distribuição ANTES de tocar em
-    disco — episódio novo ou reescrito sem so_instagram explícito, ou regenerativa/gravado sem true, não entra na
+    disco — episódio novo ou reescrito sem so_instagram explícito, ou gravado sem true, não entra na
     fila. `amarrado=True`: o item é o do episódio de mesmo id (episódio legado INTACTO entra como legado)."""
     import checar_entretenimento as ce
     import distribuicao as D

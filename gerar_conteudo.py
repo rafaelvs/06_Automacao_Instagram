@@ -20,7 +20,7 @@ FD="/usr/share/fonts/truetype/liberation/"
 def F(n,s): return ImageFont.truetype(FD+n,s)
 SB="LiberationSerif-Bold.ttf"; NR="LiberationSans-Regular.ttf"; NB="LiberationSans-Bold.ttf"
 ROOT=os.path.dirname(os.path.abspath(__file__)); IMG=os.path.join(ROOT,"images")
-SIG="Dr. Rafael Vargas · Médico · CRM-SP 226103 · RQE 137901"
+SIG="Dr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901"
 def wrap(d,t,f,mw):
     out=[];cur=""
     for w in t.split():

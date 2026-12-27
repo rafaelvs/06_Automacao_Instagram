@@ -52,7 +52,7 @@ NOMES = {
     "joelho": "joelho que estala / joelho da criança",
     "fratura_crianca": "osso da criança, placa de crescimento, fratura na criança",
     "cotovelo_baba": "cotovelo de babá",
-    "nao_estetica": "o que é reconstrução (e não é estética)",
+    "nao_estetica": "o que é reconstrução",
     "consulta": "como é a consulta e o acompanhamento",
     "socorros": "primeiros socorros",
     "outros": "outros",

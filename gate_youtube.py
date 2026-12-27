@@ -14,8 +14,8 @@ Base da decisão: na data, os 34 episódios davam 0 VIOLACAO (só 4 REVISAR por 
 Bloqueios (FAIL, exit 1):
   - VIOLACAO de CFM em title / title_alt / description / tags (cfm_guardrails via checar_cfm)
   - Episódio com score SEO < 80 (mesmas regras e pesos de _lint_seo.py --strict)
-  - TRAVA SÓ-INSTAGRAM (09/12/2026; decisão do Dr. de 08/12, p1796784743445: regenerativa e rosto gravado só no
-    Instagram): peça só-do-IG em QUALQUER série que este caminho lê — os episódios de SERIES_YOUTUBE
+  - TRAVA SÓ-INSTAGRAM (09/12/2026; decisão do Dr. de 08/12, p1796784743445: rosto gravado só no
+    Instagram; a regenerativa saiu da trava em 27/12/2026): peça só-do-IG em QUALQUER série que este caminho lê — os episódios de SERIES_YOUTUBE
     (episodios_pos_op, episodios_alongamento, episodios_teste_curto), todo seo_*.json (seo_episodios,
     seo_alongamento, seo_teste_curto…) e todo irmão reels/_yt_*.json. Para cada peça olha TODA cópia de episódio de
     mesmo id (em qualquer episodios*.py), o metadado, o irmão e os itens de reels.json/posts.json de mesmo id:
@@ -59,8 +59,8 @@ def ids_das_series(series=SERIES_YOUTUBE, raiz=None):
 
 
 def checar_distribuicao(raiz=None, fontes=None, legado=None, ids_series=None, filas=None):
-    """[3/3] TRAVA SÓ-INSTAGRAM: (problemas, n_pecas). Peça presa ao Instagram (so_instagram true, familia
-    regenerativa, formato gravado, valor fora da lista fechada — em QUALQUER cópia do episódio, no metadado
+    """[3/3] TRAVA SÓ-INSTAGRAM: (problemas, n_pecas). Peça presa ao Instagram (so_instagram true, formato
+    gravado, valor fora da lista fechada — em QUALQUER cópia do episódio, no metadado
     seo_*.json, no irmão _yt_ ou no item de reels.json/posts.json de mesmo id) não vai ao YouTube; episódio NOVO ou
     legado REESCRITO sem so_instagram explícito, peça sem episódio e fonte ambígua também não (não declarar não é
     poder sair). Independe do filtro. `fontes`: {id: episódio | [cópias]}; `ids_series`: {id: módulo | [(módulo,

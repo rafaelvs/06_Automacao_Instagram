@@ -24,12 +24,12 @@ O que reprova (exit 1):
      publish.py acha o id em reels.json sem olhar `done`, então republicar um reel congelado sairia com o vídeo
      de motor velho como post NOVO. O id forçado sai de `publicados` e é cobrado como qualquer peça da fila.
   5. id repetido na fila; universo vazio (nenhum episódio) — vazio não é aprovação.
-  6. TRAVA SÓ-INSTAGRAM (09/12/2026; decisão do Dr. de 08/12, p1796784743445: regenerativa e rosto gravado só no
-     Instagram — regra única em distribuicao.py). Legado é POR LISTA (reels.json, posts.json) e episódio legado é id
+  6. TRAVA SÓ-INSTAGRAM (09/12/2026; decisão do Dr. de 08/12, p1796784743445: rosto gravado só no
+     Instagram; a regenerativa saiu da trava em 27/12/2026 — regra única em distribuicao.py). Legado é POR LISTA (reels.json, posts.json) e episódio legado é id
      E conteúdo (hash), tudo congelado em distribuicao_legado.json (sha256 fixado no código). O pulo de "lâmina
      antiga" (item sem formato e sem episódio) vale SÓ para id de legado.reels. Reprova: item novo na fila sem
      `formato`; item novo (de reels.json ou posts.json) sem `so_instagram` booleano explícito, e o episódio de onde
-     ele vem também, se for novo ou reescrito; familia regenerativa ou formato gravado sem so_instagram: true (até em
+     ele vem também, se for novo ou reescrito; formato gravado sem so_instagram: true (até em
      legado; grafia normalizada e lista fechada); item que diverge do episódio (familia/so_instagram são COPIADOS
      dele) ou que afrouxa episódio só-do-IG (qualquer cópia de mesmo id); episódio com cópia ambígua; id repetido em
      posts.json ou nas duas filas; lista legada adulterada. posts.json não tinha portão aqui: passa pela mesma regra
@@ -64,11 +64,13 @@ import regra_reels  # noqa: E402  (fonte única dos nomes dos formatos; não imp
 # conversa + COMO FUNCIONA + os 4 formatos novos (Rafael, 24-26/10/2026). Os formatos novos são "COMO FUNCIONA com
 # outra mecânica": passam pelo MESMO ramo de checagem (cena, roteiro, tela) — só a conversa tem ramo próprio.
 FORMATOS = {"conversa", "como_funciona", *regra_reels.FORMATOS_NOVOS}
-SIG = "Dr. Rafael Vargas · Médico · CRM-SP 226103 · RQE 137901"
+SIG = "Dr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901"   # linha única (27/12/2026) = animado/base.SIG
+SIG_ANTIGA = "Dr. Rafael Vargas · Médico · CRM-SP 226103 · RQE 137901"             # vídeos já publicados
 DISC = "Conteúdo educativo · não substitui avaliação médica · voz digital (IA)"
 TAIL_IA = "Narração com voz digital (IA)."
 # texto de interface que toda peça desenha (identificação CFM, selo, estado do contato)
-TELA_GENERICA = {SIG, DISC, "Dr. Rafael Vargas · Médico ortopedista", "CRM-SP 226103 · RQE 137901 · @rafaelvargasmd",
+TELA_GENERICA = {SIG, SIG_ANTIGA, DISC, "Dr. Rafael Vargas · Médico",
+                 "CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901", "@rafaelvargasmd", "Dr. Rafael Vargas · Médico ortopedista", "CRM-SP 226103 · RQE 137901 · @rafaelvargasmd",
                  "COMO FUNCIONA", "digitando…", "falando…", "online"}
 _PONT = re.compile(r"[.,:;!?—…\"“”()]")
 
@@ -200,6 +202,11 @@ def _distribuicao_do_episodio(ep, legado):
     return [f"distribuição (episódio): {x}" for x in D.problemas_marcador(ep, D.motivo_episodio_novo(ep, legado))]
 
 
+# Já publicados com a frase que NEGA estética (até 27/12/2026 a negação passava). O texto do episódio no ar não se edita
+# (hash_episodio amarra o vídeo e as stories aprovadas); a legenda se corrige no app. Lista FECHADA: peça nova não entra.
+ESTETICA_JA_NO_AR = frozenset({"cf_transporte_osseo", "cf_fixador_circular"})
+
+
 def checar_episodio(ep, legado=None, distribuicao=True):
     """`legado`: distribuicao.Legado (None = lê distribuicao_legado.json; o render chama assim e recusa episódio NOVO
     ou REESCRITO sem so_instagram antes do 1º quadro). `distribuicao=False`: só forma e CFM — o portão do publish
@@ -212,8 +219,12 @@ def checar_episodio(ep, legado=None, distribuicao=True):
     for campo in ("id", "serie", "familia", "cta", "legenda"):
         if not ep.get(campo):
             p.append(f"falta {campo}")
-    if ep.get("familia") not in ("reconstrucao", "pediatria"):
-        p.append("familia tem de ser reconstrucao|pediatria")
+    if ep.get("familia") not in ("reconstrucao", "pediatria", "regenerativa"):
+        p.append("familia tem de ser reconstrucao|pediatria|regenerativa")
+    # a peça INTEIRA (27/12/2026): regenerativa só adulto, só complemento, nunca título; peça de criança não trata disso
+    from cfm_guardrails import problemas_regenerativa
+    p += [f"CFM regenerativa: {x}" for x in problemas_regenerativa(
+        "\n".join(textos(ep)), "\n".join([str(ep.get("serie", "")), *map(str, ep.get("gancho", []))]), ep.get("familia"))]
     for campo in ("cta", "cta_legenda"):
         if campo in ep and not cta_ok(str(ep.get(campo, ""))):
             p.append(f"{campo} tem de pedir ENVIO a alguém ('Manda pra quem…'), sem contato/agenda: {ep.get(campo)!r}")
@@ -256,7 +267,7 @@ def checar_episodio(ep, legado=None, distribuicao=True):
     from cfm_guardrails import auditar
     for s in textos(ep):
         for sev, regra, det in auditar(f"{s} · {SIG}", contexto="publico"):
-            if sev == "VIOLACAO":
+            if sev == "VIOLACAO" and not (regra == "estetica_alongamento" and ep["id"] in ESTETICA_JA_NO_AR):
                 p.append(f"CFM {regra}: {det} — {s[:50]!r}")
     return p
 
@@ -707,9 +718,10 @@ def auto_teste():
          dict(fila=fila_mut(lambda it: it.__setitem__("so_instagram", "false"), k=k_nv))),
         ("só-IG: episódio NOVO sem so_instagram", "distribuição (episódio): id NOVO sem `so_instagram`",
          dict(eps=ep_nv(lambda x: x.pop("so_instagram")))),
-        ("só-IG: episódio NOVO regenerativa com so_instagram false",
-         "distribuição (episódio): familia 'regenerativa' exige so_instagram: true",
+        ("CFM: episódio NOVO de familia regenerativa que não fala do tema", "CFM regenerativa: familia 'regenerativa' sem falar",
          dict(eps=ep_nv(lambda x: x.__setitem__("familia", "regenerativa")))),
+        ("CFM: Regenerativa no gancho", "CFM regenerativa: Regenerativa no título",
+         dict(eps=ep_nv(lambda x: x.__setitem__("gancho", ["MEDICINA", "REGENERATIVA"])))),
         ("só-IG: entrada com formato gravado (rosto) sem so_instagram true",
          "distribuição (fila): formato 'gravado' exige so_instagram: true",
          dict(fila=fila_mut(lambda it: it.__setitem__("formato", "gravado"), k=k_nv))),
@@ -726,9 +738,9 @@ def auto_teste():
          dict(posts=[{k: v for k, v in post_novo.items() if k != "so_instagram"}])),
         ("só-IG: post NOVO sem formato", "t_post_novo (posts.json): id NOVO sem `formato`",
          dict(posts=[{k: v for k, v in post_novo.items() if k != "formato"}])),
-        ("só-IG: post NOVO regenerativa com so_instagram false",
-         "t_post_novo (posts.json): familia 'regenerativa' exige so_instagram: true",
-         dict(posts=[dict(post_novo, familia="regenerativa")])),
+        ("só-IG: post NOVO de rosto gravado com so_instagram false",
+         "t_post_novo (posts.json): formato 'gravado' exige so_instagram: true",
+         dict(posts=[dict(post_novo, formato="gravado", familia="regenerativa")])),
         ("só-IG: post LEGADO virado gravado sem so_instagram true", "(posts.json): formato 'gravado' exige",
          dict(posts=[dict(posts_reais[0], formato="gravado")])),
         ("só-IG: post NOVO cujo episódio de OUTRA série é NOVO e sem so_instagram",
@@ -776,7 +788,7 @@ def auto_teste():
         ("só-IG: episódio com cópias AMBÍGUAS (mesmo id, conteúdo diferente)", "t_amb: distribuição: fonte AMBÍGUA",
          dict(fontes={"t_amb": [{"id": "t_amb", "v": 1}, {"id": "t_amb", "v": 2}]})),
         ("só-IG: familia 'Regenerativa ' (caixa e espaço trocados) com so_instagram false",
-         "familia 'Regenerativa ' exige so_instagram: true",
+         "familia 'Regenerativa ' fora da lista fechada",
          dict(posts=[dict(post_novo, familia="Regenerativa ")])),
         ("só-IG: formato 'rosto_gravado' (fora da lista) com so_instagram false",
          "formato 'rosto_gravado' exige so_instagram: true", dict(posts=[dict(post_novo, formato="rosto_gravado")])),
@@ -793,6 +805,8 @@ def auto_teste():
          dict(eps=ep_true, fila=fila_mut(lambda it: it.__setitem__("so_instagram", True), k=k_nv),
               side=dict(sidecars, **{sidecar_de(nv_true): _sidecar_valido(nv_true)}))),
         ("só-IG: post NOVO completo (formato + so_instagram false) passa", dict(posts=[post_novo])),
+        ("só-IG: post NOVO regenerativa com so_instagram false passa (16/12/2026)",
+         dict(posts=[dict(post_novo, familia="regenerativa")])),
         ("só-IG: post NOVO regenerativa com so_instagram true passa",
          dict(posts=[dict(post_novo, familia="regenerativa", so_instagram=True)])),
         ("só-IG: posts.json REAL (legado congelado) passa", dict(posts=posts_reais)),

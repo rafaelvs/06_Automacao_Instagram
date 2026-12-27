@@ -86,9 +86,9 @@ jobs:
           python temas_conteudo.py
           python checar_stories.py --autoteste
           python checar_stories.py
-      - name: "Trava so-Instagram (09/12/2026): regenerativa e rosto gravado so no IG (autoteste)"
+      - name: "Trava so-Instagram (09/12/2026; 27/12: so o rosto gravado) e CFM da nova geracao (autoteste)"
         # Decisao do Dr. de 08/12/2026 (p1796784743445). distribuicao.py: peca nova declara so_instagram (true/false),
-        # regenerativa/gravado exige true (grafia normalizada, lista fechada), legado POR LISTA e episodio legado = id
+        # gravado exige true (grafia normalizada, lista fechada), legado POR LISTA e episodio legado = id
         # + hash (lista congelada, sha256 fixado no codigo; id a mais = VERMELHO), escritores copiam o marcador e
         # recusam ANTES do render, variante do YouTube, gate_youtube e render de serie recusam peca so-do-IG (todas as
         # copias do id, item da fila). Controles POSITIVOS e NEGATIVOS; offline, sem skia/numpy. Fica no fim do job

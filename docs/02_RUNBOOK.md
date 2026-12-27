@@ -346,6 +346,16 @@ leitura muda a mensagem antes de acatar.
 
 ## 14. Trava só-Instagram: regenerativa e rosto gravado (09/12/2026; revisão 2 no mesmo dia)
 
+> **27/12/2026 (aprovado pelo Dr.): a trava prende só o ROSTO GRAVADO.** A Regenerativa vai a todos os canais (decisão dele
+> de 16/12) e é cobrada pelo CFM, na peça inteira (`cfm_guardrails.problemas_regenerativa`): só adulto, só como
+> complemento, nunca em título, gancho ou série, nunca "medicina regenerativa", PRP só nas 4 indicações, nunca em peça de
+> criança. O `checar_entretenimento` já aceita `familia: regenerativa`. Onde o texto abaixo a trata como presa, vale esta nota.
+>
+> **Identificação única** (`animado/base.SIG` e `legenda.ASSINATURA`): "Dr. Rafael Vargas · Médico · CRM-SP 226103 ·
+> Ortopedia e Traumatologia · RQE 137901", em todos os quadros desde o 0 e no cartão final. Peças já publicadas não mudam.
+>
+> **Peça tirada da fila** vai para `acervo_fora_da_fila/`; se o id voltar a uma fila, o CFM volta a bloquear.
+
 Decisão do Dr. de 08/12/2026 (p1796784743445): a frente REGENERATIVA e o ROSTO GRAVADO entram SÓ no Instagram. Regra
 única em `distribuicao.py`; o que já existia está congelado em `distribuicao_legado.json` (sha256 fixado em
 `distribuicao.SHA256_LEGADO`: mexer na lista sem mudar o código deixa todos os portões vermelhos).

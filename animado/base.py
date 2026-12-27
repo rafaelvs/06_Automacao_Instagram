@@ -10,7 +10,8 @@ import skia
 from . import fontes, voz
 
 W, H, FPS = 1080, 1920, 30
-SIG = "Dr. Rafael Vargas · Médico · CRM-SP 226103 · RQE 137901"
+# 27/12/2026: linha ÚNICA de identificação (aprovada pelo Dr.), igual em arte, vídeo, legenda e descrição.
+SIG = "Dr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901"
 DISC = "Conteúdo educativo · não substitui avaliação médica · voz digital (IA)"
 
 BG_IN, BG_OUT = "#17384C", "#0A1520"
@@ -93,21 +94,32 @@ def fundo_gradiente(cv, cy=None):
     cv.drawRect(skia.Rect(0, 0, W, H), paint(BG_IN, shader=sh))
 
 
+SIG_TAM = 26                  # a linha única mede ~1013 px a 26 (1080 de largura): 27 já encosta na borda
+CARTAO_NOME = "Dr. Rafael Vargas · Médico"
+CARTAO_REG = "CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901"
+CARTAO_HANDLE = "@rafaelvargasmd"      # animado/variante_youtube acha o início do cartão por este texto
+CARTAO_ALT = 190
+
+
 def rodape_cfm(cv, t, t_fim, y=1585):
-    """Identificação na tela a partir de 3 s (decisão D9) até a entrada do cartão final."""
-    if 3.0 <= t < t_fim:
-        a = prog(t, 3.0, 3.6)
-        texto(cv, SIG, W / 2, y, "semi", 27, "#FFFFFF", int(200 * a))
-        texto(cv, DISC, W / 2, y + 35, "reg", 23, "#FFFFFF", int(150 * a))
+    """Identificação na tela em TODOS os quadros, do 0 até a entrada do cartão final (27/12/2026; antes: de 3 s em
+    diante, decisão D9). A capa é o quadro 0: já sai identificada."""
+    if t < t_fim:
+        texto(cv, SIG, W / 2, y, "semi", SIG_TAM, "#FFFFFF", 215)
+        texto(cv, DISC, W / 2, y + 35, "reg", 23, "#FFFFFF", 160)
 
 
-def cartao_id(cv, a, y=1060):
-    rr = skia.RRect.MakeRectXY(skia.Rect(150, y, 930, y + 154), 28, 28)
+def cartao_id(cv, a, y=1060, nota=""):
+    """Cartão final: nome, a linha única de registro, o perfil e o aviso. `nota`: linha extra (atribuição de caso)."""
+    rr = skia.RRect.MakeRectXY(skia.Rect(150, y, 930, y + CARTAO_ALT + (44 if nota else 0)), 28, 28)
     cv.drawRRect(rr, paint("#0B1824", int(230 * a)))
     cv.drawRRect(rr, paint(OURO, int(255 * a), "stroke", 3))
-    texto(cv, "Dr. Rafael Vargas · Médico ortopedista", W / 2, y + 52, "black", 36, "#FFFFFF", int(255 * a))
-    texto(cv, "CRM-SP 226103 · RQE 137901 · @rafaelvargasmd", W / 2, y + 94, "semi", 28, OURO, int(255 * a))
-    texto(cv, DISC, W / 2, y + 130, "reg", 22, "#FFFFFF", int(170 * a))
+    texto(cv, CARTAO_NOME, W / 2, y + 52, "black", 38, "#FFFFFF", int(255 * a))
+    texto(cv, CARTAO_REG, W / 2, y + 92, "semi", 26, OURO, int(255 * a))
+    texto(cv, CARTAO_HANDLE, W / 2, y + 128, "semi", 26, "#FFFFFF", int(255 * a))
+    texto(cv, DISC, W / 2, y + 164, "reg", 22, "#FFFFFF", int(170 * a))
+    if nota:
+        texto(cv, nota, W / 2, y + 208, "semi", 24, "#9CC9FF", int(230 * a))
 
 
 class CanvasRegistrador:

@@ -20,13 +20,12 @@ import skia
 
 from . import som, voz as _voz
 from .base import codificar, previas as _previas
+from .base import DISC, SIG, cartao_id, rodape_cfm  # noqa: F401 (SIG/DISC reexportados)
 from .cf_alongamento import (BG_OUT, CX, F_BLACK, F_REG, F_SEMI, H, OURO, W, C, aviao, clamp, e_out,
                              larg_texto, paint, prog, pulo_max, texto)
 from .cf_alongamento import _limpa
 from .cf_fratura_cola import alinhar, comprimir, montar_blocos  # noqa: F401 (reexportados)
 
-SIG = "Dr. Rafael Vargas · Médico · CRM-SP 226103 · RQE 137901"
-DISC = "Conteúdo educativo · não substitui avaliação médica · voz digital (IA)"
 
 
 def ancoras(pal, mapa):
@@ -122,28 +121,18 @@ def carimbo(cv, s, x, y, rot, t0, t, dur=1.9, tam=62):
 
 
 def interface(cv, t, T, blocos, destaque, nota=""):
-    """Legenda + identificação CFM (rodapé a partir de 3 s) + cartão final com a CTA e o aviãozinho.
+    """Legenda + identificação CFM (rodapé em todos os quadros, desde o 0) + cartão final com a CTA e o aviãozinho.
     `nota`: linha extra no cartão final (ex.: atribuição de caso da literatura)."""
     t_cta = T["manda"] - 0.15
     if t < t_cta:
         legenda(cv, blocos, t, destaque)
-    if 3.0 <= t < t_cta:
-        a = prog(t, 3.0, 3.6)
-        texto(cv, SIG, CX, 1585, F_SEMI, 27, "#FFFFFF", int(200 * a))
-        texto(cv, DISC, CX, 1620, F_REG, 23, "#FFFFFF", int(150 * a))
+    rodape_cfm(cv, t, t_cta)                   # identificação CFM em todos os quadros, desde o 0
     if t >= t_cta:
         a = prog(t, t_cta, t_cta + 0.35)
         cv.drawRect(skia.Rect(0, 0, W, H), paint(BG_OUT, int(175 * a)))
         legenda(cv, blocos, t, destaque, y_base=700, tam=92)
         aviao(cv, t, T["manda"] + 0.2)
-        y1 = 1214 + (44 if nota else 0)
-        rr = skia.RRect.MakeRectXY(skia.Rect(150, 1060, 930, y1), 28, 28)
-        cv.drawRRect(rr, paint("#0B1824", int(230 * a))); cv.drawRRect(rr, paint(OURO, int(255 * a), "stroke", 3))
-        texto(cv, "Dr. Rafael Vargas · Médico ortopedista", CX, 1112, F_BLACK, 36, "#FFFFFF", int(255 * a))
-        texto(cv, "CRM-SP 226103 · RQE 137901 · @rafaelvargasmd", CX, 1154, F_SEMI, 28, OURO, int(255 * a))
-        texto(cv, DISC, CX, 1190, F_REG, 22, "#FFFFFF", int(170 * a))
-        if nota:
-            texto(cv, nota, CX, 1234, F_SEMI, 24, "#9CC9FF", int(230 * a))
+        cartao_id(cv, a, nota=nota)
 
 
 def fazer_render(quadro, mapa_ancoras, sons, tempos_previa, respiro_cta=1.6):

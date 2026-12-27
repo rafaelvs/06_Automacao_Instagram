@@ -7,7 +7,7 @@
     "origem": "graph_api"
   },
   "nome_de_exibicao": {
-    "valor": "Dr. Rafael Vargas · Ortopedia",
+    "valor": "Dr. Rafael Vargas | Médico Ortopedista",
     "origem": "graph_api"
   },
   "biografia": {
@@ -22,9 +22,9 @@
     "origem": "graph_api"
   },
   "link": {
-    "valor": "https://wa.me/551132801413",
+    "valor": "http://rafaelvargasmd.com.br/bio",
     "origem": "graph_api",
-    "nota": "O unico link clicavel aponta para o WhatsApp, nao para o site. Por isso `website_clicks` do Instagram e um PISO: conversa iniciada por DM ou WhatsApp nao aparece em metrica nenhuma. UTM nao funciona em wa.me — o que funciona e um parametro no TEXTO pre-preenchido da mensagem."
+    "nota": "Desde 22/12/2026: redireciona (302) para o WhatsApp do consultório."
   },
   "categoria": {
     "valor": "Orthopaedist",
@@ -96,5 +96,40 @@
     "categoria do perfil: confirmar 'Orthopaedist' (recomendado) ou informar a atual",
     "titulo exato do Destaque 3 (kicker 'ORTOPEDIA PEDIÁTRICA' nao cabe no limite de 15 chars — 1 string)"
   ],
-  "_nota_destaques": "A Graph API NAO tem edge de story highlights — verificado na lista completa de edges do no IG User. A edge `/stories` devolve so stories ativos das ultimas 24 h, nao Destaques. As datas de publicacao vieram de state/published.json, sem digitacao. Em 15/08/2026, os 6 kickers foram lidos das proprias artes (images/dest01..06.jpg) e testados contra o limite de 15 caracteres do Instagram para titulo de destaque: 5 cabem e foram usados como inferencia de alta confianca (origem_titulo='inferido_da_arte'); dest03 ('ORTOPEDIA PEDIÁTRICA', 20 chars) excede o limite e NAO pode ser o texto literal — fica pendente do Rafael, com o achado registrado em vez de uma abreviacao inventada."
+  "_nota_destaques": "A Graph API NAO tem edge de story highlights — verificado na lista completa de edges do no IG User. A edge `/stories` devolve so stories ativos das ultimas 24 h, nao Destaques. As datas de publicacao vieram de state/published.json, sem digitacao. Em 15/08/2026, os 6 kickers foram lidos das proprias artes (images/dest01..06.jpg) e testados contra o limite de 15 caracteres do Instagram para titulo de destaque: 5 cabem e foram usados como inferencia de alta confianca (origem_titulo='inferido_da_arte'); dest03 ('ORTOPEDIA PEDIÁTRICA', 20 chars) excede o limite e NAO pode ser o texto literal — fica pendente do Rafael, com o achado registrado em vez de uma abreviacao inventada.",
+  "_atualizado_27_12_2026": {
+    "o_que": "nome e link lidos pela API depois da troca de 22/12/2026; a biografia abaixo é a ANTIGA (de 15/08): a vigente está no app",
+    "destaques_novos": [
+      {
+        "id": "dest21",
+        "arquivo_capa": "images/dest21.jpg",
+        "titulo_no_app": "SOBRE"
+      },
+      {
+        "id": "dest22",
+        "arquivo_capa": "images/dest22.jpg",
+        "titulo_no_app": "VAMOS JUNTOS"
+      },
+      {
+        "id": "dest23",
+        "arquivo_capa": "images/dest23.jpg",
+        "titulo_no_app": "RECONSTRUÇÃO"
+      },
+      {
+        "id": "dest24",
+        "arquivo_capa": "images/dest24.jpg",
+        "titulo_no_app": "DOR NO ADULTO"
+      },
+      {
+        "id": "dest25",
+        "arquivo_capa": "images/dest25.jpg",
+        "titulo_no_app": "DÚVIDAS"
+      }
+    ],
+    "destaques_que_ficam": [
+      "Pediátrica (dest03)",
+      "Consultório (dest06)"
+    ],
+    "sai": "Casos complexos (dest04) e Tratamentos (dest02)"
+  }
 }

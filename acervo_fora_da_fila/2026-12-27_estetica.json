@@ -1,0 +1,28 @@
+{
+ "_leia": "Peças tiradas da fila em 27/12/2026: falam de estética junto de alongamento, ainda que para negar (ordem do Dr. de 11/11/2026). Arquivos de mídia seguem no repo.",
+ "itens": [
+  {
+   "id": "on_haste_magnetica",
+   "video": "reels/_preview_on_haste_magnetica.mp4",
+   "caption": "Para tratar uma perna mais curta que a outra (discrepância de membro), existe uma haste colocada dentro do osso que o alonga aos poucos, controlada por um ímã fora do corpo (sem fixador externo aparente) — milímetros por dia, boa parte em casa. Serve para corrigir uma perna mais curta (encurtamento) pós-trauma/sequela e ajudar a preencher falhas de osso, SEMPRE por função. Deixo claro: alongamento ósseo NÃO é sobre ficar mais alto — é tratamento de discrepância e deformidade, nunca cosmético. E não é mágica: tem fases (alongar, endurecer, reabilitar) e exige paciência.\n\nEnvia para quem está passando por isso.\n\nSociedade da área: @asami.brasil\n\nNarração com voz digital (IA).\nDr. Rafael Vargas · Médico · CRM-SP 226103 · RQE 137901\nConteúdo educativo; não substitui avaliação individual.",
+   "music": "Breathe In, Breathe Out.mp4",
+   "dur": 38.1,
+   "serie": "Osso Novo",
+   "voz_ia": true,
+   "_fila": "reels.json"
+  },
+  {
+   "id": "s_on_nao_estetica",
+   "images": [
+    "images/s_on_nao_estetica_1.jpg",
+    "images/s_on_nao_estetica_2.jpg",
+    "images/s_on_nao_estetica_3.jpg",
+    "images/s_on_nao_estetica_4.jpg",
+    "images/s_on_nao_estetica_5.jpg"
+   ],
+   "label": "Osso Novo · O fecho da série",
+   "theme": "Osso Novo",
+   "_fila": "sequences.json"
+  }
+ ]
+}

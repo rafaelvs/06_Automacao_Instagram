@@ -40,6 +40,7 @@ MENCOES = {
     "reconstrucao": "Sociedade da área: @asami.brasil",
     "pediatria":    "Sociedade da área: @sbopbr",
     "pe_torto":     "Associação de famílias: @associacaoptc",
+    "regenerativa": "Sociedade da área: @sbotnacional",       # adulto; nunca @sbopbr (sociedade de criança)
 }
 HANDLE_PROPRIO = "@rafaelvargasmd"
 
@@ -53,13 +54,16 @@ HANDLE_PROPRIO = "@rafaelvargasmd"
 # Nunca entra @ só porque uma pesquisa (humana ou de IA) disse que existe — foi assim que o erro nasceu.
 MENCOES_VERIFICADAS = {
     "@rafaelvargasmd": {"nome": "Dr. Rafael Vargas (o próprio perfil)", "conferido_em": "2026-10-31",
-                        "prova": "perfil próprio; título 'Dr. Rafael Vargas · Ortopedia (@rafaelvargasmd)'"},
+                        "prova": "perfil próprio; título 'Dr. Rafael Vargas | Médico Ortopedista (@rafaelvargasmd)' desde 22/12/2026"},
     "@asami.brasil": {"nome": "ASAMI Brasil", "conferido_em": "2026-10-31",
                       "prova": "link do Instagram no site oficial asami-brasil.com.br; título do perfil "
                                "'ASAMI Brasil (@asami.brasil)'"},
     "@sbopbr": {"nome": "SBOP — Sociedade Brasileira de Ortopedia Pediátrica", "conferido_em": "2026-10-31",
                 "prova": "link do Instagram no site oficial sbop.org.br; título do perfil 'Sociedade Brasileira "
                          "de Ortopedia Pediátrica (@sbopbr)'"},
+    "@sbotnacional": {"nome": "SBOT — Sociedade Brasileira de Ortopedia e Traumatologia", "conferido_em": "2026-12-27",
+                      "prova": "link do Instagram no site oficial sbot.org.br; título do perfil 'SBOT Nacional "
+                               "(@sbotnacional)'"},
     "@associacaoptc": {"nome": "Associação Primeiro Passo (pais de crianças com pé torto congênito)",
                        "conferido_em": "2026-10-31",
                        "prova": "título do perfil 'Associação Primeiro Passo (@associacaoptc)'; o site "
@@ -105,8 +109,17 @@ CTAS = {
                                "Salva para ter à mão quando a dúvida bater.",
                                "Salva para a próxima consulta."],
 }
+# Regenerativa: só ADULTO, e a CTA fala com o adulto (27/12/2026). Nunca pai, mãe de criança, escola ou filho.
+CTAS[("reel", "regenerativa")] = ["Envia para quem convive com essa dor.",
+                                  "Envia para um adulto que está passando por isso.",
+                                  "Envia para quem treina com você."]
+CTAS[("post", "regenerativa")] = ["Salva para consultar depois.",
+                                  "Salva para levar as dúvidas ao seu ortopedista."]
 CTAS[("reel", "pe_torto")] = CTAS[("reel", "pediatria")]
 CTAS[("post", "pe_torto")] = CTAS[("post", "pediatria")]
+
+# Linha ÚNICA de identificação (aprovada pelo Dr. em 27/12/2026): igual em arte, vídeo, legenda e descrição.
+ASSINATURA = "Dr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901"
 
 # CTA específica por peça (os reels-caso já pediam envio com contexto; UMA cta, com o contexto).
 CTA_POR_ID = {
@@ -208,11 +221,8 @@ def _tail_tipo(s):
 
 
 def _assinatura(s):
-    if "CRM-SP" in s and "Médico" not in s and "Medico" not in s:
-        s = s.replace("Dr. Rafael Vargas ·", "Dr. Rafael Vargas · Médico ·", 1)
-        if "Médico" not in s:
-            s = s.replace("Dr. Rafael Vargas", "Dr. Rafael Vargas · Médico", 1)
-    return s
+    """Toda variante antiga (sem "Médico", "Médico ortopedista", com a cauda de áreas) vira a linha única."""
+    return ASSINATURA if "CRM-SP" in s else s
 
 
 def normalizar(caption, formato, item_id="", fam=None, motif_family=None):
@@ -239,6 +249,7 @@ def normalizar(caption, formato, item_id="", fam=None, motif_family=None):
             if tipo == "sig":
                 s = _assinatura(s)
             tail[tipo].append(s)
+            tail[tipo] = list(dict.fromkeys(tail[tipo]))
             continue
         if em_tail:
             continue                                   # texto solto depois da assinatura: era tag/CTA
@@ -258,7 +269,7 @@ def normalizar(caption, formato, item_id="", fam=None, motif_family=None):
     cta = CTA_POR_ID.get(item_id) or _escolha(CTAS[(formato, fam)], item_id)
     mencao = MENCOES[fam]
     if not tail["sig"]:
-        tail["sig"] = ["Dr. Rafael Vargas · Médico · CRM-SP 226103 · RQE 137901"]
+        tail["sig"] = [ASSINATURA]
     if not tail["disc"]:
         tail["disc"] = ["Conteúdo educativo; não substitui avaliação individual."]
     blocos = [texto, cta, mencao]

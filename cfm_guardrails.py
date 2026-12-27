@@ -11,8 +11,10 @@ Severidades: "VIOLACAO" (proibido — corrigir) e "REVISAR" (provável ok, mas c
 Regras (Res. CFM 2.336/2023 + decisões do projeto):
   1. TERMO VETADO — "dismetria" (usar "discrepância de membro"/anisomelia). [memória terminologia-ortopedica]
   2. PROMESSA / SENSACIONALISMO — proibido prometer/insinuar resultado, "o melhor", "grátis".
-  3. ESTÉTICA/ALTURA no ALONGAMENTO — tabu da área: alongamento ósseo nunca sob ângulo estético/altura.
+  3. ESTÉTICA/ALTURA no ALONGAMENTO — em material público não entra, NEM NEGANDO (27/12/2026); em mensagem a negação passa.
   4. RAIO-X / EXAME DE IMAGEM — só ilustração/esquema didático; nunca exame real nem falso/realista.
+  6. NOVA GERAÇÃO (27/12/2026) — especialista fora de O&T, área indevida, terapia não permitida, instituto dele; e
+     problemas_regenerativa() para a peça inteira (Regenerativa/PRP só adulto, só complemento, nunca título).
   5. ASSINATURA — material público deve ter CRM + RQE ("Médico").
 """
 import re
@@ -52,9 +54,13 @@ PROMESSAS = [
 ANTES_DEPOIS_RGX = r"\bantes e depois\b"
 
 # 2b) Negações que ANULAM uma "promessa" (ex.: "não prometo milagre" é honestidade, não violação)
-NEG_PROMESSA = ["nao promet", "nao garant", "nao e ", "nao existe", "nada de", "longe de",
+NEG_PROMESSA = ["nao promet", "nao garant", "nao existe", "nada de", "longe de",
                 "jamais", "nao oferec", "nao vendo", "nao faco", "sem promessa", "nunca promet",
                 "nao fazem", "nao faz sentido", "sem ser", "nao significa", "nao quer dizer"]
+
+# "não é" só anula a promessa quando nega A PRÓPRIA palavra ("não é garantia", "não é uma promessa de resultado
+# garantido"). Até 27/12/2026 bastava "nao e " a 35 letras: "Não é dor: é resultado garantido" passava.
+_NEG_COPULA = re.compile(r"\bnao e(?: \w+){0,4} $")
 
 # 3) Estética/altura no alongamento (precisa co-ocorrer alongamento + estética)
 ALONG_GATILHO = ["alongament", "alongar o osso", "osso novo", "estatura", "transporte osseo"]
@@ -73,6 +79,54 @@ NEGACAO = ["nao e sobre", "nao e por", "nunca ", "nao e estetic", "nao e questao
 # 4) Exame de imagem
 EXAME_TERMOS = ["raio-x", "raio x", "raiox", "radiografia", "tomografia", "ressonancia", "exame de imagem"]
 EXAME_OK_CTX = ["ilustr", "esquem", "didatic", "desenho", "simbol", "no olhometro", "na imagem"]
+
+
+# 6) Nova geração (27/12/2026, aprovado pelo Dr.; Mentoria_Comunicacao/03 e 12): por CONTEXTO, nunca por palavra solta
+# ("regenerado" é o osso novo do alongamento). (regra, regex sobre o texto normalizado, detalhe)
+NOVA_GERACAO = [
+    ("especialista_fora_ot", r"\bespecialista em (?!ortopedia e traumatologia)",
+     "'especialista em' só vale para Ortopedia e Traumatologia (RQE)"),
+    ("area_indevida", r"\b(subespecialidade|area de atuacao)\b[^.\n]{0,40}\b(pediatr|reconstru|alongament|regenerativ|dor\b)",
+     "pediátrica, reconstrução, alongamento, regenerativa e dor não são subespecialidade nem área de atuação registrada"),
+    ("medico_da_dor", r"\bmedico da dor\b|\bespecialista da dor\b", "dor não é especialidade dele"),
+    ("terapia_nao_permitida", r"\bcelulas?[ -]*tronco\b|\bexossom|\baspirado de medula|\bfracao estromal|\bcelulas? de gordura"
+     r"|\bproloterapia\b|\bstem cells?\b", "terapia fora do que o CFM permite divulgar"),
+    ("promessa_regenerar", r"\bregener\w* (a |sua |o |seu )?(cartilagem|articulacao|menisco)", "promessa de regenerar"),
+    ("instituto_dele", r"\bmeu instituto\b|\binstituto (dr\.? )?rafael\b", "o instituto dele fica fora do público até 2028"),
+]
+NOVA_GERACAO_REVISAR = [
+    ("nascimento_ao_fim", r"\bdo nascimento ao fim da vida\b", "frase superada: use a frase-mãe de 22/12/2026"),
+    ("tom", r"\beu topo\b|\bresolvo\b|\bponto final\b", "tom de promessa ou de desafio"),
+]
+REG_RX = re.compile(r"regenerativ")
+PRP_RX = re.compile(r"\bprp\b|plasma rico em plaquetas")
+CRIANCA_RX = re.compile(r"\b(crianca|bebe|filh[oa]|infantil|infancia|pediatri|adolescente)")
+PRP_INDICACOES = (("artrose", "joelho"), ("gonartrose",), ("discopatia", "lombar"), ("epicondilite", "lateral"), ("menisc", "repar"))
+FAMILIAS_CRIANCA = ("pediatria", "pe_torto")
+
+
+def problemas_regenerativa(texto, titulo="", familia=None):
+    """A peça INTEIRA (todo texto dela junto) contra as regras da Regenerativa: [] = ok. `titulo`: gancho, título, série.
+    Mesma régua de 11_Motores_Redes/_comum/cfm_guardrail.motivo_regenerativa. Só vale na peça inteira: linha solta de
+    roteiro ("o PRP entra aqui") não traz o "complemento", que pode estar na frase seguinte."""
+    n, nt = _norm(f"{titulo}\n{texto}"), _norm(titulo)
+    reg, prp = REG_RX.search(n), PRP_RX.search(n)
+    if not (reg or prp):
+        return ["familia 'regenerativa' sem falar do tema"] if familia == "regenerativa" else []
+    p = []
+    if REG_RX.search(nt):
+        p.append("Regenerativa no título, no gancho ou na série (só entra no corpo, como complemento)")
+    if re.search(r"medicina regenerativa", n):
+        p.append("'medicina regenerativa' como área ou especialidade")
+    if familia in FAMILIAS_CRIANCA or CRIANCA_RX.search(n):
+        p.append("Regenerativa/PRP em peça de criança ou para pais")
+    if "complement" not in n:
+        p.append("Regenerativa/PRP sem dizer que é complemento")
+    if re.search(r"\b(evit|substitu|dispens)\w* (a |as |uma )?cirurgi", n):
+        p.append("Regenerativa/PRP prometendo evitar ou substituir cirurgia")
+    if prp and not any(all(x in n for x in g) for g in PRP_INDICACOES):
+        p.append("PRP fora das 4 indicações (artrose de joelho, discopatia lombar, epicondilite lateral, reparo meniscal)")
+    return p
 
 
 def auditar(texto, contexto="publico", exigir_assinatura_texto=True):
@@ -99,7 +153,7 @@ def auditar(texto, contexto="publico", exigir_assinatura_texto=True):
     for rgx, detalhe in PROMESSAS:
         for m in re.finditer(rgx, n):
             janela = n[max(0, m.start() - 35): m.end() + 45]
-            if any(neg in janela for neg in NEG_PROMESSA):
+            if any(neg in janela for neg in NEG_PROMESSA) or _NEG_COPULA.search(n[max(0, m.start() - 60): m.start()]):
                 continue
             issues.append(("VIOLACAO", "promessa", detalhe))
             break
@@ -120,14 +174,25 @@ def auditar(texto, contexto="publico", exigir_assinatura_texto=True):
                 # acha a janela ao redor do termo estético; se houver negação perto, é guardrail (ok)
                 idx = n.find(est)
                 janela = n[max(0, idx - 60): idx + 40]
-                if any(neg in janela for neg in NEGACAO):
+                if contexto != "publico" and any(neg in janela for neg in NEGACAO):
                     continue  # é o próprio guardrail afirmando o tabu — ok
                 # D17 (30/08/2026, decisão do Rafael): promovido de REVISAR para VIOLACAO —
                 # o tabu estético/estatura é ABSOLUTO no projeto (regra transversal do
                 # CLAUDE.md), e a lista NEGACAO já protege a menção defensiva. Espelha a
                 # promoção da assinatura em 16/08: requisito objetivo não fica em advisório.
                 issues.append(("VIOLACAO", "estetica_alongamento",
-                               f"'{est}' perto de alongamento SEM negação — ângulo estético/altura é tabu absoluto"))
+                               f"'{est}' perto de alongamento — nas redes o tema não entra, nem para negar (Dr., 11/11/2026)"))
+
+    # 6) nova geração
+    for regra, rgx, det in NOVA_GERACAO:
+        m = re.search(rgx, n)
+        if m:
+            issues.append(("VIOLACAO", regra, f"{m.group(0)!r}: {det}"))
+    for regra, rgx, det in NOVA_GERACAO_REVISAR:
+        if re.search(rgx, n):
+            issues.append(("REVISAR", regra, det))
+    if re.search(r"\bcasos? complexos?\b", n[:90]):
+        issues.append(("REVISAR", "caso_complexo", "'caso complexo' na abertura: abra pela dúvida da pessoa"))
 
     # 4) exame de imagem sem contexto de ilustração
     for termo in EXAME_TERMOS:

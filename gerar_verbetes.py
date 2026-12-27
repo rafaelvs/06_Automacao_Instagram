@@ -442,7 +442,7 @@ def slide_selo(vid, page, n):
     for ln in C.wrap("Dr. Rafael Vargas", C.F(C.SB, 84), W - 2 * M):
         d.text((M, ty), ln, font=C.F(C.SB, 84), fill=C.CREAM); ty += 96
     ty += 8
-    d.text((M, ty), "Médico · CRM-SP 226103 · RQE 137901", font=C.F(C.NB, 36), fill=C.TXT); ty += 56
+    d.text((M, ty), "Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901", font=C.F(C.NB, 28), fill=C.TXT); ty += 56
     d.text((M, ty), "Ortopedia · São Paulo", font=C.F(C.NR, 34), fill=C.TXT); ty += 76
     d.text((M, ty), "@rafaelvargasmd", font=C.F(C.NB, 44), fill=ac); ty += 84
     for ln in C.wrap("Conteúdo educativo — não substitui avaliação médica.",

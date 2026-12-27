@@ -19,8 +19,7 @@ expressão que o foco já contém ("...no pós-operatório no pós-operatório �
 import re
 import unicodedata
 
-SIG = ("Dr. Rafael Vargas · CRM-SP 226103 · RQE 137901 — "
-       "Reconstrução e Alongamento Ósseo · Ortopedia Pediátrica.")
+SIG = "Dr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901"   # linha única (27/12/2026)
 DISC = "Conteúdo educativo, não substitui a avaliação do seu médico."
 WPP = "Dúvidas de rotina: WhatsApp (11) 3280-1413."
 

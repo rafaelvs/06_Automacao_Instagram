@@ -16,17 +16,16 @@ ganhar um "modo YouTube" mudaria esse hash e obrigaria a re-renderizar a fila in
 é importado por nenhuma cena; ele troca, NESTE processo e ANTES de importar a cena, `base.codificar`,
 `som.mixar`, `cf_comum.interface` (só para ler a `nota`) e, quando pedido, `skia.ColorSetARGB`. O render do Instagram (animado.render) segue intocado.
 
-Como acha o corte: o cartão final de TODA cena desenha "CRM-SP 226103 · RQE 137901 · @rafaelvargasmd"
-(base.cartao_id, cf_comum.interface e as cópias das séries). O primeiro quadro que desenha esse texto é o
+Como acha o corte: o cartão final de TODA cena desenha o perfil "@rafaelvargasmd"
+(base.cartao_id, que toda cena chama desde 27/12/2026). O primeiro quadro que desenha esse texto é o
 início do cartão = início da CTA. Sem esse texto em nenhum quadro, a variante ABORTA (não sai vídeo do
 YouTube com a CTA do Instagram dentro).
 
 Saída: reels/_yt_<id>.mp4 + reels/_yt_<id>.json (hash do episódio, hash do motor do IG + desta variante,
 textos desenhados, so_instagram). NUNCA entra em reels.json (condição da Coordenação: viraria peça de todos os motores).
 
-TRAVA SÓ-INSTAGRAM (09/12/2026; decisão do Dr. de 08/12, p1796784743445: regenerativa e rosto gravado só no
-Instagram): logo depois de obter o episódio, a variante ABORTA (SystemExit) se ele tiver so_instagram true, familia
-'regenerativa' ou formato 'gravado' (grafia normalizada; valor fora da lista fechada prende) — ou se for episódio novo
+TRAVA SÓ-INSTAGRAM (09/12/2026; decisão do Dr. de 08/12, p1796784743445: rosto gravado só no
+Instagram; a regenerativa saiu da trava em 27/12/2026): logo depois de obter o episódio, a variante ABORTA (SystemExit) se ele tiver so_instagram true, formato 'gravado' (grafia normalizada; valor fora da lista fechada prende) — ou se for episódio novo
 ou legado REESCRITO (hash diferente do congelado) sem so_instagram explícito, se houver outra cópia do id com conteúdo
 diferente em algum episodios*.py, ou se o item de reels.json/posts.json de mesmo id disser so_instagram: true (regra
 em distribuicao.recusar_fora_do_instagram).

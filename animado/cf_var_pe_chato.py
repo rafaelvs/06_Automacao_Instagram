@@ -61,6 +61,7 @@ import skia
 
 from . import som, voz as _voz
 from .base import codificar, previas as _previas
+from .base import cartao_id, rodape_cfm
 from .cf_alongamento import (BG_OUT, CX, F_BLACK, F_REG, F_SEMI, H, OURO, W, aviao, clamp, e_back, e_inout,
                              e_out, larg_texto, lerp, lerpc, paint, prog, texto)
 from .cf_comum import DISC, SIG
@@ -1856,20 +1857,13 @@ def interface_var(cv, t, T, blocos, destaque):
     t_cta = T["manda"] - 0.15
     if t < t_cta:
         legenda_var(cv, blocos, t, destaque)
-    if 3.0 <= t < t_cta:
-        a = prog(t, 3.0, 3.6)
-        texto(cv, SIG, CX, 1585, F_SEMI, 27, "#FFFFFF", int(200 * a))
-        texto(cv, DISC, CX, 1620, F_REG, 23, "#FFFFFF", int(150 * a))
+    rodape_cfm(cv, t, t_cta)                   # identificação CFM em todos os quadros, desde o 0
     if t >= t_cta:
         a = prog(t, t_cta, t_cta + 0.35)
         cv.drawRect(skia.Rect(0, 0, W, H), paint(BG_OUT, int(175 * a)))
         legenda_var(cv, blocos, t, destaque, y_base=700, tam=92)
         aviao(cv, t, T["manda"] + 0.2)
-        rr = skia.RRect.MakeRectXY(skia.Rect(150, 1060, 930, 1214), 28, 28)
-        cv.drawRRect(rr, paint("#0B1824", int(230 * a))); cv.drawRRect(rr, paint(OURO, int(255 * a), "stroke", 3))
-        texto(cv, "Dr. Rafael Vargas · Médico ortopedista", CX, 1112, F_BLACK, 36, "#FFFFFF", int(255 * a))
-        texto(cv, "CRM-SP 226103 · RQE 137901 · @rafaelvargasmd", CX, 1154, F_SEMI, 28, OURO, int(255 * a))
-        texto(cv, DISC, CX, 1190, F_REG, 22, "#FFFFFF", int(170 * a))
+        cartao_id(cv, a)
 
 
 # ================================================================== quadro

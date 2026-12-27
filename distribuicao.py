@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
 """
-distribuicao.py — trava SÓ-INSTAGRAM (decisão do Dr. de 08/12/2026, p1796784743445: a frente REGENERATIVA e o ROSTO
-GRAVADO entram SÓ no Instagram). Antes de qualquer peça dessas existir, o motor ganha travas que FALHAM FECHADO.
+distribuicao.py — trava SÓ-INSTAGRAM (decisão do Dr. de 08/12/2026, p1796784743445, estreitada em 27/12/2026: só o ROSTO
+GRAVADO fica SÓ no Instagram; a REGENERATIVA vai a todos os canais desde a decisão dele de 16/12 e é cobrada pelo CFM em
+cfm_guardrails.problemas_regenerativa. Onde este texto ainda cita a regenerativa como presa, vale esta linha). Antes de qualquer peça dessas existir, o motor ganha travas que FALHAM FECHADO.
 
 UMA regra, usada por todo mundo que decide se uma peça pode sair do Instagram ou entrar na fila:
   * `so_instagram` é BOOLEANO EXPLÍCITO no episódio NOVO e no item de reels.json/posts.json escrito para ele.
     Não declarar NÃO é poder sair do Instagram; valor que não é true/false reprova.
-  * familia "regenerativa" ou formato "gravado"  =>  so_instagram TEM de ser true (vale até para legado). A grafia não
-    abre furo: a comparação do VALOR é NORMALIZADA (caixa, espaço, acento, pontuação) e pelo RADICAL ("regenerativ"
-    na familia; "gravad" ou "rosto" no formato), e familia/formato são LISTA FECHADA — valor fora de FAMILIAS/FORMATOS
+  * formato "gravado"  =>  so_instagram TEM de ser true (vale até para legado). A grafia não
+    abre furo: a comparação do VALOR é NORMALIZADA (caixa, espaço, acento, pontuação) e pelo RADICAL ("gravad" ou
+    "rosto" no formato), e familia/formato são LISTA FECHADA — valor fora de FAMILIAS/FORMATOS
     reprova (e, para quem leva peça para fora do Instagram, PRENDE: dúvida prende).
   * A CHAVE também (revisão 2, 09/12/2026: 'família' com acento desligava a trava de ponta a ponta): a trava só lê
     'familia', 'formato' e 'so_instagram', e toda chave que se pareça com elas sem ser elas é DÚVIDA — reprova e
@@ -18,7 +19,7 @@ UMA regra, usada por todo mundo que decide se uma peça pode sair do Instagram o
     seo_*.json, irmão _yt_; dict literal de episodios*.py e da especificação dos escritores) também: o leitor ficaria
     com a última em silêncio.
   * REVISÃO 2b (09/12/2026):
-      - o TEMA escrito fora do campo: "regenerativ" em QUALQUER texto do dict — chave ou valor, em qualquer
+      - (DESLIGADO em 27/12/2026: RADICAIS_TEXTO_SO_IG vazio) o TEMA escrito fora do campo: "regenerativ" em QUALQUER texto do dict — chave ou valor, em qualquer
         profundidade ('serie': 'Medicina Regenerativa', 'tags', legenda dentro de 'scenes', 'famlia': 'regenerativa'),
         com acento, caixa ou letra estrangeira parecida — exige so_instagram: true e prende; aninhamento além de
         PROFUNDIDADE_MAX_TEXTO níveis não se lê e prende. ("gravad"/"rosto" seguem lidos só no `formato`.)
@@ -116,7 +117,9 @@ FORMATOS = frozenset({"conversa", "como_funciona", *regra_reels.FORMATOS_NOVOS, 
 # RADICAIS (texto normalizado): casam a grafia que escapa da lista ("Regenerativa", "rosto_gravado", "video_gravado").
 # Soltos DE PROPÓSITO (falha fechado): formato NOVO cujo nome tenha "gravad" ou "rosto" (voz_gravada, rosto_animado)
 # nasce preso ao Instagram — incluí-lo em FORMATOS sem prender é decisão registrada (runbook §14), não ajuste.
-RADICAIS_FAMILIA_SO_IG = ("regenerativ",)
+# 27/12/2026 (aprovado pelo Dr.; decisão dele de 16/12, "Todos os fronts"): a Regenerativa SAIU da trava. O tema agora
+# é cobrado pelo CFM por contexto (cfm_guardrails.problemas_regenerativa). A trava prende só o ROSTO GRAVADO.
+RADICAIS_FAMILIA_SO_IG = ()
 RADICAIS_FORMATO_SO_IG = ("gravad", "rosto")
 # TEXTO (revisão 2b, 09/12/2026): o tema escrito em QUALQUER campo do dict — 'serie': 'Medicina Regenerativa', ou a
 # familia numa chave com erro de digitação ('famlia': 'regenerativa') — também prende e exige so_instagram: true.
@@ -124,7 +127,9 @@ RADICAIS_FORMATO_SO_IG = ("gravad", "rosto")
 # seo_*.json e irmãos _yt_); comparação normalizada (acento, caixa, largura, pontuação, letra cirílica/grega parecida;
 # revisão 2c: versalete/IPA, Cherokee e armênio parecidos, e a dobra I/l/1/!/| -> l, 0 -> o, 3 -> e, 4/@ -> a, 7 -> t
 # no texto E no radical). 'regenerado' (o regenerado ósseo do Ilizarov) não casa: não tem o 'tiv'.
-RADICAIS_TEXTO_SO_IG = ("regenerativ",)
+# Vazio desde 27/12/2026: nenhum tema prende. A leitura do texto fica ligada para a estrutura funda demais (dúvida
+# prende) e para um tema futuro: basta pôr o radical aqui.
+RADICAIS_TEXTO_SO_IG = ()
 # chave a até 2 edições de um marcador ('famlia', 'fomrato', 'famiIia', 'fami1ia', 'f0rmato', 'so_lnstagram'), depois de
 # juntar as letras ASCII que se confundem (I/l/1, 0/o, rn/m, vv/w): dúvida, prende (revisão 2b; nas chaves de 1º nível
 # dos dados de 09/12/2026, nenhuma fica a 2 edições — 'formado', 'forma' e 'formar' só existem nos dicionários de
@@ -141,7 +146,7 @@ CHAVES_MARCADOR = {"familia": "familia", "formato": "formato", "soinstagram": "s
 PREFIXOS_MARCADOR = ("famil", "format", "soinst", "soig")
 # fora do hash do CONTEÚDO do episódio legado: atribuído no import pela POSIÇÃO na lista (ganchos_layout)
 CAMPOS_FORA_DO_HASH_LEGADO = ("layout",)
-DECISAO = "decisão do Dr. de 08/12/2026: regenerativa e rosto gravado só no Instagram"
+DECISAO = "decisão do Dr. de 08/12/2026, mantida em 16/12: rosto gravado só no Instagram"
 _AUSENTE = object()
 _SHA = re.compile(r"^sha256:[0-9a-f]{64}$")
 _DATA = re.compile(r"^\d{4}-\d{2}-\d{2}$")

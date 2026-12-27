@@ -6,8 +6,8 @@ disso (resíduo D2). A serie nova nasce dentro do limite.
 """
 import json, os
 
-ASSINATURA = ("Dr. Rafael Vargas · CRM-SP 226103 · RQE 137901 — Reconstrução e Alongamento Ósseo · "
-              "Ortopedia Pediátrica.\nConteúdo educativo, não substitui a avaliação do seu médico.")
+ASSINATURA = ("Dr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901\n"
+              "Conteúdo educativo, não substitui a avaliação do seu médico.")
 REF_AD   = "Referências: https://orthoinfo.aaos.org · https://sbot.org.br"
 REF_KIDS = "Referências: https://orthoinfo.aaos.org · https://sbot.org.br · https://sbcp.org.br"
 

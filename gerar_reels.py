@@ -30,7 +30,7 @@ M=130
 ROOT=os.path.dirname(os.path.abspath(__file__))
 REELS_DIR=os.path.join(ROOT,"reels"); AUDIO_DIR=os.path.join(ROOT,"audio")
 FRAMES="/tmp/_reelframes"
-SIG="Dr. Rafael Vargas · Médico · CRM-SP 226103 · RQE 137901"
+SIG="Dr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901"
 _FC={}
 def F(n,s):
     k=(n,s)

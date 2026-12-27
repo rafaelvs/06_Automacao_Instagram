@@ -98,7 +98,7 @@ jobs:
           for attempt in 1 2 3 4 5; do
             # -X theirs: num rebase, "theirs" e' o commit deste render. Re-render do mesmo episodio
             # em sequencia dava conflito BINARIO no mp4 e as 5 tentativas falhavam (auditoria 19/10)
-            if git pull --rebase --autostash -X theirs origin main && git push; then ok=1; break; fi
+            if git pull --rebase --autostash -X theirs origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then ok=1; break; fi
             git rebase --abort 2>/dev/null || true
             echo "Push tentativa $attempt falhou — aguardando ${attempt}0s..."
             sleep $((attempt * 10))
@@ -119,7 +119,7 @@ jobs:
           git commit -m "Cache de voz do render animado ${EP} (render falhou depois da voz)"
           ok=0
           for attempt in 1 2 3 4 5; do
-            if git pull --rebase --autostash -X theirs origin main && git push; then ok=1; break; fi
+            if git pull --rebase --autostash -X theirs origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then ok=1; break; fi
             git rebase --abort 2>/dev/null || true
             echo "Push do cache tentativa $attempt falhou — aguardando ${attempt}0s..."
             sleep $((attempt * 10))

@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """
 test_distribuicao.py — autoteste da TRAVA SÓ-INSTAGRAM (09/12/2026; decisão do Dr. de 08/12/2026, p1796784743445:
-a frente REGENERATIVA e o ROSTO GRAVADO entram SÓ no Instagram). Offline e sem skia/numpy: roda no runner leve do CI.
+o ROSTO GRAVADO entra SÓ no Instagram; a Regenerativa saiu da trava em 27/12/2026). Offline e sem skia/numpy: roda no runner leve do CI.
 
 Trava que nunca reprovou não vale: cada uma tem controle POSITIVO (o defeito semeado TEM de reprovar, com a mensagem
 DA trava — não "algum problema") e NEGATIVO (o certo TEM de passar).
-  A. a regra (distribuicao.py): rosto gravado / regenerativa sem marcador reprova — com a grafia trocada também
+  A. a regra (distribuicao.py): rosto gravado sem marcador reprova — com a grafia trocada também
      (normalizada, radical, lista fechada, chave torta); id novo sem so_instagram ou sem formato reprova; não booleano
      reprova; legado é POR LISTA (id de uma lista não vale em outra) e episódio legado é id E conteúdo (reescrito =
      novo); item amarrado ao episódio legado intacto entra; a fila não afrouxa o episódio; qualquer cópia presa prende.
@@ -40,7 +40,7 @@ DA trava — não "algum problema") e NEGATIVO (o certo TEM de passar).
   H. revisão 2b (09/12/2026): id fora de [a-z0-9_]+ reprova e não vira caminho (o caminho padrão do render é conferido
      resolvido); as fontes são importadas num processo FILHO (os._exit, sys.exit, KeyboardInterrupt, atexit, sys.exit
      trocado e thread num episodios*.py não zeram nenhum portão por CLI; a leitura é a MESMA do import antigo); o tema
-     regenerativa em QUALQUER texto do dict prende; chave a até 2 edições de um marcador é dúvida; lista que mistura
+     Regenerativa não prende e é cobrada pelo CFM; chave a até 2 edições de um marcador é dúvida; lista que mistura
      episódio e elemento fora do padrão é erro de fonte; episódio da lista congelada que some reprova o --conferir.
 Os controles NEGATIVOS não dependem da fila do dia: comparam com o veredito dos dados reais (o que a adição sintética
 trouxe A MAIS) ou usam fila sintética. O veredito dos dados reais é checagem à parte, rotulada "dados reais".
@@ -164,11 +164,16 @@ def bloco_regra():
           tem(pm({"id": "t", "formato": "gravado"}, True, True), "formato 'gravado' exige so_instagram: true"))
     checa("positivo: item NOVO de rosto gravado com so_instagram false reprova",
           tem(pm({"formato": "gravado", "so_instagram": False}, True, True), "formato 'gravado' exige so_instagram: true"))
-    checa("positivo: item NOVO regenerativa com so_instagram false reprova",
-          tem(pm({"formato": "como_funciona", "familia": "regenerativa", "so_instagram": False}, True, True),
-              "familia 'regenerativa' exige so_instagram: true"))
-    checa("positivo: item LEGADO virado regenerativa sem marcador reprova (a exigência vale até para legado)",
-          tem(pm({"familia": "regenerativa"}, False), "exige so_instagram: true"))
+    checa("negativo: item NOVO regenerativa com so_instagram false PASSA (decisão de 16/12/2026: todos os canais)",
+          pm({"formato": "como_funciona", "familia": "regenerativa", "so_instagram": False}, True, True) == []
+          and not D.so_instagram({"familia": "regenerativa", "formato": "como_funciona", "so_instagram": False}))
+    checa("positivo: item NOVO regenerativa sem so_instagram explícito reprova (não declarar não é poder sair)",
+          tem(pm({"formato": "como_funciona", "familia": "regenerativa"}, True, True), "sem `so_instagram` explícito"))
+    checa("positivo: regenerativa com ROSTO GRAVADO e so_instagram false reprova (o rosto continua preso)",
+          tem(pm({"formato": "gravado", "familia": "regenerativa", "so_instagram": False}, True, True),
+              "formato 'gravado' exige so_instagram: true"))
+    checa("positivo: item LEGADO virado rosto gravado sem marcador reprova (a exigência vale até para legado)",
+          tem(pm({"formato": "gravado"}, False), "exige so_instagram: true"))
     checa("positivo: item NOVO sem so_instagram reprova",
           tem(pm({"formato": "como_funciona"}, True, True), "id NOVO sem `so_instagram` explícito"))
     checa("positivo: item NOVO sem formato reprova", tem(pm({"so_instagram": False}, True, True), "id NOVO sem `formato`"))
@@ -185,9 +190,11 @@ def bloco_regra():
 
     # grafia (revisão 09/12/2026): a comparação é normalizada e pelo radical; familia/formato são LISTA FECHADA
     for fam in ("Regenerativa", "regenerativa ", "REGENERATIVA", "regenerativo", "Medicina regenerativa"):
-        checa(f"positivo: familia {fam!r} com so_instagram false reprova (normalizada, pelo radical)",
+        if fam in D.FAMILIAS:
+            continue
+        checa(f"positivo: familia {fam!r} (grafia fora da lista fechada) reprova e PRENDE",
               tem(pm({"formato": "carrossel", "familia": fam, "so_instagram": False}, True, True),
-                  "exige so_instagram: true"))
+                  "fora da lista fechada") and D.so_instagram({"familia": fam, "so_instagram": False}))
     for fmt in ("Gravado", "rosto_gravado", "video_gravado", "Vídeo gravado", "rosto"):
         checa(f"positivo: formato {fmt!r} com so_instagram false reprova (normalizado, pelo radical)",
               tem(pm({"formato": fmt, "so_instagram": False}, True, True), "exige so_instagram: true"))
@@ -258,8 +265,8 @@ def bloco_regra():
     piv = D.problemas_item_vs_episodio
     checa("positivo: episódio só-do-IG e item que não diz so_instagram: true reprova (a fila não afrouxa)",
           tem(piv({"id": "t", "so_instagram": False}, {"so_instagram": True}, True), "não afrouxa"))
-    checa("positivo: episódio regenerativa e item LEGADO sem marcador reprova",
-          tem(piv({"id": "t"}, {"familia": "regenerativa"}, False), "não afrouxa"))
+    checa("positivo: episódio de rosto gravado e item LEGADO sem marcador reprova",
+          tem(piv({"id": "t"}, {"formato": "gravado"}, False), "não afrouxa"))
     checa("positivo: item novo com familia diferente da do episódio reprova",
           tem(piv({"familia": "pediatria", "so_instagram": False}, {"familia": "reconstrucao", "so_instagram": False}, True),
               "familia da fila"))
@@ -289,8 +296,8 @@ def bloco_regra():
           "SÓ do Instagram" in (mf("e_leg", {"id": "e_leg"}, leg, extras=[{"id": "e_leg", "so_instagram": True}]) or ""))
     checa("positivo: consumidor fora do IG — episódio legado REESCRITO sem marcador não sai",
           "REESCRITO" in (mf("e_leg", rw, leg) or ""))
-    checa("positivo: (revisão 2b) o mesmo reescrito com o tema regenerativa no TEXTO é preso ao Instagram",
-          "SÓ do Instagram" in (mf("e_leg", dict(rw, scenes=["Peça nova: medicina regenerativa."]), leg) or ""))
+    checa("positivo: (revisão 2b) o mesmo reescrito em formato gravado é preso ao Instagram",
+          "SÓ do Instagram" in (mf("e_leg", dict(rw, formato="gravado"), leg) or ""))
     checa("positivo: consumidor fora do IG — id legado SÓ como reel/post não vale como episódio legado",
           "sem so_instagram explícito" in (mf("r_leg", {"id": "r_leg"}, leg) or ""))
     checa("negativo: consumidor fora do IG — legado intacto sai; cópias IGUAIS não são ambiguidade; novo com false sai",
@@ -440,32 +447,33 @@ def bloco_portao():
     checa("positivo: rosto gravado com so_instagram false na fila real reprova",
           tem(pr, "t_rosto_gravado: distribuição (fila): formato 'gravado' exige so_instagram: true"), pr[:3])
 
-    # item LEGADO virado regenerativa: uma lâmina pendente REAL, se houver; senão uma sintética (a fila do dia pode não
+    # item LEGADO virado rosto gravado: uma lâmina pendente REAL, se houver; senão uma sintética (a fila do dia pode não
     # ter lâmina pendente — o controle não pode depender disso; revisão 09/12/2026)
     legado_pend = next((r for r in reels if r["id"] not in publicados and not r.get("formato")), None)
     if legado_pend is not None:
-        pr = ce.conferir(reels=[dict(r, familia="regenerativa") if r is legado_pend else r for r in reels], verbose=False)
+        pr = ce.conferir(reels=[dict(r, formato="gravado") if r is legado_pend else r for r in reels], verbose=False)
         alvo = legado_pend["id"]
         kw = {}
     else:
         alvo = "t_lamina_legada"
         kw = dict(legado=legado_mais(leg, reels={alvo}))
-        pr = ce.conferir(reels=reels + [{"id": alvo, "caption": "x", "voz_ia": False, "familia": "regenerativa"}],
+        pr = ce.conferir(reels=reels + [{"id": alvo, "caption": "x", "voz_ia": False, "formato": "gravado"}],
                          verbose=False, **kw)
-    checa(f"positivo: item LEGADO ({alvo}) virado regenerativa sem marcador reprova",
-          tem(pr, f"{alvo}: distribuição (fila): familia 'regenerativa' exige"), pr[:3])
+    checa(f"positivo: item LEGADO ({alvo}) virado rosto gravado sem marcador reprova",
+          tem(pr, f"{alvo}: distribuição (fila): formato 'gravado' exige"), pr[:3])
 
     post = {"id": "t_post_regen", "formato": "carrossel", "familia": "regenerativa", "images": ["images/t.jpg"],
             "caption": "x"}
     pr = ce.conferir(posts=posts + [post], verbose=False)
     checa("positivo: post NOVO regenerativa sem marcador reprova no MESMO portão do publish",
-          tem(pr, "t_post_regen (posts.json): id NOVO sem `so_instagram`") and tem(pr, "t_post_regen (posts.json): familia"),
-          pr[:3])
+          tem(pr, "t_post_regen (posts.json): id NOVO sem `so_instagram`"), pr[:3])
+    pr = ce.conferir(posts=posts + [dict(post, so_instagram=False)], verbose=False)
+    checa("negativo: post NOVO regenerativa com so_instagram false passa (16/12/2026)", novos(pr) == [], novos(pr)[:3])
     pr = ce.conferir(posts=posts + [dict(post, so_instagram=True)], verbose=False)
     checa("negativo: post NOVO regenerativa com so_instagram true passa", novos(pr) == [], novos(pr)[:3])
     pr = ce.conferir(posts=posts + [dict(post, familia="Regenerativa ", so_instagram=False)], verbose=False)
     checa("positivo: post NOVO com familia 'Regenerativa ' (grafia trocada) e so_instagram false reprova",
-          tem(pr, "t_post_regen (posts.json): familia 'Regenerativa ' exige so_instagram: true"), pr[:3])
+          tem(pr, "t_post_regen (posts.json): familia 'Regenerativa ' fora da lista fechada"), pr[:3])
 
     # LEGADO POR LISTA com ids REAIS (os do achado: id que só existe como episódio, só como post)
     so_ep = sorted(set(leg.episodios) - leg.reels - leg.posts - vivos)
@@ -724,8 +732,8 @@ def bloco_escritores():
         m = sai(anexar.entrada, dict(copy.deepcopy(cf), id="t_anexar_sem_marcador"))
         checa("positivo: animado/anexar recusa episódio NOVO sem so_instagram ANTES de olhar o mp4 (não pede 'renderize')",
               m and "so_instagram" in m and "renderize" not in m.lower(), m)
-        m = sai(anexar.entrada, dict(copy.deepcopy(cf), id="t_anexar_regen", familia="regenerativa", so_instagram=False))
-        checa("positivo: animado/anexar recusa regenerativa com so_instagram false", m and "exige so_instagram: true" in m, m)
+        m = sai(anexar.entrada, dict(copy.deepcopy(cf), id="t_anexar_rosto", formato="gravado", so_instagram=False))
+        checa("positivo: animado/anexar recusa rosto gravado com so_instagram false", m and "exige so_instagram: true" in m, m)
     finally:
         anexar.ROOT, checar_dur.duracao_mp4 = salvo
         shutil.rmtree(tmp, ignore_errors=True)
@@ -914,9 +922,9 @@ def bloco_escritores():
             checa(f"positivo: {nome} recusa post NOVO sem formato/so_instagram ANTES do render, sem mexer em posts.json",
                   m and "sem `formato`" in m and "sem `so_instagram`" in m and not slides and ler_json(pj) == posts0, m)
             mod.POSTS = [("t_post_" + nome, [{"variant": "dark"}], "Peça nova",
-                          {"formato": "carrossel", "familia": "regenerativa", "so_instagram": False})]
+                          {"formato": "gravado", "familia": "regenerativa", "so_instagram": False})]
             m = sai(run)
-            checa(f"positivo: {nome} recusa post NOVO regenerativa com so_instagram false",
+            checa(f"positivo: {nome} recusa post NOVO de rosto gravado com so_instagram false",
                   m and "exige so_instagram: true" in m and not slides, m)
             # revisão 2 (A2): a chave torta na especificação é recusada — e, mesmo que o marcador voltasse a lavá-la, a
             # especificação INTEIRA passa pela regra (origem=spec)
@@ -1022,8 +1030,6 @@ def bloco_consumidores():
     casos = [
         ("positivo: variante do YouTube aborta episódio com so_instagram true",
          dict(copy.deepcopy(cf), id="t_yt_true", so_instagram=True), 3, "so_instagram: true"),
-        ("positivo: variante do YouTube aborta familia 'regenerativa'",
-         dict(copy.deepcopy(cf), id="t_yt_regen", familia="regenerativa", so_instagram=False), 3, "familia 'regenerativa'"),
         ("positivo: variante do YouTube aborta formato 'gravado' (rosto)",
          dict(copy.deepcopy(cf), id="t_yt_rosto", formato="gravado", so_instagram=False), 3, "formato 'gravado'"),
         ("positivo: variante do YouTube aborta familia 'Regenerativa' (grafia trocada)",
@@ -1084,7 +1090,7 @@ def bloco_consumidores():
     tmp = tempfile.mkdtemp(prefix="test_distrib_yt_")
     try:
         os.makedirs(os.path.join(tmp, "reels"))
-        escreve(tmp, "seo_t.json", {"t_seo_regen": {"title": "x", "familia": "regenerativa"},
+        escreve(tmp, "seo_t.json", {"t_seo_regen": {"title": "x", "formato": "gravado"},
                                     "t_seo_ok": {"title": "y"}, "t_seo_sem_ep": {"title": "z"}})
         escreve(os.path.join(tmp, "reels"), "_yt_t_yt_rosto.json", {"id": "t_yt_rosto", "so_instagram": True})
         fontes = {"t_seo_regen": {"id": "t_seo_regen", "so_instagram": False},
@@ -1095,7 +1101,7 @@ def bloco_consumidores():
         series = {"t_serie_regen": [("episodios_pos_op.py", fontes["t_serie_regen"])],
                   "t_serie_sem": [("episodios_alongamento.py", fontes["t_serie_sem"])]}
         probs, _n = gy.checar_distribuicao(raiz=tmp, fontes=fontes, legado=leg, ids_series=series, filas={})
-        checa("positivo: gate_youtube reprova metadado seo_*.json de peça regenerativa", tem(probs, "t_seo_regen [seo_t.json]"), probs)
+        checa("positivo: gate_youtube reprova metadado seo_*.json de peça gravada", tem(probs, "t_seo_regen [seo_t.json]"), probs)
         checa("positivo: gate_youtube reprova irmão reels/_yt_ com so_instagram true", tem(probs, "t_yt_rosto [reels/"), probs)
         checa("positivo: gate_youtube reprova episódio só-do-IG numa série do YouTube",
               tem(probs, "t_serie_regen [episodios_pos_op.py]"), probs)
@@ -1130,7 +1136,7 @@ def bloco_consumidores():
                                            ids_series={po0["id"]: [("episodios_pos_op.py", rw)]})
         checa(f"positivo: gate_youtube — episódio LEGADO de série ({po0['id']}) reescrito no lugar sem marcador reprova",
               tem(probs, f"{po0['id']} [episodios_pos_op.py]: peça NOVA (episódio legado REESCRITO"), probs)
-        for k, v in (("familia", "Regenerativa"), ("formato", "video_gravado")):
+        for k, v in (("familia", "Regenerativa"), ("formato", "video_gravado"), ("formato", "gravado")):
             e = {"id": "t_k", k: v, "so_instagram": False}
             probs, _n = gy.checar_distribuicao(raiz=tmp, fontes={"t_k": e}, legado=leg, filas={},
                                                ids_series={"t_k": [("episodios_pos_op.py", e)]})
@@ -1219,9 +1225,9 @@ def bloco_consumidores():
               sai(D.exigir_episodio_para_render, e_pnc, "teste") is None)
         m = sai(D.exigir_episodio_para_render, dict(copy.deepcopy(e_pnc), id="t_render_novo"), "teste")
         checa("positivo: render recusa episódio NOVO sem so_instagram", m and "sem `so_instagram`" in m, m)
-        m = sai(D.exigir_episodio_para_render, dict(copy.deepcopy(e_pnc), id="t_render_regen", familia="regenerativa",
+        m = sai(D.exigir_episodio_para_render, dict(copy.deepcopy(e_pnc), id="t_render_rosto", formato="gravado",
                                                     so_instagram=False), "teste")
-        checa("positivo: render recusa regenerativa com so_instagram false", m and "exige so_instagram: true" in m, m)
+        checa("positivo: render recusa rosto gravado com so_instagram false", m and "exige so_instagram: true" in m, m)
     for rel in ("gerar_reel_voz.py", "gerar_reel_narrativo.py"):
         fn = funcao(rel, "main")
         prox = proximo_apos(fn.body, "epi = get(ep_id)") if fn else ""
@@ -2021,25 +2027,45 @@ def bloco_revisao2b():
           "D.recusar_saida_em_reels(mp4, ep['id'], 'animado/render', padrao=True)" in src
           and src.index("padrao=True") < src.index("os.makedirs(tmp") < src.index("mod.render("), src[:0])
 
-    # H2. o tema regenerativa em QUALQUER texto do dict (R3, valor): 'serie': 'Medicina Regenerativa' passava
-    for rot, extra in (("'serie': 'Medicina Regenerativa'", {"serie": "Medicina Regenerativa"}),
-                       ("legenda com 'regenerativa' dentro de scenes", {"scenes": [{"vo": "Hoje: terapia regenerativa"}]}),
-                       ("chave com erro de digitação 'famlia': 'regenerativa'", {"famlia": "regenerativa"}),
-                       ("'е' cirílico em 'rеgenerativa'", {"tags": ["r\u0435generativa"]}),
-                       ("'REGENERATIVO' em maiúsculas", {"titulo": "MEDICINA REGENERATIVO"}),
-                       ("a palavra numa CHAVE aninhada", {"meta": {"Regenerativa": 1}}),
-                       ("a palavra em bytes", {"b": b"regenerativa"})):
-        e = dict({"id": "t_txt", "familia": "pediatria", "so_instagram": False}, **extra)
-        pm = D.problemas_marcador(e, True)
-        checa(f"positivo: tema regenerativa no texto ({rot}) exige so_instagram: true e PRENDE ao Instagram",
-              tem(pm, "exige so_instagram: true") and tem(pm, "tema regenerativa fora do campo familia") and D.so_instagram(e)
-              and "SÓ do Instagram" in (D.motivo_fora_do_instagram("t_txt", [e], leg) or ""), pm)
-    e = {"id": "t_txt", "familia": "pediatria", "serie": "Medicina Regenerativa", "so_instagram": True}
-    checa("negativo: o mesmo texto com so_instagram true é aceito (a peça fica no Instagram)", D.problemas_marcador(e, True) == [])
-    e_ok = {"id": "t_txt", "familia": "pediatria", "so_instagram": False, "serie": "Medicina esportiva",
-            "scenes": [{"vo": "artrose degenerativa"}, {"vo": "IA generativa"}]}
-    checa("negativo: 'degenerativa', 'generativa' e texto comum não prendem", D.problemas_marcador(e_ok, True) == []
-          and not D.so_instagram(e_ok), D.problemas_marcador(e_ok, True))
+    # H2. (27/12/2026) o tema regenerativa no texto NÃO prende mais: sai para todos os canais (Dr., 16/12) e quem cobra a
+    # forma é o CFM (cfm_guardrails.problemas_regenerativa, abaixo). Chave torta e estrutura funda continuam prendendo.
+    REG = ("regenerativ",)
+    for rot, extra, prende in (("'serie': 'Medicina Regenerativa'", {"serie": "Medicina Regenerativa"}, False),
+                               ("texto dentro de scenes", {"scenes": [{"vo": "Hoje: terapia regenerativa"}]}, False),
+                               ("familia regenerativa", {"familia": "regenerativa"}, False),
+                               ("rosto gravado com o tema", {"formato": "gravado", "familia": "regenerativa"}, True),
+                               ("chave torta 'famlia': 'regenerativa'", {"famlia": "regenerativa"}, True)):
+        e = dict({"id": "t_txt", "familia": "reconstrucao", "so_instagram": False}, **extra)
+        preso = "SÓ do Instagram" in (D.motivo_fora_do_instagram("t_txt", [e], leg) or "")
+        checa(f"{'positivo' if prende else 'negativo'}: regenerativa — {rot} {'PRENDE' if prende else 'não prende'}",
+              D.so_instagram(e) is prende and preso is prende and bool(D.problemas_marcador(e, True)) is prende,
+              D.problemas_marcador(e, True))
+    from cfm_guardrails import auditar, problemas_regenerativa as pr_
+    bom = ("O PRP pode entrar como complemento no tratamento da artrose de joelho do adulto, junto do exercício. "
+           "Quem indica é a avaliação.")
+    checa("negativo: CFM — peça de adulto, PRP como complemento na artrose de joelho, passa",
+          pr_(bom, "JOELHO QUE DÓI", "regenerativa") == [], pr_(bom, "JOELHO QUE DÓI", "regenerativa"))
+    checa("negativo: CFM — 'regenerado' do alongamento não é o tema",
+          pr_("O regenerado precisa de tempo para virar osso firme no filho dela.", "", "pediatria") == [])
+    for rot, a_, msg in (("no título", (bom, "Intervenções Regenerativas", "regenerativa"), "título"),
+                         ("'medicina regenerativa'", ("Medicina regenerativa é complemento.", "", "regenerativa"), "área"),
+                         ("peça de criança", (bom + " Seu filho também.", "", "regenerativa"), "criança"),
+                         ("família pediatria", (bom, "", "pediatria"), "criança"),
+                         ("sem complemento", ("O PRP trata a artrose de joelho.", "", "regenerativa"), "complemento"),
+                         ("evita cirurgia", (bom + " Assim evita a cirurgia.", "", "regenerativa"), "cirurgia"),
+                         ("fora das 4 indicações", ("PRP como complemento na tendinite do ombro.", "", "regenerativa"), "4 indicações")):
+        checa(f"positivo: CFM — Regenerativa {rot} reprova", tem(pr_(*a_), msg), pr_(*a_))
+    v_ = lambda t: {r for s_, r, _d in auditar(t, "publico", False) if s_ == "VIOLACAO"}   # noqa: E731
+    for t_, regra in (("Sou especialista em dor crônica.", "especialista_fora_ot"),
+                      ("Minha subespecialidade é ortopedia pediátrica.", "area_indevida"),
+                      ("Tratamento com células-tronco no joelho.", "terapia_nao_permitida"),
+                      ("Venha conhecer o meu instituto.", "instituto_dele"),
+                      ("Alongamento ósseo não é sobre ficar mais alto.", "estetica_alongamento"),
+                      ("Não é dor: é resultado garantido.", "promessa")):
+        checa(f"positivo: CFM — {t_!r} reprova ({regra})", regra in v_(t_), v_(t_))
+    for t_ in ("Médico especialista em Ortopedia e Traumatologia.", "Instituto de Ortopedia e Traumatologia do HC.",
+               "Isso não é uma promessa de resultado garantido.", "O osso novo do alongamento precisa de tempo."):
+        checa(f"negativo: CFM — {t_!r} passa", v_(t_) == set(), v_(t_))
 
     # H2c. revisão 2c (10/12/2026): os 9 furos de grafia do texto_r2b (versalete, ASCII no lugar do 'i', Cherokee,
     # armênio) e o leet das letras do radical; 'regenerado' (o regenerado ósseo do Ilizarov) continua livre
@@ -2060,9 +2086,8 @@ def bloco_revisao2b():
                         ("leet '3' e '4'", "M3dicina r3g3n3r4tiva"),
                         ("leet '7' e '0' (regenerativo)", "regenera7iv0")):
         e = {"id": "t_novo", "formato": "conversa", "familia": "reconstrucao", "so_instagram": False, "titulo": titulo}
-        pm = D.problemas_marcador(e, True, exige_formato=True)
-        checa(f"positivo (2c): tema no título com {rot} ({titulo!r}) reprova e PRENDE ao Instagram",
-              tem(pm, "tema regenerativa fora do campo familia") and D.so_instagram(e), (pm, D._texto_dobrado(titulo)))
+        checa(f"positivo (2c): o leitor de tema acha {rot} ({titulo!r}) — e, sem radical ligado, a peça não fica presa",
+              D._tem_radical_texto(e["titulo"], REG) and not D.so_instagram(e), D._texto_dobrado(titulo))
     for rot, titulo in (("'regenerado' (regenerado ósseo do Ilizarov)", "O regenerado ósseo no Ilizarov"),
                         ("'REGENERADO' em versalete", "o " + "regenerado".translate(versalete)),
                         ("'regeneração' e 'regenerar'", "Regeneração óssea: regenerar o osso"),
@@ -2070,19 +2095,20 @@ def bloco_revisao2b():
                         ("'generativa' com '!'", "IA generat!va"),
                         ("PRP e ortobiologia (sinônimos: só relatados, não travam)", "PRP: plasma rico em plaquetas; ortobiologia")):
         e = {"id": "t_novo", "formato": "conversa", "familia": "reconstrucao", "so_instagram": False, "titulo": titulo}
-        checa(f"negativo (2c): {rot} não prende", D.problemas_marcador(e, True, exige_formato=True) == []
+        checa(f"negativo (2c): {rot} não é o tema e não prende", not D._tem_radical_texto(titulo, REG)
+              and D.problemas_marcador(e, True, exige_formato=True) == []
               and not D.so_instagram(e), (D.problemas_marcador(e, True, exige_formato=True), D._texto_dobrado(titulo)))
     # dados reais: nenhum texto casa SÓ por causa da dobra/confusáveis (falso positivo novo); 'regenerad*' fica livre
     def _simples(t):
         t = "".join(c for c in unicodedata.normalize("NFKD", t) if not unicodedata.combining(c)).casefold()
         return "".join(c for c in t if c.isalnum())
     reais = [t for d in chaves_de_primeiro_nivel_reais(copias)[0] for t in D._textos(d) if isinstance(t, str)]
-    so_dobra = sorted({t for t in reais if D._tem_radical_texto(t, D.RADICAIS_TEXTO_SO_IG)
-                       and not any(r in _simples(t) for r in D.RADICAIS_TEXTO_SO_IG)})
+    so_dobra = sorted({t for t in reais if D._tem_radical_texto(t, REG)
+                       and not any(r in _simples(t) for r in REG)})
     regenerado = [t for t in reais if "regenerad" in _simples(t)]
     checa(f"dados reais (2c): nenhum dos {len(reais)} textos dos episódios/filas/metadados/irmãos casa o radical só pela "
           f"dobra nova; os {len(regenerado)} com 'regenerad*' não casam",
-          so_dobra == [] and len(regenerado) > 0 and not any(D._tem_radical_texto(t, D.RADICAIS_TEXTO_SO_IG) for t in regenerado),
+          so_dobra == [] and len(regenerado) > 0 and not any(D._tem_radical_texto(t, REG) for t in regenerado),
           (so_dobra[:5], len(regenerado)))
     fundo, raso = "x", "x"
     for _ in range(70):
@@ -2104,11 +2130,6 @@ def bloco_revisao2b():
               tem(p, "t_regen_yt2 [episodios_pos_op.py]: é SÓ do Instagram"), p[:3])
         p, _r = D.conferir_tudo()
         checa("positivo: (real) e reprova o --conferir do CI", tem(p, "t_regen_yt2 (episódio)") and tem(p, "erro de digitação"), p[:3])
-    with no_filho("import episodios_pos_op as _po\n_po.POS_OP.append(dict(_po.POS_OP[0], id='t_serie_regen', "
-                  "serie='Medicina Regenerativa', so_instagram=False))"):
-        p, _n = gy.checar_distribuicao()
-        checa("positivo: (real) 'serie': 'Medicina Regenerativa' numa cópia do POS_OP bloqueia o gate_youtube",
-              tem(p, "t_serie_regen [episodios_pos_op.py]: é SÓ do Instagram"), p[:3])
 
     # H3. chave com erro de digitação ou letra parecida (R3, chave)
     for k, alvo in (("famlia", "familia"), ("famiIia", "familia"), ("fami1ia", "familia"), ("fmailia", "familia"),
@@ -2332,15 +2353,31 @@ def rodar_bloco(fn):
 
 
 def main():
+    # `--bloco nome[,nome]` roda só esses (para dividir em processos paralelos: a suíte inteira passa de 9 min no
+    # Windows). Sem o argumento, roda TUDO — é o que o CI faz.
+    so = sys.argv[sys.argv.index("--bloco") + 1].split(",") if "--bloco" in sys.argv else None
+    if so:
+        fns = {f.__name__: f for f in (bloco_regra, bloco_legado, bloco_portao, bloco_aprovacoes, bloco_escritores,
+                                       bloco_consumidores, bloco_revisao2, bloco_revisao2b)}
+        for nome in so:
+            rodar_bloco(fns[nome])                      # nome errado = KeyError, nunca verde vazio
+        return fechar()
     rodar_bloco(bloco_regra)
     if rodar_bloco(bloco_legado) is None:
         print("\nAUTOTESTE: REPROVOU — a lista legada real não confere; nada mais vale até ela conferir.")
         return 1
     for bloco in (bloco_portao, bloco_aprovacoes, bloco_escritores, bloco_consumidores, bloco_revisao2, bloco_revisao2b):
         rodar_bloco(bloco)
+    return fechar()
+
+
+def fechar():
     falhas = [n for n, ok in RESULTADOS if not ok]
     n_pos = sum(1 for n, _ in RESULTADOS if n.startswith("positivo"))
     n_neg = sum(1 for n, _ in RESULTADOS if n.startswith("negativo"))
+    if not RESULTADOS:
+        print("AUTOTESTE: REPROVOU — nenhuma checagem rodou")
+        return 1
     print(f"\n{len(RESULTADOS) - len(falhas)}/{len(RESULTADOS)} checagens ({n_pos} controles positivos, {n_neg} negativos)")
     if falhas:
         print("AUTOTESTE: REPROVOU — trava morta ou portão reprovando o certo:")
