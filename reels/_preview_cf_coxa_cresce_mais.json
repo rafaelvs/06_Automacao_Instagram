@@ -1,7 +1,7 @@
 {
  "id": "cf_coxa_cresce_mais",
  "hash_episodio": "sha256:e67cbe689fae06cd962eb399945d35cb49390f50a433aa580ae8b5c0e069c13f",
- "hash_motor": "sha256:b36a265cae5d7a54e8a2e1bc7b7f1c68cb6da6b2bb7bbb9a4e913ab581f07689",
+ "hash_motor": "sha256:47404235eff2f22e1b9b6939ebad8a2f9477e40920126828f9252fcbc717ff5e",
  "modulos": [
   "alinhar",
   "base",
@@ -17,6 +17,7 @@
  ],
  "textos_tela": [
   "?",
+  "@rafaelvargasmd",
   "A",
   "A PERNA CRESCE MAIS?",
   "ACONTECE",
@@ -32,14 +33,14 @@
   "COXA",
   "CRESCIMENTO.",
   "CRIANÇA",
-  "CRM-SP 226103 · RQE 137901 · @rafaelvargasmd",
+  "CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901",
   "Conteúdo educativo · não substitui avaliação médica · voz digital (IA)",
   "DA",
   "DE",
   "DEPOIS",
   "DIFERENÇA",
-  "Dr. Rafael Vargas · Médico ortopedista",
-  "Dr. Rafael Vargas · Médico · CRM-SP 226103 · RQE 137901",
+  "Dr. Rafael Vargas · Médico",
+  "Dr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901",
   "E",
   "ESSA",
   "ESSE",
@@ -93,5 +94,5 @@
   "desenho ilustrativo"
  ],
  "dur": 30.47,
- "renderizado_em": "2026-12-21T23:53:49+00:00"
+ "renderizado_em": "2026-12-27T10:23:11+00:00"
 }
