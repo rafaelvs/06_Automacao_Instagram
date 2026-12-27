@@ -1,7 +1,7 @@
 {
  "id": "cf_var_sentar_w",
  "hash_episodio": "sha256:f0d1d4d08b6385d654a61f633c9da78dd3bae10e512c3a521534372514532336",
- "hash_motor": "sha256:ef36056e8f29ae7cf9181267bcc800e3ad6c212fcf619d7c1c36adf9a6d4c282",
+ "hash_motor": "sha256:12ea93082a3796464a9e098e72672b2e39bf62a694067406358e4213d3bd7b4e",
  "modulos": [
   "alinhar",
   "base",
@@ -19,6 +19,7 @@
   "voz"
  ],
  "textos_tela": [
+  "@rafaelvargasmd",
   "A",
   "ANULADO",
   "ANULADO:",
@@ -34,7 +35,7 @@
   "CORRIGIR",
   "CRESCIMENTO.",
   "CRIANÇA",
-  "CRM-SP 226103 · RQE 137901 · @rafaelvargasmd",
+  "CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901",
   "Conteúdo educativo · não substitui avaliação médica · voz digital (IA)",
   "DE",
   "DEIXA",
@@ -44,8 +45,8 @@
   "DO",
   "DOR",
   "DOR,",
-  "Dr. Rafael Vargas · Médico ortopedista",
-  "Dr. Rafael Vargas · Médico · CRM-SP 226103 · RQE 137901",
+  "Dr. Rafael Vargas · Médico",
+  "Dr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901",
   "E",
   "EM",
   "ESSE",
@@ -103,5 +104,5 @@
   "É"
  ],
  "dur": 38.13,
- "renderizado_em": "2026-12-21T23:55:13+00:00"
+ "renderizado_em": "2026-12-27T10:23:11+00:00"
 }
