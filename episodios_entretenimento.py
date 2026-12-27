@@ -4058,4 +4058,41 @@ EPISODIOS_ENTRETENIMENTO = [
             "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
         ),
     },
+    # frente nova (texto e desenho aprovados em 16/12/2026; o vídeo ainda depende do OK do Dr.)
+    {
+        "id": "cf_laudo_coluna",
+        "formato": "como_funciona",
+        "serie": "Como funciona",
+        "tema": "laudo_coluna",
+        "familia": "reconstrucao",
+        "so_instagram": False,
+        "cena": "cf_laudo_coluna",
+        "gancho": [
+            "LAUDO DE COLUNA:",
+            "NEM TUDO EXPLICA A DOR"
+        ],
+        "tela": [
+            "LAUDO (ESQUEMA)",
+            "PROTRUSÃO",
+            "ABAULAMENTO",
+            "TAMBÉM EM QUEM NÃO TEM DOR",
+            "LAUDO + HISTÓRIA + EXAME FÍSICO",
+            "PRONTO-SOCORRO NA HORA",
+            "URINAR OU EVACUAR",
+            "ENTRE AS COXAS",
+            "AS DUAS PERNAS",
+            "DOR NO PEITO",
+            "ACIDENTE GRAVE"
+        ],
+        "roteiro": [
+            "Laudo de coluna com protrusão e abaulamento? A sua dor é real, mas nem tudo o que aparece no laudo explica essa dor.",
+            "Esses achados também são comuns em quem não sente dor.",
+            "Por isso, o laudo se lê junto com a sua história e o exame físico.",
+            "Pronto-socorro na hora se, com a dor, mudar o jeito de urinar ou evacuar, adormecer entre as coxas, ou se as duas pernas ficarem fracas ou dormentes.",
+            "Dor no peito junto, ou depois de um acidente grave: também.",
+            "Manda pra quem se assustou com um laudo."
+        ],
+        "cta": "Manda pra quem se assustou com um laudo.",
+        "legenda": "Laudo de coluna com \"protrusão\", \"abaulamento\" ou \"alterações degenerativas\" assusta. A sua dor é real, mas nem tudo o que aparece no laudo explica essa dor: esses achados também são comuns em quem não sente dor nas costas. Uma revisão de 33 estudos com pessoas sem dor estimou o abaulamento em 30% aos 20 anos e em 84% aos 80. Até os 50 anos, abaulamento e protrusão aparecem mais em quem tem dor; por isso é \"nem tudo\", e não \"nada\". O laudo se lê junto com a sua história e o exame físico.\n\nPronto-socorro na hora, se com a dor nas costas surgir ou piorar:\n• mudança para urinar ou evacuar: dificuldade, não sentir a vontade ou perder o controle\n• dormência entre as coxas, na região genital ou no ânus\n• dor, fraqueza ou dormência nas duas pernas\n• mudança na sensibilidade genital, na ereção, na ejaculação ou no orgasmo\nE também: dor no peito junto, ou dor depois de um acidente grave.\n\nConsulta urgente: febre, calafrio ou mal-estar com a dor; dor forte que começa de repente ou piora rápido; fraqueza numa perna, forte ou piorando; dor nova nas costas em quem já teve câncer.\n\nMarque uma consulta: perda de peso sem motivo; dor que não alivia com repouso, piora à noite ou não melhora em algumas semanas.\n\nA coluna e o laudo do vídeo são esquemas: não são exame de paciente.\n\nManda pra quem se assustou com um laudo.\n\nFonte: Brinjikji e colaboradores, AJNR, 2015 (duas revisões). Contains public sector information licensed under the Open Government Licence v3.0.\nNarração com voz digital (IA).\nDr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901\nConteúdo educativo; não substitui avaliação individual."
+    },
 ]
