@@ -1,7 +1,7 @@
 {
  "id": "cf_cisto_joelho",
  "hash_episodio": "sha256:e4f1c3fb61d27e3e5d9573813fe5ca2a1e0bb1cb5ca4efdb34a5f5554e6bf698",
- "hash_motor": "sha256:60c6ad8b6d16703f864860e84b5220572080a439290f08ee7e6528e2e069ccc6",
+ "hash_motor": "sha256:fe29a5b152a064e71b85f842f3fbce01f87937744ca0e6e05b877e459ee3310a",
  "modulos": [
   "alinhar",
   "base",
@@ -16,6 +16,7 @@
   "voz"
  ],
  "textos_tela": [
+  "@rafaelvargasmd",
   "ACHOU",
   "ACOMPANHA,",
   "ACOMPANHAR",
@@ -43,7 +44,7 @@
   "CRESCE RÁPIDO",
   "CRIANÇA?",
   "CRIANÇAS,",
-  "CRM-SP 226103 · RQE 137901 · @rafaelvargasmd",
+  "CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901",
   "Conteúdo educativo · não substitui avaliação médica · voz digital (IA)",
   "DA",
   "DA CRIANÇA: É GRAVE?",
@@ -56,8 +57,8 @@
   "DOR",
   "DOR QUE ACORDA À NOITE",
   "DURO,",
-  "Dr. Rafael Vargas · Médico ortopedista",
-  "Dr. Rafael Vargas · Médico · CRM-SP 226103 · RQE 137901",
+  "Dr. Rafael Vargas · Médico",
+  "Dr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901",
   "E,",
   "EM",
   "EM MUITAS CRIANÇAS",
@@ -104,5 +105,5 @@
   "É"
  ],
  "dur": 32.0,
- "renderizado_em": "2026-12-21T23:55:15+00:00"
+ "renderizado_em": "2026-12-27T10:24:07+00:00"
 }
