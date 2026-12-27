@@ -1,7 +1,7 @@
 {
  "id": "cf_laudo_coluna",
  "hash_episodio": "sha256:ca3d73158eb634a2a5696d52476898db7cd46816b8015f47cc47d986ac7775d5",
- "hash_motor": "sha256:28ca7d7ca26e0942a0bbf668cf45d4385a38ca34518ed2d3e28981ef6f64fca8",
+ "hash_motor": "sha256:4693d7d4230e7da537dbcf05ca9cd32aa7c3d3f82434486bec0fb11efdf8576e",
  "modulos": [
   "alinhar",
   "base",
@@ -104,5 +104,5 @@
   "É"
  ],
  "dur": 37.8,
- "renderizado_em": "2026-12-27T10:51:30+00:00"
+ "renderizado_em": "2026-12-27T10:55:37+00:00"
 }
