@@ -1,7 +1,7 @@
 {
  "id": "cf_mito_colou_torto",
  "hash_episodio": "sha256:da93211ce329bbb3add269983f810fd397409a201f89f0d0c127efb917c9688f",
- "hash_motor": "sha256:a5fe91879ef7970f78c0537e01adf0d41727d1875a3d13ab1513ef42f62b9b4f",
+ "hash_motor": "sha256:586f6cd9c3ceaf6aec3e0c007d7b2b4cc0bf166774cc35bf141f3c1db60a2527",
  "modulos": [
   "alinhar",
   "base",
@@ -16,6 +16,7 @@
   "voz"
  ],
  "textos_tela": [
+  "@rafaelvargasmd",
   "A",
   "ALINHANDO",
   "AVALIAÇÃO.",
@@ -29,15 +30,15 @@
   "CRESCE E SE REFAZ",
   "CRESCIMENTO,",
   "CRIANÇA",
-  "CRM-SP 226103 · RQE 137901 · @rafaelvargasmd",
+  "CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901",
   "Conteúdo educativo · não substitui avaliação médica · voz digital (IA)",
   "DA",
   "DAS",
   "DE",
   "DESVIO",
   "DESVIO GRANDE",
-  "Dr. Rafael Vargas · Médico ortopedista",
-  "Dr. Rafael Vargas · Médico · CRM-SP 226103 · RQE 137901",
+  "Dr. Rafael Vargas · Médico",
+  "Dr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901",
   "E",
   "ELE",
   "FICA ASSIM PRA SEMPRE?",
@@ -91,5 +92,5 @@
   "À"
  ],
  "dur": 30.27,
- "renderizado_em": "2026-11-29T04:09:40+00:00"
+ "renderizado_em": "2026-12-27T10:23:01+00:00"
 }
