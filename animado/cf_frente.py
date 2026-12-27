@@ -40,6 +40,7 @@ def interface_frente(cv, t, T, blocos, destaque, nota="", y_legenda=1395):
         return
     a = prog(t, t_cta, t_cta + 0.35)
     cv.drawRect(skia.Rect(0, 0, W, H), paint(BG_OUT, int(175 * a)))
-    legenda(cv, blocos, t, destaque, y_base=700, tam=92)
+    if t >= T["manda"] - 0.02:                    # antes disso o bloco ainda é o da fala anterior: não sobe para o centro
+        legenda(cv, blocos, t, destaque, y_base=700, tam=92)
     aviao(cv, t, T["manda"] + 0.2)
     cartao_id(cv, a, y=1018, nota=nota)
