@@ -2879,11 +2879,21 @@
       "rotulo_ia": true,
       "capa": "ajustada",
       "formato": "como_funciona"
+    },
+    {
+      "id": "cf_osso_nuvem",
+      "kind": "reel",
+      "media_id": "18042358031903247",
+      "at": "2026-12-28T21:25:04.177827+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "capa": "ajustada",
+      "formato": "como_funciona"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-27",
+  "last_reel_date": "2026-12-28",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
