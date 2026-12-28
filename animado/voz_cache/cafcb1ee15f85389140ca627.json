@@ -1,0 +1,467 @@
+{
+ "versao": 2,
+ "chave": "cafcb1ee15f85389140ca627",
+ "engine": "gemini",
+ "voz": "Sadaltager",
+ "modelo": "gemini-2.5-flash-tts",
+ "prompt": "Narre em português do Brasil, como um médico ortopedista explicando com calma e clareza para pais num vídeo curto de redes sociais: tom acolhedor, natural, ritmo levemente animado, sem exagero.",
+ "ritmo": "+10%",
+ "taxa": 1.05,
+ "gerado_em": "2026-12-28T14:35:12+00:00",
+ "texto": "Chama o VAR! Tapete solto no corredor: pode?\nAnulado: é um tropeço esperando.\nBanheiro sem barra, para quem já caiu: pode?\nAnulado: barra no box e perto do vaso.\nLevantar de madrugada no escuro: pode?\nAnulado: luz no caminho.\nChinelo frouxo: pode?\nAnulado: calçado firme, que prenda o calcanhar.\nExercício de força e equilíbrio: pode?\nValidado! Com orientação.\nManda pra quem tem pai ou mãe que já caiu.",
+ "duracao": 34.094,
+ "alinhamento": {
+  "modelo_whisper": "small",
+  "fracao": 1.0,
+  "buraco": 0,
+  "inseridas": [
+   {
+    "w": "O",
+    "t": 25.52,
+    "depois_de": 48
+   }
+  ],
+  "omitidas": [],
+  "trocadas": [],
+  "inseridas_pontas": [],
+  "tomada_aceita": 1,
+  "tomadas": [
+   {
+    "tomada": 0,
+    "dur": 34.29,
+    "problemas": [
+     "voz fora das palavras alinhadas (palavra não reconhecida, repetição ou tempo errado — o corte de silêncio comeria fala): [{'de': 1.65, 'ate': 1.77, 'onde': \"depois de 'VAR!'\"}]"
+    ],
+    "fracao": 1.0,
+    "buraco": 0,
+    "inseridas": [],
+    "omitidas": [],
+    "trocadas": []
+   },
+   {
+    "tomada": 1,
+    "dur": 34.09,
+    "problemas": [],
+    "fracao": 1.0,
+    "buraco": 0,
+    "inseridas": [
+     "O"
+    ],
+    "omitidas": [],
+    "trocadas": []
+   }
+  ]
+ },
+ "palavras": [
+  {
+   "t": 0.25,
+   "d": 0.37,
+   "w": "Chama",
+   "casada": true
+  },
+  {
+   "t": 0.62,
+   "d": 0.18,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 0.8,
+   "d": 0.56,
+   "w": "VAR!",
+   "casada": true
+  },
+  {
+   "t": 1.74,
+   "d": 0.38,
+   "w": "Tapete",
+   "casada": true
+  },
+  {
+   "t": 2.12,
+   "d": 0.46,
+   "w": "solto",
+   "casada": true
+  },
+  {
+   "t": 2.58,
+   "d": 0.12,
+   "w": "no",
+   "casada": true
+  },
+  {
+   "t": 2.7,
+   "d": 0.65,
+   "w": "corredor:",
+   "casada": true
+  },
+  {
+   "t": 3.65,
+   "d": 0.42,
+   "w": "pode?",
+   "casada": true
+  },
+  {
+   "t": 4.45,
+   "d": 0.75,
+   "w": "Anulado:",
+   "casada": true
+  },
+  {
+   "t": 5.43,
+   "d": 0.09,
+   "w": "é",
+   "casada": true
+  },
+  {
+   "t": 5.52,
+   "d": 0.1,
+   "w": "um",
+   "casada": true
+  },
+  {
+   "t": 5.67,
+   "d": 0.51,
+   "w": "tropeço",
+   "casada": true
+  },
+  {
+   "t": 6.18,
+   "d": 0.65,
+   "w": "esperando.",
+   "casada": true
+  },
+  {
+   "t": 7.43,
+   "d": 0.45,
+   "w": "Banheiro",
+   "casada": true
+  },
+  {
+   "t": 7.88,
+   "d": 0.26,
+   "w": "sem",
+   "casada": true
+  },
+  {
+   "t": 8.14,
+   "d": 0.47,
+   "w": "barra,",
+   "casada": true
+  },
+  {
+   "t": 8.76,
+   "d": 0.08,
+   "w": "para",
+   "casada": true
+  },
+  {
+   "t": 8.84,
+   "d": 0.18,
+   "w": "quem",
+   "casada": true
+  },
+  {
+   "t": 9.02,
+   "d": 0.26,
+   "w": "já",
+   "casada": true
+  },
+  {
+   "t": 9.33,
+   "d": 0.55,
+   "w": "caiu:",
+   "casada": true
+  },
+  {
+   "t": 10.13,
+   "d": 0.38,
+   "w": "pode?",
+   "casada": true
+  },
+  {
+   "t": 10.88,
+   "d": 0.72,
+   "w": "Anulado:",
+   "casada": true
+  },
+  {
+   "t": 11.84,
+   "d": 0.32,
+   "w": "barra",
+   "casada": true
+  },
+  {
+   "t": 12.16,
+   "d": 0.12,
+   "w": "no",
+   "casada": true
+  },
+  {
+   "t": 12.28,
+   "d": 0.34,
+   "w": "box",
+   "casada": true
+  },
+  {
+   "t": 12.66,
+   "d": 0.32,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 13.09,
+   "d": 0.23,
+   "w": "perto",
+   "casada": true
+  },
+  {
+   "t": 13.33,
+   "d": 0.15,
+   "w": "do",
+   "casada": true
+  },
+  {
+   "t": 13.48,
+   "d": 0.47,
+   "w": "vaso.",
+   "casada": true
+  },
+  {
+   "t": 14.52,
+   "d": 0.72,
+   "w": "Levantar",
+   "casada": true
+  },
+  {
+   "t": 15.24,
+   "d": 0.18,
+   "w": "de",
+   "casada": true
+  },
+  {
+   "t": 15.42,
+   "d": 0.52,
+   "w": "madrugada",
+   "casada": true
+  },
+  {
+   "t": 15.94,
+   "d": 0.2,
+   "w": "no",
+   "casada": true
+  },
+  {
+   "t": 16.14,
+   "d": 0.52,
+   "w": "escuro:",
+   "casada": true
+  },
+  {
+   "t": 17.02,
+   "d": 0.39,
+   "w": "pode?",
+   "casada": true
+  },
+  {
+   "t": 17.77,
+   "d": 0.7,
+   "w": "Anulado:",
+   "casada": true
+  },
+  {
+   "t": 18.7,
+   "d": 0.3,
+   "w": "luz",
+   "casada": true
+  },
+  {
+   "t": 19.0,
+   "d": 0.16,
+   "w": "no",
+   "casada": true
+  },
+  {
+   "t": 19.16,
+   "d": 0.55,
+   "w": "caminho.",
+   "casada": true
+  },
+  {
+   "t": 20.21,
+   "d": 0.47,
+   "w": "Chinelo",
+   "casada": true
+  },
+  {
+   "t": 20.68,
+   "d": 0.57,
+   "w": "frouxo:",
+   "casada": true
+  },
+  {
+   "t": 21.52,
+   "d": 0.39,
+   "w": "pode?",
+   "casada": true
+  },
+  {
+   "t": 22.24,
+   "d": 0.71,
+   "w": "Anulado:",
+   "casada": true
+  },
+  {
+   "t": 23.23,
+   "d": 0.49,
+   "w": "calçado",
+   "casada": true
+  },
+  {
+   "t": 23.72,
+   "d": 0.72,
+   "w": "firme,",
+   "casada": true
+  },
+  {
+   "t": 24.44,
+   "d": 0.07,
+   "w": "que",
+   "casada": true
+  },
+  {
+   "t": 24.64,
+   "d": 0.28,
+   "w": "prenda",
+   "casada": true
+  },
+  {
+   "t": 24.92,
+   "d": 0.08,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 25.04,
+   "d": 0.64,
+   "w": "calcanhar.",
+   "casada": true
+  },
+  {
+   "t": 26.22,
+   "d": 0.62,
+   "w": "Exercício",
+   "casada": true
+  },
+  {
+   "t": 26.84,
+   "d": 0.1,
+   "w": "de",
+   "casada": true
+  },
+  {
+   "t": 26.94,
+   "d": 0.38,
+   "w": "força",
+   "casada": true
+  },
+  {
+   "t": 27.32,
+   "d": 0.26,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 27.58,
+   "d": 0.6,
+   "w": "equilíbrio:",
+   "casada": true
+  },
+  {
+   "t": 28.43,
+   "d": 0.4,
+   "w": "pode?",
+   "casada": true
+  },
+  {
+   "t": 29.1,
+   "d": 0.99,
+   "w": "Validado!",
+   "casada": true
+  },
+  {
+   "t": 30.21,
+   "d": 0.09,
+   "w": "Com",
+   "casada": true
+  },
+  {
+   "t": 30.3,
+   "d": 0.87,
+   "w": "orientação.",
+   "casada": true
+  },
+  {
+   "t": 31.65,
+   "d": 0.37,
+   "w": "Manda",
+   "casada": true
+  },
+  {
+   "t": 32.05,
+   "d": 0.07,
+   "w": "pra",
+   "casada": true
+  },
+  {
+   "t": 32.12,
+   "d": 0.2,
+   "w": "quem",
+   "casada": true
+  },
+  {
+   "t": 32.32,
+   "d": 0.14,
+   "w": "tem",
+   "casada": true
+  },
+  {
+   "t": 32.46,
+   "d": 0.32,
+   "w": "pai",
+   "casada": true
+  },
+  {
+   "t": 32.78,
+   "d": 0.14,
+   "w": "ou",
+   "casada": true
+  },
+  {
+   "t": 32.92,
+   "d": 0.2,
+   "w": "mãe",
+   "casada": true
+  },
+  {
+   "t": 33.12,
+   "d": 0.24,
+   "w": "que",
+   "casada": true
+  },
+  {
+   "t": 33.36,
+   "d": 0.24,
+   "w": "já",
+   "casada": true
+  },
+  {
+   "t": 33.6,
+   "d": 0.47,
+   "w": "caiu.",
+   "casada": true
+  }
+ ],
+ "amostras": 1636496,
+ "pcm_sha256": "9d6e1c10d3dbaf73736c13fb209fc26f56fa7d89e9aab2ac0c1aa2f8d17680b1"
+}
