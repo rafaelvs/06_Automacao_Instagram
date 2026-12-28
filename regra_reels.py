@@ -200,6 +200,16 @@ REEL_DO_DIA_PADRAO = {
     dt.date(2026, 11, 16): "cv_pinos",          # seg (tema pinos: último em 03/11)
     # 27/11 cv_gesso_filho RETIRADO (16/11/2026): o Rafael aposentou o formato CONVERSA depois que o
     # cv_pinos "flopou totalmente" — "nem vamos tentar mais nada com ele". As cv_* não publicadas saíram do reels.json.
+    # 28/12/2026: datas do PDF de roteiros que o Rafael aprovou ("aprovado"); sem isto o rodízio 2:1 trocava a ordem.
+    dt.date(2026, 12, 29): "cf_var_sentar_w",
+    dt.date(2026, 12, 31): "cf_mito_colou_torto",
+    dt.date(2027, 1, 2): "cf_qualdosdois_perna_o",
+    dt.date(2027, 1, 5): "cf_cameralenta_skate_punho",
+    dt.date(2027, 1, 7): "cf_cameralenta_cotovelo_tenista",
+    dt.date(2027, 1, 9): "cf_var_metal_osso",
+    dt.date(2027, 1, 12): "cf_cameralenta_pe_no_raio",
+    dt.date(2027, 1, 14): "cf_cameralenta_tornozelo",
+    dt.date(2027, 1, 16): "cf_var_casa_segura",
 }
 
 

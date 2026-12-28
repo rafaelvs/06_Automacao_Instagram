@@ -532,11 +532,11 @@ def teste_trocas_de_dia():
         assert r[sex13].startswith("cf") and r[sab14].startswith("k"), ("CONTROLE: sem troca", r)
         r = dict(projeta_reels(fila, [], dt.date(2026, 11, 15), False, horizonte_dias=2))
         assert r[dt.date(2026, 11, 16)].startswith("cf"), ("CONTROLE: conversa suspensa não sai", r)
-        # ids fixos existem na fila real e são conversas
+        # ids fixos existem na fila real e o formato cabe no dia (28/12/2026: não só conversa)
         fila_real = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "reels.json"), encoding="utf-8"))
         por = {x["id"]: x for x in fila_real}
         for d, i in fixos.items():
-            assert i in por and formato(por[i]) == "conversa" and d.weekday() in regra_reels.DIAS_COMO_FUNCIONA \
+            assert i in por and regra_reels.grupo_do_formato(formato(por[i])) == regra_reels.grupo_do_dia(d) \
                 and d not in trocas, ("reel do dia inválido", d, i)
     finally:
         for kk, v in antes.items():
