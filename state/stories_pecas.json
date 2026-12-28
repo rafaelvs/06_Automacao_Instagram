@@ -802,6 +802,106 @@
       "story": "stn_maratona_osso",
       "parte": 0,
       "kind": "story_nova"
+    },
+    "18115807916104956": {
+      "id": "18115807916104956",
+      "quando": "2026-12-27T10:46",
+      "tipo": "IMAGE",
+      "views": 105,
+      "reach": 94,
+      "replies": 0,
+      "shares": 0,
+      "navigation": 99,
+      "follows": 0,
+      "profile_visits": 0,
+      "navegacao": {
+        "tap_back": 6,
+        "swipe_forward": 3,
+        "tap_forward": 82,
+        "tap_exit": 8
+      },
+      "medido_em": "2026-12-28T09:13:39+00:00",
+      "idade_h": 22.5
+    },
+    "18140222257663426": {
+      "id": "18140222257663426",
+      "quando": "2026-12-27T10:46",
+      "tipo": "IMAGE",
+      "views": 115,
+      "reach": 98,
+      "replies": 1,
+      "shares": 0,
+      "navigation": 109,
+      "follows": 0,
+      "profile_visits": 0,
+      "navegacao": {
+        "swipe_forward": 3,
+        "tap_forward": 95,
+        "tap_back": 8,
+        "tap_exit": 3
+      },
+      "medido_em": "2026-12-28T09:13:39+00:00",
+      "idade_h": 22.5
+    },
+    "17874165975660249": {
+      "id": "17874165975660249",
+      "quando": "2026-12-27T10:46",
+      "tipo": "IMAGE",
+      "views": 119,
+      "reach": 103,
+      "replies": 1,
+      "shares": 0,
+      "navigation": 110,
+      "follows": 0,
+      "profile_visits": 1,
+      "navegacao": {
+        "tap_exit": 5,
+        "tap_back": 4,
+        "tap_forward": 95,
+        "swipe_forward": 6
+      },
+      "medido_em": "2026-12-28T09:13:39+00:00",
+      "idade_h": 22.5
+    },
+    "17935836801429886": {
+      "id": "17935836801429886",
+      "quando": "2026-12-27T10:45",
+      "tipo": "IMAGE",
+      "views": 134,
+      "reach": 115,
+      "replies": 1,
+      "shares": 0,
+      "navigation": 127,
+      "follows": 0,
+      "profile_visits": 1,
+      "navegacao": {
+        "tap_exit": 9,
+        "tap_forward": 104,
+        "swipe_forward": 8,
+        "tap_back": 6
+      },
+      "medido_em": "2026-12-28T09:13:39+00:00",
+      "idade_h": 22.5
+    },
+    "18112751141646135": {
+      "id": "18112751141646135",
+      "quando": "2026-12-27T10:45",
+      "tipo": "IMAGE",
+      "views": 146,
+      "reach": 124,
+      "replies": 0,
+      "shares": 0,
+      "navigation": 121,
+      "follows": 0,
+      "profile_visits": 0,
+      "navegacao": {
+        "tap_back": 1,
+        "tap_exit": 6,
+        "swipe_forward": 18,
+        "tap_forward": 96
+      },
+      "medido_em": "2026-12-28T09:13:39+00:00",
+      "idade_h": 22.5
     }
   }
 }
