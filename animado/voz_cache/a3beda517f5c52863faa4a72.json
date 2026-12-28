@@ -1,0 +1,533 @@
+{
+ "versao": 2,
+ "chave": "a3beda517f5c52863faa4a72",
+ "engine": "gemini",
+ "voz": "Sadaltager",
+ "modelo": "gemini-2.5-flash-tts",
+ "prompt": "Narre em português do Brasil, como um médico ortopedista explicando com calma e clareza para pais num vídeo curto de redes sociais: tom acolhedor, natural, ritmo levemente animado, sem exagero.",
+ "ritmo": "+10%",
+ "taxa": 1.05,
+ "gerado_em": "2026-12-28T14:34:06+00:00",
+ "texto": "Quem tem artrose no joelho deve parar de se mexer?\nEm geral, é o contrário. O exercício orientado costuma aliviar um pouco a dor e ajudar nas tarefas do dia.\nE os estudos não mostraram que ele prejudique a cartilagem.\nMúsculo mais forte ajuda a proteger o joelho.\nComece leve e aumente aos poucos, com orientação.\nJoelho muito inchado, quente, travado, ou que não aguenta o peso: avaliação antes de treinar.\nManda pra quem parou de caminhar com medo do joelho.",
+ "duracao": 30.476,
+ "alinhamento": {
+  "modelo_whisper": "small",
+  "fracao": 1.0,
+  "buraco": 0,
+  "inseridas": [
+   {
+    "w": "a",
+    "t": 25.46,
+    "depois_de": 66
+   }
+  ],
+  "omitidas": [],
+  "trocadas": [],
+  "inseridas_pontas": [],
+  "tomada_aceita": 0,
+  "tomadas": [
+   {
+    "tomada": 0,
+    "dur": 30.48,
+    "problemas": [],
+    "fracao": 1.0,
+    "buraco": 0,
+    "inseridas": [
+     "a"
+    ],
+    "omitidas": [],
+    "trocadas": []
+   }
+  ]
+ },
+ "palavras": [
+  {
+   "t": 0.3,
+   "d": 0.12,
+   "w": "Quem",
+   "casada": true
+  },
+  {
+   "t": 0.42,
+   "d": 0.24,
+   "w": "tem",
+   "casada": true
+  },
+  {
+   "t": 0.66,
+   "d": 0.44,
+   "w": "artrose",
+   "casada": true
+  },
+  {
+   "t": 1.1,
+   "d": 0.2,
+   "w": "no",
+   "casada": true
+  },
+  {
+   "t": 1.3,
+   "d": 0.42,
+   "w": "joelho",
+   "casada": true
+  },
+  {
+   "t": 1.72,
+   "d": 0.36,
+   "w": "deve",
+   "casada": true
+  },
+  {
+   "t": 2.08,
+   "d": 0.46,
+   "w": "parar",
+   "casada": true
+  },
+  {
+   "t": 2.54,
+   "d": 0.22,
+   "w": "de",
+   "casada": true
+  },
+  {
+   "t": 2.76,
+   "d": 0.12,
+   "w": "se",
+   "casada": true
+  },
+  {
+   "t": 2.88,
+   "d": 0.45,
+   "w": "mexer?",
+   "casada": true
+  },
+  {
+   "t": 3.75,
+   "d": 0.17,
+   "w": "Em",
+   "casada": true
+  },
+  {
+   "t": 3.92,
+   "d": 0.38,
+   "w": "geral,",
+   "casada": true
+  },
+  {
+   "t": 4.3,
+   "d": 0.08,
+   "w": "é",
+   "casada": true
+  },
+  {
+   "t": 4.38,
+   "d": 0.08,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 4.49,
+   "d": 0.58,
+   "w": "contrário.",
+   "casada": true
+  },
+  {
+   "t": 5.36,
+   "d": 0.1,
+   "w": "O",
+   "casada": true
+  },
+  {
+   "t": 5.46,
+   "d": 0.5,
+   "w": "exercício",
+   "casada": true
+  },
+  {
+   "t": 5.96,
+   "d": 0.54,
+   "w": "orientado",
+   "casada": true
+  },
+  {
+   "t": 6.5,
+   "d": 0.52,
+   "w": "costuma",
+   "casada": true
+  },
+  {
+   "t": 7.02,
+   "d": 0.6,
+   "w": "aliviar",
+   "casada": true
+  },
+  {
+   "t": 7.62,
+   "d": 0.19,
+   "w": "um",
+   "casada": true
+  },
+  {
+   "t": 7.85,
+   "d": 0.15,
+   "w": "pouco",
+   "casada": true
+  },
+  {
+   "t": 8.0,
+   "d": 0.18,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 8.18,
+   "d": 0.21,
+   "w": "dor",
+   "casada": true
+  },
+  {
+   "t": 8.62,
+   "d": 0.1,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 8.72,
+   "d": 0.36,
+   "w": "ajudar",
+   "casada": true
+  },
+  {
+   "t": 9.08,
+   "d": 0.22,
+   "w": "nas",
+   "casada": true
+  },
+  {
+   "t": 9.3,
+   "d": 0.42,
+   "w": "tarefas",
+   "casada": true
+  },
+  {
+   "t": 9.72,
+   "d": 0.14,
+   "w": "do",
+   "casada": true
+  },
+  {
+   "t": 9.86,
+   "d": 0.33,
+   "w": "dia.",
+   "casada": true
+  },
+  {
+   "t": 10.59,
+   "d": 0.09,
+   "w": "E",
+   "casada": true
+  },
+  {
+   "t": 10.68,
+   "d": 0.08,
+   "w": "os",
+   "casada": true
+  },
+  {
+   "t": 10.76,
+   "d": 0.52,
+   "w": "estudos",
+   "casada": true
+  },
+  {
+   "t": 11.28,
+   "d": 0.24,
+   "w": "não",
+   "casada": true
+  },
+  {
+   "t": 11.52,
+   "d": 0.6,
+   "w": "mostraram",
+   "casada": true
+  },
+  {
+   "t": 12.12,
+   "d": 0.16,
+   "w": "que",
+   "casada": true
+  },
+  {
+   "t": 12.28,
+   "d": 0.14,
+   "w": "ele",
+   "casada": true
+  },
+  {
+   "t": 12.42,
+   "d": 0.68,
+   "w": "prejudique",
+   "casada": true
+  },
+  {
+   "t": 13.1,
+   "d": 0.12,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 13.22,
+   "d": 0.66,
+   "w": "cartilagem.",
+   "casada": true
+  },
+  {
+   "t": 14.37,
+   "d": 0.45,
+   "w": "Músculo",
+   "casada": true
+  },
+  {
+   "t": 14.82,
+   "d": 0.2,
+   "w": "mais",
+   "casada": true
+  },
+  {
+   "t": 15.02,
+   "d": 0.36,
+   "w": "forte",
+   "casada": true
+  },
+  {
+   "t": 15.4,
+   "d": 0.56,
+   "w": "ajuda",
+   "casada": true
+  },
+  {
+   "t": 15.96,
+   "d": 0.22,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 16.18,
+   "d": 0.3,
+   "w": "proteger",
+   "casada": true
+  },
+  {
+   "t": 16.48,
+   "d": 0.1,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 16.58,
+   "d": 0.45,
+   "w": "joelho.",
+   "casada": true
+  },
+  {
+   "t": 17.48,
+   "d": 0.32,
+   "w": "Comece",
+   "casada": true
+  },
+  {
+   "t": 17.8,
+   "d": 0.38,
+   "w": "leve",
+   "casada": true
+  },
+  {
+   "t": 18.18,
+   "d": 0.26,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 18.44,
+   "d": 0.32,
+   "w": "aumente",
+   "casada": true
+  },
+  {
+   "t": 18.76,
+   "d": 0.12,
+   "w": "aos",
+   "casada": true
+  },
+  {
+   "t": 18.88,
+   "d": 0.55,
+   "w": "poucos,",
+   "casada": true
+  },
+  {
+   "t": 19.65,
+   "d": 0.13,
+   "w": "com",
+   "casada": true
+  },
+  {
+   "t": 19.78,
+   "d": 0.77,
+   "w": "orientação.",
+   "casada": true
+  },
+  {
+   "t": 21.08,
+   "d": 0.42,
+   "w": "Joelho",
+   "casada": true
+  },
+  {
+   "t": 21.5,
+   "d": 0.24,
+   "w": "muito",
+   "casada": true
+  },
+  {
+   "t": 21.74,
+   "d": 0.73,
+   "w": "inchado,",
+   "casada": true
+  },
+  {
+   "t": 22.62,
+   "d": 0.47,
+   "w": "quente,",
+   "casada": true
+  },
+  {
+   "t": 23.17,
+   "d": 0.59,
+   "w": "travado,",
+   "casada": true
+  },
+  {
+   "t": 23.98,
+   "d": 0.12,
+   "w": "ou",
+   "casada": true
+  },
+  {
+   "t": 24.1,
+   "d": 0.16,
+   "w": "que",
+   "casada": true
+  },
+  {
+   "t": 24.26,
+   "d": 0.18,
+   "w": "não",
+   "casada": true
+  },
+  {
+   "t": 24.44,
+   "d": 0.36,
+   "w": "aguenta",
+   "casada": true
+  },
+  {
+   "t": 24.8,
+   "d": 0.08,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 24.95,
+   "d": 0.32,
+   "w": "peso:",
+   "casada": true
+  },
+  {
+   "t": 25.51,
+   "d": 0.75,
+   "w": "avaliação",
+   "casada": true
+  },
+  {
+   "t": 26.26,
+   "d": 0.46,
+   "w": "antes",
+   "casada": true
+  },
+  {
+   "t": 26.72,
+   "d": 0.2,
+   "w": "de",
+   "casada": true
+  },
+  {
+   "t": 26.96,
+   "d": 0.42,
+   "w": "treinar.",
+   "casada": true
+  },
+  {
+   "t": 27.81,
+   "d": 0.29,
+   "w": "Manda",
+   "casada": true
+  },
+  {
+   "t": 28.1,
+   "d": 0.16,
+   "w": "pra",
+   "casada": true
+  },
+  {
+   "t": 28.26,
+   "d": 0.18,
+   "w": "quem",
+   "casada": true
+  },
+  {
+   "t": 28.44,
+   "d": 0.44,
+   "w": "parou",
+   "casada": true
+  },
+  {
+   "t": 28.88,
+   "d": 0.08,
+   "w": "de",
+   "casada": true
+  },
+  {
+   "t": 28.96,
+   "d": 0.45,
+   "w": "caminhar",
+   "casada": true
+  },
+  {
+   "t": 29.46,
+   "d": 0.08,
+   "w": "com",
+   "casada": true
+  },
+  {
+   "t": 29.54,
+   "d": 0.28,
+   "w": "medo",
+   "casada": true
+  },
+  {
+   "t": 29.82,
+   "d": 0.18,
+   "w": "do",
+   "casada": true
+  },
+  {
+   "t": 30.0,
+   "d": 0.47,
+   "w": "joelho.",
+   "casada": true
+  }
+ ],
+ "amostras": 1462832,
+ "pcm_sha256": "12be6fb168072677ab49702ba8d419013a1c716ec840f0601f6550a5cb6c86b6"
+}
