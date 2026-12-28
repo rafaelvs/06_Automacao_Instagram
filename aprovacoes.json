@@ -1295,6 +1295,76 @@
      "hash_roteiro": "sha256:ca3d73158eb634a2a5696d52476898db7cd46816b8015f47cc47d986ac7775d5"
     }
    ]
+  },
+  {
+   "lote": "FRENTE-NOVA-JANEIRO-2026-12-28",
+   "nome": "Frente nova: 14 reels de 05 a 18/01/2027",
+   "escopo": [
+    "instagram-reels"
+   ],
+   "status": "aprovado",
+   "aprovado_por": "Dr. Rafael Vargas (CRM-SP 226103, RQE 137901)",
+   "data": "2026-12-28",
+   "evidencia": "Chat Instagram: em 27/12/2026 o Rafael pediu 'Pode escrever os roteiros'; recebeu o PDF com os 14 roteiros (Instagram_roteiros_janeiro_2027.pdf) e o aviso 'Depois do seu OK, eu produzo os vídeos e coloco na fila'. Em 28/12/2026 respondeu 'aprovado'.",
+   "observacoes": "Roteiro (fala) igual ao aprovado. Desenho, rótulos de tela e legenda foram escritos depois do OK, dentro do roteiro; ele não viu os vídeos prontos antes da fila. Voz F.",
+   "episodios": [
+    {
+     "id": "cf_cameralenta_skate_punho",
+     "hash_roteiro": "sha256:af913820302b2ee507d83b671a34da557cb50b9713176f24ba5dc9aecce28003"
+    },
+    {
+     "id": "cf_artrose_exercicio",
+     "hash_roteiro": "sha256:619f24665b9e07df1c2633f5a1e897f14d458f6ca6c4ce61ff71e98e66f59e15"
+    },
+    {
+     "id": "cf_cameralenta_cotovelo_tenista",
+     "hash_roteiro": "sha256:e038b8e72f65f33d905c59e674cc23fd49d42c7f793eb08f0a2d30cb078cbb6e"
+    },
+    {
+     "id": "cf_osteocondroma",
+     "hash_roteiro": "sha256:6d240d3d2be732fdd661134e97b2207c5918453244b0d9b15afe44624dcd4849"
+    },
+    {
+     "id": "cf_var_metal_osso",
+     "hash_roteiro": "sha256:ab488776ff4aa434d69ac7764fbb22fbf38ff88462bc3fbfac51e33e1983335a"
+    },
+    {
+     "id": "cf_osso_em_obra",
+     "hash_roteiro": "sha256:9a5d95cecbd78586909e21faebf3967e1b462b39c172ea641d247c6cc76ceae7"
+    },
+    {
+     "id": "cf_fratura_exposta",
+     "hash_roteiro": "sha256:259d2e931a3ac24956c9f6ff656f29f80fc442b36774a7ca71b02d1dd6de44ad"
+    },
+    {
+     "id": "cf_cameralenta_pe_no_raio",
+     "hash_roteiro": "sha256:567574e63f33af091a880e456dddcc6f7808143cb2f92560cddf067d9e394345"
+    },
+    {
+     "id": "cf_infiltracao_corticoide",
+     "hash_roteiro": "sha256:04bdbb58c66ec20c41bd9890438f6b53ed4e33a19b8b9202a14e391c891f0d51"
+    },
+    {
+     "id": "cf_cameralenta_tornozelo",
+     "hash_roteiro": "sha256:28760ae180826e888680a9d22e0d2264885868876df0f0d14677b3a93ba17c91"
+    },
+    {
+     "id": "cf_osteoporose_queda",
+     "hash_roteiro": "sha256:45ac8f8eb698a816ce63be81eb3518add5fed5f45dbdf30fbee176a7448f19fe"
+    },
+    {
+     "id": "cf_var_casa_segura",
+     "hash_roteiro": "sha256:ba637b5b66316e75312ffebc94037bd2f5dbb67e2dc4877d48a4e70d1f35b270"
+    },
+    {
+     "id": "cf_perna_curta_coluna",
+     "hash_roteiro": "sha256:de6559dd47f67bbec03d2c487f5715e9edb002ab90d6d98fe9c049c67e6f06ac"
+    },
+    {
+     "id": "cf_prp_joelho",
+     "hash_roteiro": "sha256:121f3833caadfe8f55ae1cba2bf831f460a8befd9ee48517ec79dee35ff0ab13"
+    }
+   ]
   }
  ]
 }

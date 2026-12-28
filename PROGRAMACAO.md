@@ -1,6 +1,6 @@
 # PROGRAMAÇÃO — o que vai ao ar e quando
 
-Regenerado em 27/12/2026 por `_gen_programacao.py`. **Datas são projeção da fila FIFO** a partir do último publicado — job vermelho, alarme de curtidas ou mudança na fila desloca tudo; a fonte de verdade é a fila.
+Regenerado em 28/12/2026 por `_gen_programacao.py`. **Datas são projeção da fila FIFO** a partir do último publicado — job vermelho, alarme de curtidas ou mudança na fila desloca tudo; a fonte de verdade é a fila.
 
 **Como revisar/suspender (regra de 30/08):** os itens ficam dias na fila antes de publicar — confira por aqui; para suspender ou editar, avise o chat da auditoria (ou remova a entrada do JSON, com lock `motor-instagram`). Piloto ativo só para formato/estratégia NOVA ou mudança de voz.
 
@@ -15,24 +15,35 @@ Regenerado em 27/12/2026 por `_gen_programacao.py`. **Datas são projeção da f
 
 | Formato novo | Na fila (pendentes) | Último publicado | Próximas vagas projetadas |
 |---|---|---|---|
-| **QUAL DOS DOIS?** (`qual_dos_dois`) | 1 | 15/12/2026 | sáb 02/01 |
-| **MITO NA PROVA** (`mito_na_prova`) | 1 | 19/12/2026 | qui 31/12 |
-| **CÂMERA LENTA** (`camera_lenta`) | 0 | 24/12/2026 | — (sem peça pronta) |
-| **CHAMA O VAR** (`chama_o_var`) | 1 | 26/12/2026 | ter 29/12 |
-
-**Vagas de formato novo SEM peça pronta (sem reel nesses dias) até 10/01: 3** — ter 05/01, qui 07/01, sáb 09/01. Cada peça pronta de formato novo anexada à fila ocupa a próxima vaga.
-
+| **QUAL DOS DOIS?** (`qual_dos_dois`) | 1 | 15/12/2026 | qui 14/01 |
+| **MITO NA PROVA** (`mito_na_prova`) | 1 | 19/12/2026 | sáb 16/01 |
+| **CÂMERA LENTA** (`camera_lenta`) | 4 | 24/12/2026 | ter 29/12, qui 31/12, sáb 02/01 |
+| **CHAMA O VAR** (`chama_o_var`) | 3 | 26/12/2026 | qui 07/01, sáb 09/01, ter 12/01 |
 
 | Data | Formato | Peça | Série | Vídeo |
 |---|---|---|---|---|
 | seg 28/12 | **COMO FUNCIONA** | `cf_osso_nuvem`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_osso_nuvem.mp4) |
-| ter 29/12 | **CHAMA O VAR** | `cf_var_sentar_w`  | Chama o VAR | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_var_sentar_w.mp4) |
+| ter 29/12 | **CÂMERA LENTA** | `cf_cameralenta_skate_punho`  | Câmera lenta | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_cameralenta_skate_punho.mp4) |
 | qua 30/12 | **COMO FUNCIONA** | `cf_cisto_joelho`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_cisto_joelho.mp4) |
-| qui 31/12 | **MITO NA PROVA** | `cf_mito_colou_torto`  | Mito na prova | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_mito_colou_torto.mp4) |
+| qui 31/12 | **CÂMERA LENTA** | `cf_cameralenta_cotovelo_tenista`  | Câmera lenta | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_cameralenta_cotovelo_tenista.mp4) |
 | sex 01/01 | **COMO FUNCIONA** | `cf_coxa_cresce_mais`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_coxa_cresce_mais.mp4) |
-| sáb 02/01 | **QUAL DOS DOIS?** | `cf_qualdosdois_perna_o`  | Qual dos dois | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_qualdosdois_perna_o.mp4) |
+| sáb 02/01 | **CÂMERA LENTA** | `cf_cameralenta_pe_no_raio`  | Câmera lenta | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_cameralenta_pe_no_raio.mp4) |
 | dom 03/01 | **COMO FUNCIONA** | `cf_tirou_gesso`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_tirou_gesso.mp4) |
 | seg 04/01 | **COMO FUNCIONA** | `cf_laudo_coluna`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_laudo_coluna.mp4) |
+| ter 05/01 | **CÂMERA LENTA** | `cf_cameralenta_tornozelo`  | Câmera lenta | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_cameralenta_tornozelo.mp4) |
+| qua 06/01 | **COMO FUNCIONA** | `cf_artrose_exercicio`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_artrose_exercicio.mp4) |
+| qui 07/01 | **CHAMA O VAR** | `cf_var_sentar_w`  | Chama o VAR | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_var_sentar_w.mp4) |
+| sex 08/01 | **COMO FUNCIONA** | `cf_osteocondroma`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_osteocondroma.mp4) |
+| sáb 09/01 | **CHAMA O VAR** | `cf_var_metal_osso`  | Chama o VAR | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_var_metal_osso.mp4) |
+| dom 10/01 | **COMO FUNCIONA** | `cf_osso_em_obra`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_osso_em_obra.mp4) |
+| seg 11/01 | **COMO FUNCIONA** | `cf_fratura_exposta`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_fratura_exposta.mp4) |
+| ter 12/01 | **CHAMA O VAR** | `cf_var_casa_segura`  | Chama o VAR | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_var_casa_segura.mp4) |
+| qua 13/01 | **COMO FUNCIONA** | `cf_infiltracao_corticoide`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_infiltracao_corticoide.mp4) |
+| qui 14/01 | **QUAL DOS DOIS?** | `cf_qualdosdois_perna_o`  | Qual dos dois | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_qualdosdois_perna_o.mp4) |
+| sex 15/01 | **COMO FUNCIONA** | `cf_osteoporose_queda`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_osteoporose_queda.mp4) |
+| sáb 16/01 | **MITO NA PROVA** | `cf_mito_colou_torto`  | Mito na prova | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_mito_colou_torto.mp4) |
+| dom 17/01 | **COMO FUNCIONA** | `cf_perna_curta_coluna`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_perna_curta_coluna.mp4) |
+| seg 18/01 | **COMO FUNCIONA** | `cf_prp_joelho`  | Como funciona | [▶ assistir](https://raw.githubusercontent.com/rafaelvs/06_Automacao_Instagram/main/reels/_preview_cf_prp_joelho.mp4) |
 
 *Parados na fila (all-in no formato novo, 24/10 — nada apagado, religar em regra_reels.py): 0 conversa(s) e 25 lâmina(s).*
 
