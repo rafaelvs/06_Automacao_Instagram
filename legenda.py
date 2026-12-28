@@ -123,7 +123,10 @@ ASSINATURA = "Dr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traum
 
 # CTA específica por peça (os reels-caso já pediam envio com contexto; UMA cta, com o contexto).
 # Tema fora das famílias: a sociedade certa por peça (laudo de coluna não é assunto da ASAMI).
-MENCAO_POR_ID = {"cf_laudo_coluna": MENCOES["regenerativa"]}   # @sbotnacional
+# assunto que não é da ASAMI/SBOP: menciona a @sbotnacional
+MENCAO_POR_ID = {i: MENCOES["regenerativa"] for i in (
+    "cf_laudo_coluna", "cf_artrose_exercicio", "cf_cameralenta_cotovelo_tenista", "cf_var_metal_osso", "cf_infiltracao_corticoide",
+    "cf_cameralenta_tornozelo", "cf_osteoporose_queda", "cf_var_casa_segura")}
 
 CTA_POR_ID = {
     "caso_transporte_tibia": "Envia para quem precisa entender como o transporte ósseo funciona.",
