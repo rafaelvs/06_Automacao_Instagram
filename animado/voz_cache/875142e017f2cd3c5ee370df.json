@@ -1,0 +1,581 @@
+{
+ "versao": 2,
+ "chave": "875142e017f2cd3c5ee370df",
+ "engine": "gemini",
+ "voz": "Sadaltager",
+ "modelo": "gemini-2.5-flash-tts",
+ "prompt": "Narre em português do Brasil, como um médico ortopedista explicando com calma e clareza para pais num vídeo curto de redes sociais: tom acolhedor, natural, ritmo levemente animado, sem exagero.",
+ "ritmo": "+10%",
+ "taxa": 1.05,
+ "gerado_em": "2026-12-28T14:33:54+00:00",
+ "texto": "Um caroço duro perto do joelho do seu filho. É tumor?\nPode ser um osteocondroma: tumor, sim, mas benigno, e o mais comum entre os benignos do osso.\nÉ como um galhinho de osso, com a ponta de cartilagem.\nCostuma crescer junto com a criança e parar quando ela para.\nMuitos não doem e só precisam de acompanhamento.\nSe dói, cresce rápido, ou volta a crescer no adulto: avaliação sem demora.\nPelo toque ninguém fecha o diagnóstico: precisa de exame.\nManda pra quem achou um caroço e se assustou.",
+ "duracao": 33.692,
+ "alinhamento": {
+  "modelo_whisper": "small",
+  "fracao": 1.0,
+  "buraco": 0,
+  "inseridas": [
+   {
+    "w": "a",
+    "t": 25.46,
+    "depois_de": 67
+   }
+  ],
+  "omitidas": [],
+  "trocadas": [],
+  "inseridas_pontas": [],
+  "tomada_aceita": 0,
+  "tomadas": [
+   {
+    "tomada": 0,
+    "dur": 33.69,
+    "problemas": [],
+    "fracao": 1.0,
+    "buraco": 0,
+    "inseridas": [
+     "a"
+    ],
+    "omitidas": [],
+    "trocadas": []
+   }
+  ]
+ },
+ "palavras": [
+  {
+   "t": 0.26,
+   "d": 0.12,
+   "w": "Um",
+   "casada": true
+  },
+  {
+   "t": 0.38,
+   "d": 0.44,
+   "w": "caroço",
+   "casada": true
+  },
+  {
+   "t": 0.82,
+   "d": 0.46,
+   "w": "duro",
+   "casada": true
+  },
+  {
+   "t": 1.28,
+   "d": 0.3,
+   "w": "perto",
+   "casada": true
+  },
+  {
+   "t": 1.58,
+   "d": 0.24,
+   "w": "do",
+   "casada": true
+  },
+  {
+   "t": 1.82,
+   "d": 0.38,
+   "w": "joelho",
+   "casada": true
+  },
+  {
+   "t": 2.2,
+   "d": 0.12,
+   "w": "do",
+   "casada": true
+  },
+  {
+   "t": 2.32,
+   "d": 0.16,
+   "w": "seu",
+   "casada": true
+  },
+  {
+   "t": 2.48,
+   "d": 0.49,
+   "w": "filho.",
+   "casada": true
+  },
+  {
+   "t": 3.36,
+   "d": 0.12,
+   "w": "É",
+   "casada": true
+  },
+  {
+   "t": 3.54,
+   "d": 0.41,
+   "w": "tumor?",
+   "casada": true
+  },
+  {
+   "t": 4.45,
+   "d": 0.17,
+   "w": "Pode",
+   "casada": true
+  },
+  {
+   "t": 4.62,
+   "d": 0.36,
+   "w": "ser",
+   "casada": true
+  },
+  {
+   "t": 4.98,
+   "d": 0.18,
+   "w": "um",
+   "casada": true
+  },
+  {
+   "t": 5.16,
+   "d": 1.08,
+   "w": "osteocondroma:",
+   "casada": true
+  },
+  {
+   "t": 6.5,
+   "d": 0.3,
+   "w": "tumor,",
+   "casada": true
+  },
+  {
+   "t": 6.8,
+   "d": 0.53,
+   "w": "sim,",
+   "casada": true
+  },
+  {
+   "t": 7.56,
+   "d": 0.16,
+   "w": "mas",
+   "casada": true
+  },
+  {
+   "t": 7.72,
+   "d": 0.72,
+   "w": "benigno,",
+   "casada": true
+  },
+  {
+   "t": 8.64,
+   "d": 0.08,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 8.72,
+   "d": 0.1,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 8.82,
+   "d": 0.24,
+   "w": "mais",
+   "casada": true
+  },
+  {
+   "t": 9.06,
+   "d": 0.38,
+   "w": "comum",
+   "casada": true
+  },
+  {
+   "t": 9.44,
+   "d": 0.32,
+   "w": "entre",
+   "casada": true
+  },
+  {
+   "t": 9.76,
+   "d": 0.12,
+   "w": "os",
+   "casada": true
+  },
+  {
+   "t": 9.88,
+   "d": 0.56,
+   "w": "benignos",
+   "casada": true
+  },
+  {
+   "t": 10.44,
+   "d": 0.18,
+   "w": "do",
+   "casada": true
+  },
+  {
+   "t": 10.62,
+   "d": 0.36,
+   "w": "osso.",
+   "casada": true
+  },
+  {
+   "t": 11.4,
+   "d": 0.09,
+   "w": "É",
+   "casada": true
+  },
+  {
+   "t": 11.55,
+   "d": 0.15,
+   "w": "como",
+   "casada": true
+  },
+  {
+   "t": 11.7,
+   "d": 0.16,
+   "w": "um",
+   "casada": true
+  },
+  {
+   "t": 11.86,
+   "d": 0.42,
+   "w": "galhinho",
+   "casada": true
+  },
+  {
+   "t": 12.28,
+   "d": 0.2,
+   "w": "de",
+   "casada": true
+  },
+  {
+   "t": 12.48,
+   "d": 0.38,
+   "w": "osso,",
+   "casada": true
+  },
+  {
+   "t": 13.06,
+   "d": 0.08,
+   "w": "com",
+   "casada": true
+  },
+  {
+   "t": 13.14,
+   "d": 0.08,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 13.27,
+   "d": 0.25,
+   "w": "ponta",
+   "casada": true
+  },
+  {
+   "t": 13.52,
+   "d": 0.1,
+   "w": "de",
+   "casada": true
+  },
+  {
+   "t": 13.62,
+   "d": 0.77,
+   "w": "cartilagem.",
+   "casada": true
+  },
+  {
+   "t": 14.74,
+   "d": 0.32,
+   "w": "Costuma",
+   "casada": true
+  },
+  {
+   "t": 15.06,
+   "d": 0.4,
+   "w": "crescer",
+   "casada": true
+  },
+  {
+   "t": 15.46,
+   "d": 0.38,
+   "w": "junto",
+   "casada": true
+  },
+  {
+   "t": 15.84,
+   "d": 0.22,
+   "w": "com",
+   "casada": true
+  },
+  {
+   "t": 16.06,
+   "d": 0.08,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 16.15,
+   "d": 0.49,
+   "w": "criança",
+   "casada": true
+  },
+  {
+   "t": 16.81,
+   "d": 0.09,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 16.95,
+   "d": 0.23,
+   "w": "parar",
+   "casada": true
+  },
+  {
+   "t": 17.18,
+   "d": 0.26,
+   "w": "quando",
+   "casada": true
+  },
+  {
+   "t": 17.44,
+   "d": 0.24,
+   "w": "ela",
+   "casada": true
+  },
+  {
+   "t": 17.68,
+   "d": 0.43,
+   "w": "para.",
+   "casada": true
+  },
+  {
+   "t": 18.62,
+   "d": 0.42,
+   "w": "Muitos",
+   "casada": true
+  },
+  {
+   "t": 19.04,
+   "d": 0.24,
+   "w": "não",
+   "casada": true
+  },
+  {
+   "t": 19.28,
+   "d": 0.4,
+   "w": "doem",
+   "casada": true
+  },
+  {
+   "t": 19.68,
+   "d": 0.22,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 19.9,
+   "d": 0.24,
+   "w": "só",
+   "casada": true
+  },
+  {
+   "t": 20.14,
+   "d": 0.52,
+   "w": "precisam",
+   "casada": true
+  },
+  {
+   "t": 20.66,
+   "d": 0.1,
+   "w": "de",
+   "casada": true
+  },
+  {
+   "t": 20.76,
+   "d": 0.77,
+   "w": "acompanhamento.",
+   "casada": true
+  },
+  {
+   "t": 21.91,
+   "d": 0.19,
+   "w": "Se",
+   "casada": true
+  },
+  {
+   "t": 22.1,
+   "d": 0.49,
+   "w": "dói,",
+   "casada": true
+  },
+  {
+   "t": 22.72,
+   "d": 0.28,
+   "w": "cresce",
+   "casada": true
+  },
+  {
+   "t": 23.0,
+   "d": 0.46,
+   "w": "rápido,",
+   "casada": true
+  },
+  {
+   "t": 23.46,
+   "d": 0.32,
+   "w": "ou",
+   "casada": true
+  },
+  {
+   "t": 23.78,
+   "d": 0.35,
+   "w": "volta",
+   "casada": true
+  },
+  {
+   "t": 24.17,
+   "d": 0.13,
+   "w": "a",
+   "casada": true
+  },
+  {
+   "t": 24.3,
+   "d": 0.3,
+   "w": "crescer",
+   "casada": true
+  },
+  {
+   "t": 24.6,
+   "d": 0.16,
+   "w": "no",
+   "casada": true
+  },
+  {
+   "t": 24.76,
+   "d": 0.45,
+   "w": "adulto:",
+   "casada": true
+  },
+  {
+   "t": 25.43,
+   "d": 0.71,
+   "w": "avaliação",
+   "casada": true
+  },
+  {
+   "t": 26.14,
+   "d": 0.34,
+   "w": "sem",
+   "casada": true
+  },
+  {
+   "t": 26.48,
+   "d": 0.52,
+   "w": "demora.",
+   "casada": true
+  },
+  {
+   "t": 27.48,
+   "d": 0.16,
+   "w": "Pelo",
+   "casada": true
+  },
+  {
+   "t": 27.64,
+   "d": 0.52,
+   "w": "toque",
+   "casada": true
+  },
+  {
+   "t": 28.16,
+   "d": 0.2,
+   "w": "ninguém",
+   "casada": true
+  },
+  {
+   "t": 28.36,
+   "d": 0.52,
+   "w": "fecha",
+   "casada": true
+  },
+  {
+   "t": 28.88,
+   "d": 0.04,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 28.92,
+   "d": 0.68,
+   "w": "diagnóstico:",
+   "casada": true
+  },
+  {
+   "t": 29.86,
+   "d": 0.38,
+   "w": "precisa",
+   "casada": true
+  },
+  {
+   "t": 30.24,
+   "d": 0.22,
+   "w": "de",
+   "casada": true
+  },
+  {
+   "t": 30.46,
+   "d": 0.47,
+   "w": "exame.",
+   "casada": true
+  },
+  {
+   "t": 31.24,
+   "d": 0.26,
+   "w": "Manda",
+   "casada": true
+  },
+  {
+   "t": 31.5,
+   "d": 0.18,
+   "w": "pra",
+   "casada": true
+  },
+  {
+   "t": 31.68,
+   "d": 0.18,
+   "w": "quem",
+   "casada": true
+  },
+  {
+   "t": 31.86,
+   "d": 0.34,
+   "w": "achou",
+   "casada": true
+  },
+  {
+   "t": 32.2,
+   "d": 0.04,
+   "w": "um",
+   "casada": true
+  },
+  {
+   "t": 32.24,
+   "d": 0.54,
+   "w": "caroço",
+   "casada": true
+  },
+  {
+   "t": 32.78,
+   "d": 0.18,
+   "w": "e",
+   "casada": true
+  },
+  {
+   "t": 32.96,
+   "d": 0.14,
+   "w": "se",
+   "casada": true
+  },
+  {
+   "t": 33.1,
+   "d": 0.58,
+   "w": "assustou.",
+   "casada": true
+  }
+ ],
+ "amostras": 1617200,
+ "pcm_sha256": "d0688aac344cf4df97b70f2c117241e04866996429b6b654a6fcb0b00f66cc47"
+}
