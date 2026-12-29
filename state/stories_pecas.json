@@ -902,6 +902,25 @@
       },
       "medido_em": "2026-12-28T09:13:39+00:00",
       "idade_h": 22.5
+    },
+    "18511802449107844": {
+      "id": "18511802449107844",
+      "quando": "2026-12-29T05:36",
+      "tipo": "IMAGE",
+      "views": 13,
+      "reach": 6,
+      "replies": 0,
+      "shares": 0,
+      "navigation": 8,
+      "follows": 0,
+      "profile_visits": 0,
+      "navegacao": {
+        "swipe_forward": 1,
+        "tap_forward": 5,
+        "tap_exit": 2
+      },
+      "medido_em": "2026-12-29T09:01:15+00:00",
+      "idade_h": 3.4
     }
   }
 }
