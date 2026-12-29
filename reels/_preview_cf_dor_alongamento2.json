@@ -1,7 +1,7 @@
 {
  "id": "cf_dor_alongamento2",
  "hash_episodio": "sha256:7150a9520a015b473d2b83ef5a2c4b0365be94ebba72072941f3db30e3bb669c",
- "hash_motor": "sha256:46080b4ec63f45dfb3f22aafd91cb993897b9a0c677862270af81005fff1148f",
+ "hash_motor": "sha256:efa6731bc0d12adb66115037244b788415b5a5b765016265e3ac32fbb39eb6d1",
  "modulos": [
   "alinhar",
   "base",
@@ -106,5 +106,5 @@
   "É"
  ],
  "dur": 40.7,
- "renderizado_em": "2026-12-29T17:16:53+00:00"
+ "renderizado_em": "2026-12-29T17:26:22+00:00"
 }
