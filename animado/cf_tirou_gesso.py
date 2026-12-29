@@ -25,7 +25,7 @@ exame. O que cada palavra-âncora dispara:
   * sinais de alerta (cartão SINAIS DE ALERTA, a parte mais destacada): "Dor"/"aumenta": estrela âmbar na
     canela que cresce + DOR QUE AUMENTA; "inchaço"/"forte": a perna incha, setas para fora + INCHAÇO FORTE;
     "vermelha"/"quente": a perna fica ÂMBAR/LARANJA com brilho e ondas de calor (nunca vermelho-sangue) +
-    PERNA VERMELHA E QUENTE; "procure"/"mesmo"/"dia": cartão grande ATENDIMENTO NO MESMO DIA;
+    PERNA VERMELHA E QUENTE; "vá"/"pronto-socorro"/"hora": cartão grande PRONTO-SOCORRO NA HORA (COM-89, 29/12/2026);
   * "Manda": CTA padrão com o aviãozinho.
 Guardrails: criança vestida (bermuda), pele opaca de desenho, nenhum osso, nenhum exame, nenhum sangue, nenhuma
 ferida; escamas claras estilizadas; "vermelha e quente" em âmbar/laranja; nenhum número na tela. Todo texto
@@ -53,12 +53,12 @@ ANCORAS = {
     "esfregue": ("esfregue", 1, False), "agua": ("água", 1, False), "morna": ("morna", 1, False),
     "hidratante": ("hidratante", 1, False), "dor": ("dor", 1, False), "aumenta": ("aumenta", 1, False),
     "inchaco": ("inchaço", 1, False), "forte": ("forte", 1, False), "vermelha": ("vermelha", 1, False),
-    "quente": ("quente", 1, False), "procure": ("procure", 1, False), "mesmo": ("mesmo", 1, False),
-    "dia": ("dia", 1, False), "manda": ("manda", 1, False),
+    "quente": ("quente", 1, False), "va": ("vá", 1, False), "pronto": ("pronto-socorro", 1, False),
+    "hora": ("hora", 1, False), "manda": ("manda", 1, False),
 }
 DESTAQUE = {"fina", "dura", "descascando", "músculo", "afina", "articulação", "endurece", "pele", "solta",
             "uso", "volta", "poucos", "criança", "esfregue", "morna", "hidratante", "dor", "aumenta", "inchaço",
-            "forte", "vermelha", "quente", "mesmo", "dia"}
+            "forte", "vermelha", "quente", "pronto-socorro", "hora"}
 
 # ------------------------------------------------------------------ textos de tela (todos em ep["tela"])
 T_FINA, T_DURA, T_DESC, T_INTERROG = "FINA", "DURA", "DESCASCANDO", "?"
@@ -72,7 +72,7 @@ T_ESFREGUE, T_AGUA, T_HIDRA = "NÃO ESFREGUE", "ÁGUA MORNA", "HIDRATANTE"
 T_ALERTA = "SINAIS DE ALERTA"
 T_DOR, T_INCHACO = "DOR QUE AUMENTA", "INCHAÇO FORTE"
 T_VERMELHA, T_QUENTE = "PERNA VERMELHA", "E QUENTE"
-T_ATEND = "ATENDIMENTO NO MESMO DIA"
+T_ATEND = "PRONTO-SOCORRO NA HORA"
 T_ILUS = "desenho ilustrativo"
 
 # ------------------------------------------------------------------ cores
@@ -729,13 +729,13 @@ def rotulos(cv, t, T):
             else:
                 texto(cv, s, x0 + 118 + dx, yy, F_BLACK, 34, "#FFFFFF", int(255 * ai), centro=False)
         cv.restore()
-    k = t - (T["procure"] - 0.05)
+    k = t - (T["va"] - 0.05)
     a = clamp(k / 0.18) * a_cta
     if k > 0 and a > 0:
         w = larg_texto(T_ATEND, F_BLACK, 52) + 70; x0, y0, h = CX - w / 2, 1075, 130
-        acende = 0.5 + 0.5 * math.sin(t * 5) if t > T["mesmo"] else 1 - clamp(k / 0.6)
+        acende = 0.5 + 0.5 * math.sin(t * 5) if t > T["pronto"] else 1 - clamp(k / 0.6)
         cartao(cv, x0, y0, w, h, a, cor=AMBAR, brilho=acende, esc=lerp(0.6, 1.0, e_back(clamp(k / 0.4))))
-        am = prog(t, T["mesmo"], T["mesmo"] + 0.2)               # "mesmo dia": o texto ganha o âmbar
+        am = prog(t, T["pronto"], T["pronto"] + 0.2)             # "pronto-socorro": o texto ganha o âmbar
         texto(cv, T_ATEND, CX, y0 + 84, F_BLACK, 52, lerpc("#FFFFFF", AMBAR, am), int(255 * a))
         cv.restore()
 
@@ -801,8 +801,8 @@ def sons(T):
           (T["rapido"] + 0.05, "ding", 0.45), (T["esfregue"] - 0.2, "whoosh", 0.35),
           (T["esfregue"] + 0.5, "thump", 0.7), (T["agua"], "pop", 0.45), (T["hidratante"], "shimmer", 0.5),
           (T["dor"] - 0.25, "whoosh", 0.5), (T["dor"], "thump", 0.7), (T["aumenta"], "pop", 0.5),
-          (T["inchaco"], "pop", 0.55), (T["vermelha"], "pop", 0.55), (T["procure"], "thump", 0.85),
-          (T["mesmo"], "ding", 0.5), (T["manda"] + 0.05, "whoosh", 0.5)]
+          (T["inchaco"], "pop", 0.55), (T["vermelha"], "pop", 0.55), (T["va"], "thump", 0.85),
+          (T["pronto"], "ding", 0.5), (T["manda"] + 0.05, "whoosh", 0.5)]
     return ev
 
 
@@ -810,7 +810,7 @@ def tempos_previa(T):
     return [0.3, T["fina"] + 0.5, T["descascando"] + 0.5, T["normal"] + 0.3, T["costuma1"] + 0.5,
             T["semanas"] + 0.5, T["endurece"] + 0.4, T["solta"] + 0.5, T["poucos"] + 0.3, T["rapido"] + 0.4,
             T["esfregue"] + 0.7, T["morna"] + 0.3, T["hidratante"] + 0.6, T["aumenta"] + 0.3, T["forte"] + 0.3,
-            T["quente"] + 0.3, T["dia"] + 0.3, T["manda"] + 1.6]
+            T["quente"] + 0.3, T["hora"] + 0.3, T["manda"] + 1.6]
 
 
 render = fazer_render(quadro, ANCORAS, sons, tempos_previa)

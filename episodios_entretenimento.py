@@ -4029,7 +4029,7 @@ EPISODIOS_ENTRETENIMENTO = [
             "INCHAÇO FORTE",
             "PERNA VERMELHA",
             "E QUENTE",
-            "ATENDIMENTO NO MESMO DIA",
+            "PRONTO-SOCORRO NA HORA",
             "desenho ilustrativo",
         ],
         "roteiro": [
@@ -4038,7 +4038,7 @@ EPISODIOS_ENTRETENIMENTO = [
             "Articulação parada endurece. E a pele que ficou coberta se solta.",
             "Com o uso, o músculo volta aos poucos. Na criança, costuma ser mais rápido.",
             "Não esfregue a pele: água morna e hidratante.",
-            "Dor que aumenta, inchaço forte ou perna vermelha e quente: procure atendimento no mesmo dia.",
+            "Dor que aumenta, inchaço forte ou perna vermelha e quente: vá ao pronto-socorro na hora.",
             "Manda pra quem está contando os dias para tirar o gesso.",
         ],
         "cta": "Manda pra quem está contando os dias para tirar o gesso.",
@@ -4051,8 +4051,8 @@ EPISODIOS_ENTRETENIMENTO = [
             "Com a pele, vá com calma: não esfregue nem puxe as casquinhas. Lave com água morna e passe "
             "hidratante. Como e quando voltar às atividades é orientação de quem acompanha o caso."
             "\n\n"
-            "Sinais de alerta: dor que aumenta em vez de melhorar, inchaço forte, ou perna vermelha e quente. "
-            "Com qualquer um deles, procure atendimento no mesmo dia, sem esperar a próxima consulta. "
+            "Dor que aumenta em vez de melhorar, inchaço forte, ou perna vermelha e quente? "
+            "Vá ao pronto-socorro na hora. Um sinal só já basta. "
             "Os desenhos são ilustrativos: não são exame nem diagnóstico."
             "\n\n"
             "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
