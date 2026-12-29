@@ -1,6 +1,6 @@
 {
  "id": "cf_var_metal_osso",
- "hash_episodio": "sha256:ab488776ff4aa434d69ac7764fbb22fbf38ff88462bc3fbfac51e33e1983335a",
+ "hash_episodio": "sha256:b3fd129364abd587fbf94f2ec52a5375ad43c9e88f095396fced2545bdc695cc",
  "hash_motor": "sha256:f14c1ac50887e0fcc161a808135c7d79d42e4ccf4422524961c87610652e7edd",
  "modulos": [
   "alinhar",
@@ -94,5 +94,5 @@
   "VIAJAR"
  ],
  "dur": 37.73,
- "renderizado_em": "2026-12-28T14:34:39+00:00"
+ "renderizado_em": "2026-12-29T16:49:38+00:00"
 }
