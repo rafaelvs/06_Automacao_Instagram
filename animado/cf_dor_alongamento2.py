@@ -791,6 +791,18 @@ def pilha_mini(cv, t, T, a):
 
 
 # ------------------------------------------------------------------ quadro
+def blocos_curtos(blocos):
+    """Bloco comprido (45 letras ou mais) com vírgula no meio vira dois: "MEDICAÇÃO EM HORÁRIOS CERTOS, / ALONGAMENTO
+    MUSCULAR," dava 4 linhas e encostava na linha de identificação (na 1ª versão também). Conta letras, não mede
+    fonte: os blocos saem iguais no Windows e no runner."""
+    saida = []
+    for b in blocos:
+        i = next((k for k in range(len(b) - 2, 1, -1) if b[k - 1].get("virg")), None)
+        longo = len(" ".join(p["tok"] for p in b)) >= 45
+        saida += [b[:i], b[i:]] if i and longo else [b]
+    return saida
+
+
 def quadro(cv, t, T, blocos, ep):
     fundo(cv, t)
     cam = camera(t, T)
@@ -918,7 +930,7 @@ def quadro(cv, t, T, blocos, ep):
 
     capa(cv, t, T["manejo"] + 0.2, ep["gancho"][0], ep["gancho"][1])
     selo_como_funciona(cv, prog(t, T["manejo"] + 0.6, T["manejo"] + 1.0) * (1 - prog(t, T["manda"] - 0.3, T["manda"])))
-    interface(cv, t, T, blocos, DESTAQUE)
+    interface(cv, t, T, blocos_curtos(blocos), DESTAQUE)
 
 
 # ------------------------------------------------------------------ som e prévias
