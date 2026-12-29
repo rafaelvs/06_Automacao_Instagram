@@ -1,7 +1,7 @@
 {
  "id": "cf_artrose_exercicio",
- "hash_episodio": "sha256:fef821e52d116f5dc15b5d3917e50fc8a57c4e767953556a11aa19f22da980b7",
- "hash_motor": "sha256:80d254003c78303d7d726a8bcbafd8dd2e11ad50888e5e0d38affd49b6599546",
+ "hash_episodio": "sha256:63d8c0c7c3aa8d1d2df30a8f3bcf76bee5a9bb338a203fcd78100df8e28d9603",
+ "hash_motor": "sha256:7470c23274d7e55294a9a27b2b5418053cbfa815b45fdf00d5b60bebdf1fdd39",
  "modulos": [
   "alinhar",
   "base",
@@ -95,5 +95,5 @@
   "É"
  ],
  "dur": 32.83,
- "renderizado_em": "2026-12-29T16:49:32+00:00"
+ "renderizado_em": "2026-12-29T18:10:05+00:00"
 }
