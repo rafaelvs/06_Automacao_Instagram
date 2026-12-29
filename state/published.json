@@ -2889,6 +2889,12 @@
       "rotulo_ia": true,
       "capa": "ajustada",
       "formato": "como_funciona"
+    },
+    {
+      "id": "dest26",
+      "kind": "story",
+      "media_id": "18511802449107844",
+      "at": "2026-12-29T05:36:27.446704+00:00"
     }
   ],
   "last_post_date": "2026-10-24",
