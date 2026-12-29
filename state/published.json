@@ -2901,11 +2901,21 @@
       "kind": "story",
       "media_id": "18023260412979062",
       "at": "2026-12-29T12:41:13.065520+00:00"
+    },
+    {
+      "id": "cf_var_sentar_w",
+      "kind": "reel",
+      "media_id": "18039836693917638",
+      "at": "2026-12-29T19:52:15.663833+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "capa": "ajustada",
+      "formato": "chama_o_var"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-28",
+  "last_reel_date": "2026-12-29",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
