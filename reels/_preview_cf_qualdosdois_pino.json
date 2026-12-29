@@ -1,7 +1,7 @@
 {
  "id": "cf_qualdosdois_pino",
- "hash_episodio": "sha256:3f17e2d9d48eac85ec24a44c1d26ee61a781c49843562a7a513fc3a215709d80",
- "hash_motor": "sha256:3cf6ea2013f56ff76b78b1d9b17af0f6529d49dacf65b0a432ec516acc1d33d2",
+ "hash_episodio": "sha256:c74372d160cf8336b4bdd764477407a17e01e2eeda843b78f818f83a9f15b40c",
+ "hash_motor": "sha256:e54bd5096e6abd446d981f7477108cf98298c9184274e389a878ba24423a06f9",
  "modulos": [
   "alinhar",
   "base",
@@ -42,6 +42,7 @@
   "DIA!",
   "DIFÍCIL:",
   "DOR",
+  "DOR QUE CRESCE",
   "DOS",
   "Dr. Rafael Vargas · Médico",
   "Dr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901",
@@ -60,6 +61,7 @@
   "PINO:",
   "PINOS",
   "POUCA",
+  "POUCA SECREÇÃO CLARA",
   "PRA",
   "PRONTO-SOCORRO",
   "PRONTO-SOCORRO.",
@@ -83,5 +85,5 @@
   "É"
  ],
  "dur": 39.87,
- "renderizado_em": "2026-12-29T17:27:06+00:00"
+ "renderizado_em": "2026-12-29T18:08:01+00:00"
 }
