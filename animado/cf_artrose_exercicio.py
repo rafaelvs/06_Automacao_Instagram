@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
 """COMO FUNCIONA - "ARTROSE NO JOELHO: / EXERCÍCIO PIORA?". A pessoa parada na poltrona levanta e caminha; a dor cai UM POUCO
 (o medidor nunca zera); a cartilagem acende sem mudar (não cura e não gasta); o músculo da coxa trabalha; a carga sobe aos
-poucos; quatro sinais pedem avaliação antes de treinar."""
+poucos; joelho inchado, quente e muito dolorido vai ao pronto-socorro no mesmo dia (COM-89 e página Regenerativa)."""
 import math
 
 from .cf_kit import *  # noqa: F401,F403
-from .cf_kit import (AMBAR, CX, EM_PE, SENTADO, VERDE, anc, boneco, chao, chip, clamp, e_inout, e_out, forma, i_inchado, i_quente, i_travado, joelho,
+from .cf_kit import (AMBAR, CX, EM_PE, SENTADO, VERDE, anc, boneco, chao, chip, clamp, e_inout, e_out, forma, i_dor, i_inchado, i_quente, joelho,
                      lerp, linha, mistura, montar, paint, passo, prog, rrect, seta, sinais, texto, visto, F_BLACK)
 
-ANCORAS = anc("parar", "contrario=contrário", "aliviar", "dor", "tarefas", "estudos", "cartilagem", "musculo=músculo", "proteger", "comece", "aumente", "inchado", "quente", "travado", "aguenta", "avaliacao=avaliação")
-DESTAQUE = {"artrose", "contrário", "aliviar", "pouco", "cartilagem", "músculo", "leve", "poucos", "inchado", "quente", "travado", "avaliação"}
+ANCORAS = anc("parar", "contrario=contrário", "aliviar", "dor", "tarefas", "estudos", "cartilagem", "musculo=músculo", "proteger", "comece", "aumente", "inchado", "quente", "dolorido", "pronto=pronto-socorro")
+DESTAQUE = {"artrose", "contrário", "aliviar", "pouco", "cartilagem", "músculo", "leve", "poucos", "inchado", "quente", "dolorido", "pronto-socorro"}
 
 
 def poltrona(cv, x, y, a):
@@ -57,13 +57,9 @@ def carga(cv, t, T, a):
     chip(cv, "COMECE LEVE", 212, 1036, a * prog(t, T["comece"], T["comece"] + .3), 33); chip(cv, "AOS POUCOS", 700, 660, a * prog(t, T["aumente"] + .4, T["aumente"] + .7), 46)
 
 
-def i_peso(cv, a, t=0):
-    p = dict(tr=16, cb=10, b1=(20, 30), b2=(26, 20), p1=(-6, -10, 88), p2=(22, -26, 80)); boneco(cv, -8, 6, p, a, .45); linha(cv, [(24, 2), (32, 96)], AMBAR, 8, a)
-
-
 def alerta(cv, t, T, a):
-    sinais(cv, t, T, a, [("inchado", i_inchado, "MUITO INCHADO"), ("quente", i_quente, "QUENTE"), ("travado", i_travado, "TRAVADO"), ("aguenta", i_peso, "NÃO AGUENTA O PESO")], "AVALIAÇÃO ANTES DE TREINAR", "avaliacao")
+    sinais(cv, t, T, a, [("inchado", i_inchado, "INCHADO"), ("quente", i_quente, "QUENTE"), ("dolorido", i_dor, "MUITO DOLORIDO")], "PRONTO-SOCORRO NO MESMO DIA", "pronto")
 
 
 render = montar(ANCORAS, DESTAQUE, [(None, parado), ("contrario", anda), ("estudos", cart), ("comece", carga), ("inchado", alerta)], "contrario", "COMO FUNCIONA",
-                [("contrario", "whoosh", .35), ("dor", "ding", .3), ("cartilagem", "shimmer", .35), ("musculo", "pop", .4), ("comece", "pop", .35), ("aumente", "shimmer", .3)] + [(x, "click", .4) for x in ("inchado", "quente", "travado", "aguenta")])
+                [("contrario", "whoosh", .35), ("dor", "ding", .3), ("cartilagem", "shimmer", .35), ("musculo", "pop", .4), ("comece", "pop", .35), ("aumente", "shimmer", .3)] + [(x, "click", .4) for x in ("inchado", "quente", "dolorido")])
