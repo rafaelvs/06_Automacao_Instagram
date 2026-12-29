@@ -1,7 +1,7 @@
 {
  "id": "cf_tirou_gesso",
- "hash_episodio": "sha256:69ddbe8c30abb154287764528f1dc175a0dc88f7a6ad69ceca63821731dbe56e",
- "hash_motor": "sha256:116b98cc6aa0e10c421d2b0498de704ce5fc73f3899a2c02ddf705096c899d21",
+ "hash_episodio": "sha256:614572ac10c9b2ef0b149b2b74880a2d131eb33c46c52d0b9d5fbf40ae61e535",
+ "hash_motor": "sha256:26f7125b58155a59456bcdf650abd034cfd06e69905543802b48f5cb804981a1",
  "modulos": [
   "alinhar",
   "base",
@@ -18,7 +18,7 @@
   "?",
   "@rafaelvargasmd",
   "A",
-  "A PELE SE SOLTA",
+  "A PELE DESCASCA",
   "AFINA",
   "AO",
   "AOS",
@@ -71,6 +71,7 @@
   "MÚSCULO PARADO AFINA",
   "NA",
   "NA CRIANÇA",
+  "NA HORA",
   "NORMAL?",
   "NÃO",
   "NÃO ESFREGUE",
@@ -88,7 +89,6 @@
   "POUCOS.",
   "PRA",
   "PRONTO-SOCORRO",
-  "PRONTO-SOCORRO NA HORA",
   "QUE",
   "QUEM",
   "QUENTE:",
@@ -114,5 +114,5 @@
   "É"
  ],
  "dur": 36.23,
- "renderizado_em": "2026-12-29T15:52:10+00:00"
+ "renderizado_em": "2026-12-29T18:22:12+00:00"
 }
