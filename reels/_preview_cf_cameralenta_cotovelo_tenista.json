@@ -1,6 +1,6 @@
 {
  "id": "cf_cameralenta_cotovelo_tenista",
- "hash_episodio": "sha256:79687b82c4efe487d120436ddea9479b80fb9e984ca35f4a148a83aeffdc5c48",
+ "hash_episodio": "sha256:5501264cb9753562daf167e9f1f135e502be8260cd607c7aa6197a8668fe12e6",
  "hash_motor": "sha256:e39e17018ddc9e8b5ed2ee49f78dd4dd4235d7899ca951e5c7b06303c05e8359",
  "modulos": [
   "alinhar",
@@ -100,5 +100,5 @@
   "É"
  ],
  "dur": 34.03,
- "renderizado_em": "2026-12-29T16:49:57+00:00"
+ "renderizado_em": "2026-12-29T17:05:41+00:00"
 }
