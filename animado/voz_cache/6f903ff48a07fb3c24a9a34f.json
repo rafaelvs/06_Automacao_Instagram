@@ -1,0 +1,459 @@
+{
+ "versao": 2,
+ "chave": "6f903ff48a07fb3c24a9a34f",
+ "engine": "gemini",
+ "voz": "Sadaltager",
+ "modelo": "gemini-2.5-flash-tts",
+ "prompt": "Narre em português do Brasil, como um médico ortopedista explicando com calma e clareza para pais num vídeo curto de redes sociais: tom acolhedor, natural, ritmo levemente animado, sem exagero.",
+ "ritmo": "+10%",
+ "taxa": 1.05,
+ "gerado_em": "2026-12-29T17:16:11+00:00",
+ "texto": "Vermelho no pino: qual é o comum? Chuta: A? Ou B?\nA! Reação leve na pele é comum.\nVermelhidão que cresce, como na B: pronto-socorro na hora.\nAgora, mais difícil: qual pede pronto-socorro? A? Ou B?\nB! Dor que cresce no pino: pronto-socorro. Pouca secreção clara é comum.\nBônus: pus, mau cheiro ou febre? Pronto-socorro na hora. Um sinal só já basta.\nManda pra quem cuida dos pinos todo dia!",
+ "duracao": 33.692,
+ "alinhamento": {
+  "modelo_whisper": "small",
+  "fracao": 1.0,
+  "buraco": 0,
+  "inseridas": [],
+  "omitidas": [],
+  "trocadas": [],
+  "inseridas_pontas": [],
+  "tomada_aceita": 0,
+  "tomadas": [
+   {
+    "tomada": 0,
+    "dur": 33.69,
+    "problemas": [],
+    "fracao": 1.0,
+    "buraco": 0,
+    "inseridas": [],
+    "omitidas": [],
+    "trocadas": []
+   }
+  ]
+ },
+ "palavras": [
+  {
+   "t": 0.22,
+   "d": 0.6,
+   "w": "Vermelho",
+   "casada": true
+  },
+  {
+   "t": 0.82,
+   "d": 0.12,
+   "w": "no",
+   "casada": true
+  },
+  {
+   "t": 0.94,
+   "d": 0.52,
+   "w": "pino:",
+   "casada": true
+  },
+  {
+   "t": 1.79,
+   "d": 0.15,
+   "w": "qual",
+   "casada": true
+  },
+  {
+   "t": 1.94,
+   "d": 0.3,
+   "w": "é",
+   "casada": true
+  },
+  {
+   "t": 2.24,
+   "d": 0.12,
+   "w": "o",
+   "casada": true
+  },
+  {
+   "t": 2.4,
+   "d": 0.45,
+   "w": "comum?",
+   "casada": true
+  },
+  {
+   "t": 3.15,
+   "d": 0.54,
+   "w": "Chuta:",
+   "casada": true
+  },
+  {
+   "t": 4.03,
+   "d": 0.17,
+   "w": "A?",
+   "casada": true
+  },
+  {
+   "t": 4.2,
+   "d": 0.58,
+   "w": "Ou",
+   "casada": true
+  },
+  {
+   "t": 4.78,
+   "d": 0.36,
+   "w": "B?",
+   "casada": true
+  },
+  {
+   "t": 5.58,
+   "d": 0.5,
+   "w": "A!",
+   "casada": true
+  },
+  {
+   "t": 6.38,
+   "d": 0.38,
+   "w": "Reação",
+   "casada": true
+  },
+  {
+   "t": 6.76,
+   "d": 0.42,
+   "w": "leve",
+   "casada": true
+  },
+  {
+   "t": 7.18,
+   "d": 0.18,
+   "w": "na",
+   "casada": true
+  },
+  {
+   "t": 7.36,
+   "d": 0.32,
+   "w": "pele",
+   "casada": true
+  },
+  {
+   "t": 7.68,
+   "d": 0.26,
+   "w": "é",
+   "casada": true
+  },
+  {
+   "t": 7.94,
+   "d": 0.56,
+   "w": "comum.",
+   "casada": true
+  },
+  {
+   "t": 8.86,
+   "d": 0.64,
+   "w": "Vermelhidão",
+   "casada": true
+  },
+  {
+   "t": 9.5,
+   "d": 0.19,
+   "w": "que",
+   "casada": true
+  },
+  {
+   "t": 9.78,
+   "d": 0.47,
+   "w": "cresce,",
+   "casada": true
+  },
+  {
+   "t": 10.39,
+   "d": 0.15,
+   "w": "como",
+   "casada": true
+  },
+  {
+   "t": 10.54,
+   "d": 0.16,
+   "w": "na",
+   "casada": true
+  },
+  {
+   "t": 10.7,
+   "d": 0.32,
+   "w": "B:",
+   "casada": true
+  },
+  {
+   "t": 11.36,
+   "d": 0.86,
+   "w": "pronto-socorro",
+   "casada": true
+  },
+  {
+   "t": 12.22,
+   "d": 0.26,
+   "w": "na",
+   "casada": true
+  },
+  {
+   "t": 12.48,
+   "d": 0.43,
+   "w": "hora.",
+   "casada": true
+  },
+  {
+   "t": 13.23,
+   "d": 0.75,
+   "w": "Agora,",
+   "casada": true
+  },
+  {
+   "t": 13.98,
+   "d": 0.2,
+   "w": "mais",
+   "casada": true
+  },
+  {
+   "t": 14.18,
+   "d": 0.64,
+   "w": "difícil:",
+   "casada": true
+  },
+  {
+   "t": 15.15,
+   "d": 0.17,
+   "w": "qual",
+   "casada": true
+  },
+  {
+   "t": 15.32,
+   "d": 0.4,
+   "w": "pede",
+   "casada": true
+  },
+  {
+   "t": 15.72,
+   "d": 1.0,
+   "w": "pronto-socorro?",
+   "casada": true
+  },
+  {
+   "t": 17.03,
+   "d": 0.28,
+   "w": "A?",
+   "casada": true
+  },
+  {
+   "t": 17.64,
+   "d": 0.14,
+   "w": "Ou",
+   "casada": true
+  },
+  {
+   "t": 17.78,
+   "d": 0.32,
+   "w": "B?",
+   "casada": true
+  },
+  {
+   "t": 18.48,
+   "d": 0.51,
+   "w": "B!",
+   "casada": true
+  },
+  {
+   "t": 19.32,
+   "d": 0.31,
+   "w": "Dor",
+   "casada": true
+  },
+  {
+   "t": 19.67,
+   "d": 0.07,
+   "w": "que",
+   "casada": true
+  },
+  {
+   "t": 19.74,
+   "d": 0.4,
+   "w": "cresce",
+   "casada": true
+  },
+  {
+   "t": 20.14,
+   "d": 0.14,
+   "w": "no",
+   "casada": true
+  },
+  {
+   "t": 20.28,
+   "d": 0.42,
+   "w": "pino:",
+   "casada": true
+  },
+  {
+   "t": 20.91,
+   "d": 0.93,
+   "w": "pronto-socorro.",
+   "casada": true
+  },
+  {
+   "t": 22.3,
+   "d": 0.26,
+   "w": "Pouca",
+   "casada": true
+  },
+  {
+   "t": 22.56,
+   "d": 0.5,
+   "w": "secreção",
+   "casada": true
+  },
+  {
+   "t": 23.06,
+   "d": 0.4,
+   "w": "clara",
+   "casada": true
+  },
+  {
+   "t": 23.46,
+   "d": 0.3,
+   "w": "é",
+   "casada": true
+  },
+  {
+   "t": 23.76,
+   "d": 0.49,
+   "w": "comum.",
+   "casada": true
+  },
+  {
+   "t": 24.64,
+   "d": 0.6,
+   "w": "Bônus:",
+   "casada": true
+  },
+  {
+   "t": 25.56,
+   "d": 0.52,
+   "w": "pus,",
+   "casada": true
+  },
+  {
+   "t": 26.08,
+   "d": 0.12,
+   "w": "mau",
+   "casada": true
+  },
+  {
+   "t": 26.2,
+   "d": 0.42,
+   "w": "cheiro",
+   "casada": true
+  },
+  {
+   "t": 26.62,
+   "d": 0.24,
+   "w": "ou",
+   "casada": true
+  },
+  {
+   "t": 26.86,
+   "d": 0.49,
+   "w": "febre?",
+   "casada": true
+  },
+  {
+   "t": 27.66,
+   "d": 0.8,
+   "w": "Pronto-socorro",
+   "casada": true
+  },
+  {
+   "t": 28.46,
+   "d": 0.28,
+   "w": "na",
+   "casada": true
+  },
+  {
+   "t": 28.74,
+   "d": 0.4,
+   "w": "hora.",
+   "casada": true
+  },
+  {
+   "t": 29.44,
+   "d": 0.12,
+   "w": "Um",
+   "casada": true
+  },
+  {
+   "t": 29.56,
+   "d": 0.44,
+   "w": "sinal",
+   "casada": true
+  },
+  {
+   "t": 30.0,
+   "d": 0.24,
+   "w": "só",
+   "casada": true
+  },
+  {
+   "t": 30.24,
+   "d": 0.24,
+   "w": "já",
+   "casada": true
+  },
+  {
+   "t": 30.48,
+   "d": 0.56,
+   "w": "basta.",
+   "casada": true
+  },
+  {
+   "t": 31.35,
+   "d": 0.31,
+   "w": "Manda",
+   "casada": true
+  },
+  {
+   "t": 31.66,
+   "d": 0.16,
+   "w": "pra",
+   "casada": true
+  },
+  {
+   "t": 31.82,
+   "d": 0.16,
+   "w": "quem",
+   "casada": true
+  },
+  {
+   "t": 31.98,
+   "d": 0.32,
+   "w": "cuida",
+   "casada": true
+  },
+  {
+   "t": 32.3,
+   "d": 0.12,
+   "w": "dos",
+   "casada": true
+  },
+  {
+   "t": 32.42,
+   "d": 0.42,
+   "w": "pinos",
+   "casada": true
+  },
+  {
+   "t": 32.84,
+   "d": 0.3,
+   "w": "todo",
+   "casada": true
+  },
+  {
+   "t": 33.14,
+   "d": 0.54,
+   "w": "dia!",
+   "casada": true
+  }
+ ],
+ "amostras": 1617200,
+ "pcm_sha256": "9683887e2ab280fe965d40057752587249669c1dc01cca4dfedace4a40517477"
+}
