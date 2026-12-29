@@ -201,8 +201,8 @@ def mundo(cv, t, T, cam, g, musc):
     for y in y_an:
         anel(cv, y, 1.0, "tras")
     if musc > 0:                                                  # AO LADO do segmento de cima, sem cruzar o vão
-        y1 = lerp(MUSC_Y0 + 24, MUSC_Y1, e_out(musc))
-        faixa_musculo(cv, MUSC_X - MUSC_L / 2, MUSC_Y0, MUSC_X + MUSC_L / 2, y1, musc)
+        cv.save(); cv.translate(MUSC_X, (MUSC_Y0 + MUSC_Y1) / 2); cv.rotate(90)   # músculo desenhado (a cápsula lisa lia como comprimido)
+        cv.scale(1.5 * lerp(0.6, 1.0, e_out(musc)), 1.5); icone_musculo(cv, 0, 0, musc, t, T["muscular"]); cv.restore()
     osso(cv, Y_CORTE, yc_inf, yb)
     y0, y1 = Y_CORTE + FENDA * 0.5, yc_inf - FENDA * 0.5
     cv.drawRect(skia.Rect(CX - H2 + 2, y0, CX + H2 - 2, y1), paint(AMBAR))
@@ -905,7 +905,9 @@ def quadro(cv, t, T, blocos, ep):
     # ================= ato 3: o alarme
     a3 = prog(t, T["luxo"] + 0.2, T["luxo"] + 0.45) * (1 - prog(t, T["dor4"] - 0.35, T["dor4"] - 0.05))
     grafico(cv, t, T, a3)
-    etiqueta(cv, "DESCONFORTO", 70, 784, None, AMBAR_T, a3 * prog(t, T["luxo"] + 0.45, T["luxo"] + 0.75), tam=40)
+    # sai antes do cartão vermelho: colada nele, "DESCONFORTO" lia como o título do pronto-socorro
+    etiqueta(cv, "DESCONFORTO", 70, 784, None, AMBAR_T, a3 * prog(t, T["luxo"] + 0.45, T["luxo"] + 0.75)
+             * (1 - prog(t, T["pronto"] - 0.2, T["pronto"] + 0.05)), tam=40)
     # "OU": dois gatilhos SEPARADOS. No "ou" o pico pulsa sozinho; no "pronto-socorro" os DOIS
     # rótulos pulsam juntos enquanto a seta desenha (cada sinal, sozinho, já é motivo).
     h_ps = math.sin(math.pi * prog(t, T["pronto"] - 0.05, T["pronto"] + 0.55))

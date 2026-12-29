@@ -59,7 +59,7 @@ import skia
 from . import som, voz as _voz
 from .base import codificar, previas as _previas
 from .cf_alongamento import (ACO, ACO_ESC, ACO_HL, BG_OUT, CX, F_BLACK, OURO, PELE, VERMELHO, W, C, clamp,
-                             e_back, e_inout, e_out, fundo, lerp, paint, porca, prog, texto)
+                             e_back, e_inout, e_out, fundo, larg_texto, lerp, paint, porca, prog, texto)
 from .cf_comum import interface, legenda
 from .cf_fratura_cola import alinhar, comprimir, montar_blocos
 
@@ -137,7 +137,7 @@ CLARA, CLARA_BORDA = "#D8EEFA", "#5E9CC4"         # rodada 2, A: gotinha TRANSPA
 CHEIRO = "#B4C79A"                                # bônus: linhas de cheiro, verde-acinzentadas
 PS_FUNDO, PS_BORDA, PS_ANEL = "#D9434A", "#FFB3AC", "#FF6B5E"          # placa de pronto-socorro
 R_DOR = (40, 46, 78)                              # estrela de dor de B: pergunta, "dor", "cresce"
-DX_DOR, DY_DOR = -74, -38                         # ... NA PELE, acima e à esquerda da entrada (longe do metal)
+FOLGA_DOR, DY_DOR = 8, -4                         # ... NA PELE, com a ponta ENCOSTADA na entrada do pino (longe, lia-se dor na panturrilha)
 R_MANCHA, R_CRESCE = 185, 235                     # raio da mancha de B antes e depois do "cresce"
 
 # geometria do fixador (cópia do cf_mitonaprova_pinos; coordenadas LOCAIS da perna)
@@ -418,12 +418,12 @@ def estrela_dor(cv, x, y, r, a):
 
 
 def dor_na_pele(cv, t, T, r, lateja=1.0):
-    """B da rodada 2: a estrela de dor do piloto (só vermelha) NA PELE, acima e à esquerda da entrada
-    do pino — longe do metal, para não ler como faísca/curto no pino. Anéis BRANCOS finos latejam
+    """B da rodada 2: a estrela de dor do piloto (só vermelha) NA PELE, com a ponta encostada na entrada
+    do pino (a dor é NO PINO; o metal fica por cima dela, para não ler como faísca). Anéis BRANCOS finos latejam
     em volta dela (recortados pela perna: dor = latejar; o vermelho que se espalha da rodada 1 usa
     anéis rosados, não brancos). No 'cresce', um anel maior se expande a partir da pele."""
     x, y = entrada(FOCO)
-    cx, cy = x + DX_DOR, y + DY_DOR
+    cx, cy = x - 0.84 * r - FOLGA_DOR, y + DY_DOR
     cv.save(); cv.clipPath(PERNA, skia.ClipOp.kIntersect, True)
     if lateja > 0 and r > 0:
         for i in range(2):
@@ -764,6 +764,20 @@ def rodada1(cv, t, T):
 
 
 # ------------------------------------------------------------------ rodada 2 + bônus
+ROT_A2, ROT_B2 = "POUCA SECREÇÃO CLARA", "DOR QUE CRESCE"      # o que cada opção mostra (sem som, a gota e a estrela não se explicam)
+
+
+def rotulo_opcao(cv, r, s, cor, a):
+    """Pílula na borda de baixo do cartão, desde que a rodada 2 entra: a pergunta se lê sem som."""
+    if a <= 0:
+        return
+    cx, y, l = (r[0] + r[2]) / 2, r[3] - 2, larg_texto(s, F_BLACK, 32) + 48
+    rr = skia.RRect.MakeRectXY(skia.Rect(cx - l / 2, y - 28, cx + l / 2, y + 28), 28, 28)
+    cv.drawRRect(rr, paint(FUNDO_CARTAO, _a(255 * a)))
+    cv.drawRRect(rr, paint(cor, _a(255 * a), "stroke", 4))
+    texto(cv, s, cx, y + 11, F_BLACK, 32, "#FFFFFF", _a(255 * a))
+
+
 def raio_dor(t, T):
     """Raio da estrela de dor de B na rodada 2: PEQUENA na pergunta (a pista não grita); no 'dor' cresce
     um pouco; no 'cresce' aumenta À VISTA, em 0,8 s, com o anel da pele: a dor que vai aumentando."""
@@ -794,7 +808,8 @@ def rodada2(cv, t, T):
                        dx=(1 - ent) * 1120 - 700 * sai, rot=rot,
                        esc=(1 - 0.03 * lift * (1 - explica)) * (1 + 0.05 * bump(t, T["secrecao"], 0.45)),
                        pulso=bump(t, t_l) + 0.12 * luz + 0.6 * bump(t, T["comum3"], 0.4),
-                       acende=bump(t, t_l, 0.4), luz=luz, marca=OURO, marca_a=ouro)
+                       acende=bump(t, t_l, 0.4), luz=luz, marca=OURO, marca_a=ouro,
+                       por_cima=lambda c, r=r, a=prog(t, T["rodada"] + 0.6, T["rodada"] + 0.85): rotulo_opcao(c, r, ROT_A2, COR_A, a))
             else:                                         # a resposta: marca LARANJA, sem brilho e sem ouro
                 rd = raio_dor(t, T)
                 kp = (t - T["pino2"]) / 0.7
@@ -813,8 +828,8 @@ def rodada2(cv, t, T):
                        pulso=bump(t, t_l) + 0.12 * luz + 0.5 * bump(t, T["resp2"], 0.3),
                        acende=bump(t, t_l, 0.4), luz=luz, marca=COR_B,
                        marca_a=prog(t, T["resp2"], T["resp2"] + 0.12), badge_esc=1 + 0.15 * lift * (1 - explica),
-                       por_cima=lambda c, fx=fx, fy=fy, pk=placa_k, tq=toque:
-                           placa_ps(c, fx, fy, clamp(pk * 3), tq, t, esc=1.25 * pk))
+                       por_cima=lambda c, fx=fx, fy=fy, pk=placa_k, tq=toque, r=r, a=prog(t, T["rodada"] + 0.65, T["rodada"] + 0.9):
+                           (placa_ps(c, fx, fy, clamp(pk * 3), tq, t, esc=1.25 * pk), rotulo_opcao(c, r, ROT_B2, COR_B, a)))
     bonus(cv, t, T)
 
 

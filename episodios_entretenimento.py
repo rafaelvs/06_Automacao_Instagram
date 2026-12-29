@@ -1561,16 +1561,16 @@ EPISODIOS_ENTRETENIMENTO = [
         ],
         "cta": "Manda pra quem vai começar e tem essa dúvida calada.",
         "legenda": (
-            "A pergunta que abre quase toda conversa sobre alongamento ósseo na discrepância de membro é uma "
-            "só: dói? Algum desconforto pode aparecer, sobretudo na fase de distração: nos dias de ajuste do "
-            "fixador externo, sensação de pressão e dor muscular são comuns. Analgesia planejada e "
-            "fisioterapia fazem parte do plano desde o início, e o manejo é em camadas: medicação em "
-            "horários certos, alongamento muscular, posicionamento e sono cuidado. Dor controlada é meta de "
-            "tratamento, não luxo, e dor se conversa, não se aguenta."
-            "\n\n"
-            "Dor que dispara de repente, que não cede com a medicação ou que é intensa em repouso, dormência "
-            "que avança, febre ou sinal de infecção nos pinos? Vá ao pronto-socorro na hora. Um sinal só já "
-            "basta. Avise a equipe no caminho."
+            "A pergunta que abre quase toda conversa sobre alongamento ósseo na discrepância de "
+            "membros é uma só: dói? Existe desconforto, sim, sobretudo nos dias de ajuste do "
+            "fixador externo: sensação de pressão e dor muscular são comuns. Analgesia planejada e "
+            "fisioterapia fazem parte do plano desde o início, e o manejo é em camadas: medicação "
+            "em horários certos, alongamento muscular, posicionamento e sono cuidado. Dor "
+            "controlada é meta de tratamento, não luxo, e dor se conversa, não se aguenta.\n\nDor "
+            "que dispara de repente, que não cede com a medicação ou que é intensa em repouso, "
+            "dormência que avança, febre, ou pinos com vermelhidão que aumenta, calor ou secreção "
+            "diferente do habitual? Vá ao pronto-socorro na hora. Um sinal só já basta. Avise a "
+            "equipe no caminho."
         ),
     },
     {
@@ -2257,6 +2257,8 @@ EPISODIOS_ENTRETENIMENTO = [
             "RODADA 1",
             "RODADA 2",
             "BÔNUS",
+            "POUCA SECREÇÃO CLARA",
+            "DOR QUE CRESCE",
             "A",
             "B",
             "2",
@@ -2273,19 +2275,16 @@ EPISODIOS_ENTRETENIMENTO = [
         ],
         "cta": "Manda pra quem cuida dos pinos todo dia!",
         "legenda": (
-            "Qual dos dois? No pino do fixador externo, uma reação leve na pele ao redor do pino, com pouca "
-            "vermelhidão ou secreção clara, é comum e nem sempre indica problema. O que muda a leitura é a "
-            "evolução: o que piora, cresce ou passa a doer mais."
-            "\n\n"
-            "Vermelhidão que aumenta, calor, dor crescente ou secreção diferente do habitual? Vá ao "
-            "pronto-socorro na hora. Um sinal só já basta. Febre também conta."
-            "\n\n"
-            "Nada de antibiótico ou pomada por conta própria: quem decide é a equipe que acompanha o caso. "
-            "Vale para todo mundo que está com o aparelho, na reconstrução de um osso ou no tratamento de uma "
-            "discrepância de membro. Os pinos do vídeo são desenhos para ilustrar a diferença, não são fotos "
-            "de paciente."
-            "\n\n"
-            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+            "Qual dos dois? No pino do fixador externo, uma reação leve na pele ao redor do pino, "
+            "com pouca vermelhidão ou secreção clara, é comum e nem sempre indica problema. O que "
+            "muda a leitura é a evolução: o que piora, cresce ou passa a doer mais.\n\nVermelhidão "
+            "que aumenta, calor, dor crescente ou secreção diferente do habitual? Vá ao "
+            "pronto-socorro na hora. Um sinal só já basta. Febre também conta.\n\nNada de "
+            "antibiótico ou pomada por conta própria: quem decide é a equipe que acompanha o caso. "
+            "Vale para todo mundo que está com o aparelho, na reconstrução de um osso ou no "
+            "tratamento de uma discrepância de membros. Os pinos do vídeo são desenhos para "
+            "ilustrar a diferença, não são fotos de paciente.\n\nDr. Rafael Vargas · Médico "
+            "ortopedista · CRM-SP 226103 · RQE 137901"
         ),
     },
     {
