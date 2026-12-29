@@ -1,6 +1,6 @@
 {
  "id": "cf_qualdosdois_pino",
- "hash_episodio": "sha256:8886f8691d6f091e5fd54e5edf8baf1f65c0ac8d25107b895926f37164cf3a73",
+ "hash_episodio": "sha256:3f17e2d9d48eac85ec24a44c1d26ee61a781c49843562a7a513fc3a215709d80",
  "hash_motor": "sha256:3cf6ea2013f56ff76b78b1d9b17af0f6529d49dacf65b0a432ec516acc1d33d2",
  "modulos": [
   "alinhar",
@@ -83,5 +83,5 @@
   "É"
  ],
  "dur": 39.87,
- "renderizado_em": "2026-12-29T17:17:26+00:00"
+ "renderizado_em": "2026-12-29T17:27:06+00:00"
 }
