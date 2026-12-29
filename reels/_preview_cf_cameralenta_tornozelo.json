@@ -1,6 +1,6 @@
 {
  "id": "cf_cameralenta_tornozelo",
- "hash_episodio": "sha256:e020f46933213dfce9e7c2fa480ca884ed5f5285ce9d5570533a88cc93fca78d",
+ "hash_episodio": "sha256:fdd47d21950eb2acbef3f19d240320135daffaf7e47f18ed2046b8ac0eb2649c",
  "hash_motor": "sha256:bbce72bda3db2b31237f645b23f60ff1fb203d79c40099b96866ead65c4ca397",
  "modulos": [
   "alinhar",
@@ -96,5 +96,5 @@
   "VIVE"
  ],
  "dur": 32.57,
- "renderizado_em": "2026-12-29T16:49:35+00:00"
+ "renderizado_em": "2026-12-29T17:06:05+00:00"
 }
