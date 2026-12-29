@@ -2278,7 +2278,7 @@ EPISODIOS_ENTRETENIMENTO = [
             "evolução: o que piora, cresce ou passa a doer mais."
             "\n\n"
             "Vermelhidão que aumenta, calor, dor crescente ou secreção diferente do habitual? Vá ao "
-            "pronto-socorro na hora. Um sinal só já basta. Febre também conta. Avise a equipe no caminho."
+            "pronto-socorro na hora. Um sinal só já basta. Febre também conta."
             "\n\n"
             "Nada de antibiótico ou pomada por conta própria: quem decide é a equipe que acompanha o caso. "
             "Vale para todo mundo que está com o aparelho, na reconstrução de um osso ou no tratamento de uma "
