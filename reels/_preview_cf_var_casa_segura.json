@@ -1,6 +1,6 @@
 {
  "id": "cf_var_casa_segura",
- "hash_episodio": "sha256:ba637b5b66316e75312ffebc94037bd2f5dbb67e2dc4877d48a4e70d1f35b270",
+ "hash_episodio": "sha256:ea2c1a515751dd5c122be89fb729320fd857776b7b1d54b434c0d5202179fef3",
  "hash_motor": "sha256:3ef64cea3a70d91e95368369e59cc76e6d605a07dd7aac99201b0553abae81b5",
  "modulos": [
   "alinhar",
@@ -86,5 +86,5 @@
   "É"
  ],
  "dur": 36.37,
- "renderizado_em": "2026-12-28T14:36:19+00:00"
+ "renderizado_em": "2026-12-29T16:50:14+00:00"
 }
