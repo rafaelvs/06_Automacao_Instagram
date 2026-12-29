@@ -348,7 +348,8 @@ leitura muda a mensagem antes de acatar.
 
 > **27/12/2026 (aprovado pelo Dr.): a trava prende só o ROSTO GRAVADO.** A Regenerativa vai a todos os canais (decisão dele
 > de 16/12) e é cobrada pelo CFM, na peça inteira (`cfm_guardrails.problemas_regenerativa`): só adulto, só como
-> complemento, nunca em título, gancho ou série, nunca "medicina regenerativa", PRP só nas 4 indicações, nunca em peça de
+> complemento (desde 28/12/2026, por correção do Dr., "complemento" só se cobra quando a peça cita o PRP ou o ozônio pelo
+> nome), nunca em título, gancho ou série, nunca "medicina regenerativa", PRP só nas 4 indicações, nunca em peça de
 > criança. O `checar_entretenimento` já aceita `familia: regenerativa`. Onde o texto abaixo a trata como presa, vale esta nota.
 >
 > **Identificação única** (`animado/base.SIG` e `legenda.ASSINATURA`): "Dr. Rafael Vargas · Médico · CRM-SP 226103 ·

@@ -221,7 +221,7 @@ def checar_episodio(ep, legado=None, distribuicao=True):
             p.append(f"falta {campo}")
     if ep.get("familia") not in ("reconstrucao", "pediatria", "regenerativa"):
         p.append("familia tem de ser reconstrucao|pediatria|regenerativa")
-    # a peça INTEIRA (27/12/2026): regenerativa só adulto, só complemento, nunca título; peça de criança não trata disso
+    # a peça INTEIRA (27/12/2026): regenerativa só adulto, nunca título, 'complemento' só com PRP/ozônio; peça de criança não trata disso
     from cfm_guardrails import problemas_regenerativa
     p += [f"CFM regenerativa: {x}" for x in problemas_regenerativa(
         "\n".join(textos(ep)), "\n".join([str(ep.get("serie", "")), *map(str, ep.get("gancho", []))]), ep.get("familia"))]

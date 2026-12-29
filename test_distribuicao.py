@@ -2047,11 +2047,17 @@ def bloco_revisao2b():
           pr_(bom, "JOELHO QUE DÓI", "regenerativa") == [], pr_(bom, "JOELHO QUE DÓI", "regenerativa"))
     checa("negativo: CFM — 'regenerado' do alongamento não é o tema",
           pr_("O regenerado precisa de tempo para virar osso firme no filho dela.", "", "pediatria") == [])
+    parte = ("Quando indicadas, as Intervenções Regenerativas são parte do tratamento e, em alguns casos, o próprio "
+             "tratamento.")
+    checa("negativo: CFM — Regenerativa sem citar PRP não precisa dizer 'complemento' (Dr., 28/12/2026)",
+          pr_(parte, "DOR NO ADULTO", "regenerativa") == [], pr_(parte, "DOR NO ADULTO", "regenerativa"))
     for rot, a_, msg in (("no título", (bom, "Intervenções Regenerativas", "regenerativa"), "título"),
                          ("'medicina regenerativa'", ("Medicina regenerativa é complemento.", "", "regenerativa"), "área"),
                          ("peça de criança", (bom + " Seu filho também.", "", "regenerativa"), "criança"),
                          ("família pediatria", (bom, "", "pediatria"), "criança"),
                          ("sem complemento", ("O PRP trata a artrose de joelho.", "", "regenerativa"), "complemento"),
+                         ("com PRP e sem complemento", (parte + " O PRP na artrose de joelho.", "", "regenerativa"), "complemento"),
+                         ("com ozônio e sem complemento", (parte + " Ozônio no joelho.", "", "regenerativa"), "complemento"),
                          ("evita cirurgia", (bom + " Assim evita a cirurgia.", "", "regenerativa"), "cirurgia"),
                          ("fora das 4 indicações", ("PRP como complemento na tendinite do ombro.", "", "regenerativa"), "4 indicações")):
         checa(f"positivo: CFM — Regenerativa {rot} reprova", tem(pr_(*a_), msg), pr_(*a_))

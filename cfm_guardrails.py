@@ -14,7 +14,7 @@ Regras (Res. CFM 2.336/2023 + decisões do projeto):
   3. ESTÉTICA/ALTURA no ALONGAMENTO — em material público não entra, NEM NEGANDO (27/12/2026); em mensagem a negação passa.
   4. RAIO-X / EXAME DE IMAGEM — só ilustração/esquema didático; nunca exame real nem falso/realista.
   6. NOVA GERAÇÃO (27/12/2026) — especialista fora de O&T, área indevida, terapia não permitida, instituto dele; e
-     problemas_regenerativa() para a peça inteira (Regenerativa/PRP só adulto, só complemento, nunca título).
+     problemas_regenerativa() para a peça inteira (Regenerativa/PRP só adulto, nunca título; 'complemento' só com PRP ou ozônio).
   5. ASSINATURA — material público deve ter CRM + RQE ("Médico").
 """
 import re
@@ -99,6 +99,9 @@ NOVA_GERACAO_REVISAR = [
     ("tom", r"\beu topo\b|\bresolvo\b|\bponto final\b", "tom de promessa ou de desafio"),
 ]
 REG_RX = re.compile(r"regenerativ")
+# 28/12/2026 (Dr.: "é o tratamento per se em alguns casos"): "complemento" só se cobra de quem a norma chama assim pelo nome
+# (PRP, Res. CFM 2.464/2026; ozônio, 2.445/2025).
+OZONIO_RX = re.compile(r"\bozonio|\bozonioterapia")
 PRP_RX = re.compile(r"\bprp\b|plasma rico em plaquetas")
 CRIANCA_RX = re.compile(r"\b(crianca|bebe|filh[oa]|infantil|infancia|pediatri|adolescente)")
 PRP_INDICACOES = (("artrose", "joelho"), ("gonartrose",), ("discopatia", "lombar"), ("epicondilite", "lateral"), ("menisc", "repar"))
@@ -115,13 +118,13 @@ def problemas_regenerativa(texto, titulo="", familia=None):
         return ["familia 'regenerativa' sem falar do tema"] if familia == "regenerativa" else []
     p = []
     if REG_RX.search(nt):
-        p.append("Regenerativa no título, no gancho ou na série (só entra no corpo, como complemento)")
+        p.append("Regenerativa no título, no gancho ou na série (só entra no corpo)")
     if re.search(r"medicina regenerativa", n):
         p.append("'medicina regenerativa' como área ou especialidade")
     if familia in FAMILIAS_CRIANCA or CRIANCA_RX.search(n):
         p.append("Regenerativa/PRP em peça de criança ou para pais")
-    if "complement" not in n:
-        p.append("Regenerativa/PRP sem dizer que é complemento")
+    if (prp or OZONIO_RX.search(n)) and "complement" not in n:
+        p.append("PRP/ozônio citado pelo nome sem dizer que é complemento")
     if re.search(r"\b(evit|substitu|dispens)\w* (a |as |uma )?cirurgi", n):
         p.append("Regenerativa/PRP prometendo evitar ou substituir cirurgia")
     if prp and not any(all(x in n for x in g) for g in PRP_INDICACOES):
