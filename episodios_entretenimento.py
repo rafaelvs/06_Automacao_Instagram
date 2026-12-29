@@ -4016,7 +4016,7 @@ EPISODIOS_ENTRETENIMENTO = [
             "EM POUCAS SEMANAS",
             "ARTICULAÇÃO PARADA",
             "ENDURECE",
-            "A PELE SE SOLTA",
+            "A PELE DESCASCA",
             "COM O USO",
             "VOLTA AOS POUCOS",
             "NA CRIANÇA",
@@ -4029,7 +4029,8 @@ EPISODIOS_ENTRETENIMENTO = [
             "INCHAÇO FORTE",
             "PERNA VERMELHA",
             "E QUENTE",
-            "PRONTO-SOCORRO NA HORA",
+            "PRONTO-SOCORRO",
+            "NA HORA",
             "desenho ilustrativo",
         ],
         "roteiro": [
@@ -4043,19 +4044,16 @@ EPISODIOS_ENTRETENIMENTO = [
         ],
         "cta": "Manda pra quem está contando os dias para tirar o gesso.",
         "legenda": (
-            "Tirou o gesso e a perna apareceu fina, dura e descascando? Costuma ser normal. O músculo que fica "
-            "parado perde volume em poucas semanas, a articulação que ficou imobilizada endurece, e a pele que "
-            "passou esse tempo coberta acumula camadas que se soltam. Com o uso, no dia a dia, o músculo volta "
-            "aos poucos; na criança, costuma ser mais rápido."
-            "\n\n"
-            "Com a pele, vá com calma: não esfregue nem puxe as casquinhas. Lave com água morna e passe "
-            "hidratante. Como e quando voltar às atividades é orientação de quem acompanha o caso."
-            "\n\n"
-            "Dor que aumenta em vez de melhorar, inchaço forte, ou perna vermelha e quente? "
-            "Vá ao pronto-socorro na hora. Um sinal só já basta. "
-            "Os desenhos são ilustrativos: não são exame nem diagnóstico."
-            "\n\n"
-            "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
+            "Tirou o gesso e a perna apareceu fina, dura e descascando? Costuma ser normal. O "
+            "músculo que fica parado perde volume em poucas semanas, a articulação que ficou "
+            "imobilizada endurece, e a pele que passou esse tempo coberta acumula camadas que se "
+            "soltam. Com o uso, no dia a dia, o músculo volta aos poucos; na criança, costuma ser "
+            "mais rápido.\n\nCom a pele, vá com calma: não esfregue nem puxe as casquinhas. Lave "
+            "com água morna e passe hidratante. Como e quando voltar às atividades é orientação de "
+            "quem acompanha o caso.\n\nDor que aumenta em vez de melhorar, inchaço forte, perna "
+            "vermelha e quente, ferida aberta ou pus? Vá ao pronto-socorro na hora. Um sinal só já "
+            "basta. Os desenhos são ilustrativos: não são exame nem diagnóstico.\n\nDr. Rafael "
+            "Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
         ),
     },
     # frente nova (texto e desenho aprovados em 16/12/2026; vídeo aprovado em 27/12/2026)
@@ -4164,7 +4162,7 @@ EPISODIOS_ENTRETENIMENTO = [
             "Manda pra quem parou de caminhar com medo do joelho.",
         ],
         "cta": "Manda pra quem parou de caminhar com medo do joelho.",
-        "legenda": "Quem tem artrose no joelho costuma ouvir que precisa parar. Em geral, é o contrário: o exercício orientado costuma aliviar um pouco a dor e ajudar nas tarefas do dia. A melhora varia de pessoa para pessoa e, na média dos estudos, é leve.\n\nE a cartilagem? Os estudos disponíveis não mostraram prejuízo com exercício orientado, embora a qualidade deles seja baixa.\n\nComo começar:\n• leve, com aumento aos poucos\n• força para a coxa e o quadril, e uma atividade que você goste e consiga manter\n• um pouco de desconforto pode acontecer; dor que cresce a cada treino pede ajuste\n\nJoelho inchado, quente e muito dolorido: pronto-socorro no mesmo dia, porque pode ser infecção, mesmo sem febre. Com febre, mal-estar ou prótese nesse joelho, vá na hora.\n\nAvaliação antes de treinar: joelho muito inchado, travado ou que não aguenta o peso.\n\nDesenho esquemático: não é exame nem imagem de paciente.\n\nManda pra quem parou de caminhar com medo do joelho.\n\nFonte: Lawford e colaboradores, Cochrane, 2024; Bricca e colaboradores, British Journal of Sports Medicine, 2019.\nNarração com voz digital (IA).\nDr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901\nConteúdo educativo; não substitui avaliação individual.",
+        "legenda": "Quem tem artrose no joelho costuma ouvir que precisa parar. Em geral, é o contrário: o exercício orientado costuma aliviar um pouco a dor e ajudar nas tarefas do dia. A melhora varia de pessoa para pessoa e, na média dos estudos, é leve.\n\nE a cartilagem? Os estudos disponíveis não mostraram prejuízo com exercício orientado, embora a qualidade deles seja baixa.\n\nComo começar:\n• leve, com aumento aos poucos\n• força para a coxa e o quadril, e uma atividade de que você goste e que consiga manter\n• um pouco de desconforto pode acontecer; dor que cresce a cada treino pede ajuste\n\nJoelho inchado, quente e muito dolorido: pronto-socorro no mesmo dia, inclusive à noite, porque pode ser infecção, mesmo sem febre. Com febre, mal-estar ou prótese nesse joelho, vá na hora.\n\nDepois de uma queda, pancada ou torção: se o joelho travou ou não estica, pronto-socorro no mesmo dia; se você não consegue dar quatro passos, vá na hora.\n\nConsulta antes de treinar: joelho que incha, falseia ou trava de vez em quando.\n\nDesenho esquemático: não é exame nem imagem de paciente.\n\nManda pra quem parou de caminhar com medo do joelho.\n\nFonte: Lawford e colaboradores, Cochrane, 2024; Bricca e colaboradores, British Journal of Sports Medicine, 2019.\nNarração com voz digital (IA).\nDr. Rafael Vargas · Médico · CRM-SP 226103 · Ortopedia e Traumatologia · RQE 137901\nConteúdo educativo; não substitui avaliação individual.",
     },
     {
         "id": "cf_cameralenta_cotovelo_tenista",

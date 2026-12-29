@@ -5,8 +5,8 @@ poucos; joelho inchado, quente e muito dolorido vai ao pronto-socorro no mesmo d
 import math
 
 from .cf_kit import *  # noqa: F401,F403
-from .cf_kit import (AMBAR, CX, EM_PE, SENTADO, VERDE, anc, boneco, chao, chip, clamp, e_inout, e_out, forma, i_dor, i_inchado, i_quente, joelho,
-                     lerp, linha, mistura, montar, paint, passo, prog, rrect, seta, sinais, texto, visto, F_BLACK)
+from .cf_kit import (AMBAR, CX, EM_PE, SENTADO, VERDE, anc, boneco, chao, chip, clamp, e_inout, e_out, forma, i_dor, i_inchado, joelho,
+                     lerp, linha, mistura, montar, paint, passo, prog, rrect, seta, silhueta_joelho, sinais, texto, visto, F_BLACK)
 
 ANCORAS = anc("parar", "contrario=contrário", "aliviar", "dor", "tarefas", "estudos", "cartilagem", "musculo=músculo", "proteger", "comece", "aumente", "inchado", "quente", "dolorido", "pronto=pronto-socorro")
 DESTAQUE = {"artrose", "contrário", "aliviar", "pouco", "cartilagem", "músculo", "leve", "poucos", "inchado", "quente", "dolorido", "pronto-socorro"}
@@ -26,9 +26,9 @@ def parado(cv, t, T, a):
 def anda(cv, t, T, a):
     k = e_inout(prog(t, T["contrario"] - .1, T["contrario"] + .5)); chao(cv, 1190, a, 90, 650)
     boneco(cv, lerp(300, 380, k), 860, mistura(EM_PE, passo(t, 5.5), k), a, 1.5, cabelo="#C9CED3", coque=True, roupa="#8A7BA8")
-    n = lerp(.82, .60, e_inout(prog(t, T["aliviar"], T["dor"] + .4))); m = prog(t, T["aliviar"] - .3, T["aliviar"])
+    n = lerp(.82, .70, e_inout(prog(t, T["aliviar"], T["dor"] + .4))); m = prog(t, T["aliviar"] - .3, T["aliviar"])
     cv.drawRRect(rrect(770, 480, 850, 900, 30), paint("#0B1824", int(230 * a * m))); cv.drawRRect(rrect(780, 890 - 400 * n, 840, 890, 24), paint(AMBAR, int(255 * a * m)))
-    chip(cv, "DOR", 810, 960, a * m, 44); seta(cv, 905, 520, 905, 640, prog(t, T["dor"] - .1, T["dor"] + .4), a, VERDE)
+    chip(cv, "DOR", 810, 452, a * m, 44); seta(cv, 905, 520, 905, 640, prog(t, T["dor"] - .1, T["dor"] + .4), a, VERDE)
     q = prog(t, T["tarefas"] - .1, T["tarefas"] + .3)
     if q > 0:
         for i in range(4):
@@ -57,8 +57,17 @@ def carga(cv, t, T, a):
     chip(cv, "COMECE LEVE", 212, 1036, a * prog(t, T["comece"], T["comece"] + .3), 33); chip(cv, "AOS POUCOS", 700, 660, a * prog(t, T["aumente"] + .4, T["aumente"] + .7), 46)
 
 
+def i_joelho_quente(cv, a, t=0):
+    """Joelho avermelhado com ondas de calor: o termômetro lia como febre, e este alerta vale mesmo sem febre."""
+    cv.save(); cv.scale(.5, .5); silhueta_joelho(cv, 0, 0, .62, a, .5, "#E8837A"); cv.restore()
+    for s in (-1, 1):
+        for k in (0, 1):
+            f = t * 5 + k * 1.7
+            linha(cv, [(s * (76 + 26 * k) + 7 * math.sin(j * .9 + f), 46 - 11 * j) for j in range(10)], "#FF8A45", 7, a * (1 - .25 * k))
+
+
 def alerta(cv, t, T, a):
-    sinais(cv, t, T, a, [("inchado", i_inchado, "INCHADO"), ("quente", i_quente, "QUENTE"), ("dolorido", i_dor, "MUITO DOLORIDO")], "PRONTO-SOCORRO NO MESMO DIA", "pronto")
+    sinais(cv, t, T, a, [("inchado", i_inchado, "INCHADO"), ("quente", i_joelho_quente, "QUENTE"), ("dolorido", i_dor, "MUITO DOLORIDO")], "PRONTO-SOCORRO NO MESMO DIA", "pronto")
 
 
 render = montar(ANCORAS, DESTAQUE, [(None, parado), ("contrario", anda), ("estudos", cart), ("comece", carga), ("inchado", alerta)], "contrario", "COMO FUNCIONA",

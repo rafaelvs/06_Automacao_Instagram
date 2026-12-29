@@ -14,7 +14,7 @@ exame. O que cada palavra-âncora dispara:
     voltam); "semanas": calendário sem números virando folhas + EM POUCAS SEMANAS;
   * "Articulação": anel dourado no tornozelo; "endurece": o pé tenta mexer e trava de novo + ARTICULAÇÃO
     PARADA / ENDURECE;
-  * "pele": rótulo A PELE SE SOLTA nas escamas; "coberta": o contorno do gesso volta tracejado (a pele que
+  * "pele": rótulo A PELE DESCASCA nas escamas; "coberta": o contorno do gesso volta tracejado (a pele que
     ficou coberta); "solta": algumas escamas se soltam e caem devagar;
   * "uso": o pé passa a mexer solto, para cima e para baixo + COM O USO; "volta": a panturrilha começa a
     encher em direção ao contorno de antes + VOLTA AOS POUCOS com barra que enche devagar (sem número);
@@ -24,11 +24,11 @@ exame. O que cada palavra-âncora dispara:
     + HIDRATANTE;
   * sinais de alerta (cartão SINAIS DE ALERTA, a parte mais destacada): "Dor"/"aumenta": estrela âmbar na
     canela que cresce + DOR QUE AUMENTA; "inchaço"/"forte": a perna incha, setas para fora + INCHAÇO FORTE;
-    "vermelha"/"quente": a perna fica ÂMBAR/LARANJA com brilho e ondas de calor (nunca vermelho-sangue) +
-    PERNA VERMELHA E QUENTE; "vá"/"pronto-socorro"/"hora": cartão grande PRONTO-SOCORRO NA HORA (COM-89, 29/12/2026);
+    "vermelha"/"quente": a perna fica de um VERMELHO DE PELE (o do vídeo dos pinos), com ondas de calor (nunca vermelho-sangue) +
+    PERNA VERMELHA E QUENTE; "vá"/"pronto-socorro"/"hora": cartão vermelho PRONTO-SOCORRO NA HORA sob os sinais, longe do pé (COM-89, 29/12/2026);
   * "Manda": CTA padrão com o aviãozinho.
 Guardrails: criança vestida (bermuda), pele opaca de desenho, nenhum osso, nenhum exame, nenhum sangue, nenhuma
-ferida; escamas claras estilizadas; "vermelha e quente" em âmbar/laranja; nenhum número na tela. Todo texto
+ferida; escamas claras estilizadas; "vermelha e quente" em vermelho de pele, ondas em laranja; nenhum número na tela. Todo texto
 desenhado está em ep["tela"]. Cena PRESA ao roteiro pelas palavras-âncora (palavra ausente = KeyError).
 """
 import math
@@ -65,14 +65,14 @@ T_FINA, T_DURA, T_DESC, T_INTERROG = "FINA", "DURA", "DESCASCANDO", "?"
 T_NORMAL = "COSTUMA SER NORMAL"
 T_AFINA, T_SEMANAS = "MÚSCULO PARADO AFINA", "EM POUCAS SEMANAS"
 T_ART, T_ENDURECE = "ARTICULAÇÃO PARADA", "ENDURECE"
-T_SOLTA = "A PELE SE SOLTA"
+T_SOLTA = "A PELE DESCASCA"                 # "se solta" podia normalizar ferida
 T_USO, T_POUCOS = "COM O USO", "VOLTA AOS POUCOS"
 T_CRIANCA, T_RAPIDO = "NA CRIANÇA", "COSTUMA SER MAIS RÁPIDO"
 T_ESFREGUE, T_AGUA, T_HIDRA = "NÃO ESFREGUE", "ÁGUA MORNA", "HIDRATANTE"
 T_ALERTA = "SINAIS DE ALERTA"
 T_DOR, T_INCHACO = "DOR QUE AUMENTA", "INCHAÇO FORTE"
 T_VERMELHA, T_QUENTE = "PERNA VERMELHA", "E QUENTE"
-T_ATEND = "PRONTO-SOCORRO NA HORA"
+T_ATEND, T_NAHORA = "PRONTO-SOCORRO", "NA HORA"
 T_ILUS = "desenho ilustrativo"
 
 # ------------------------------------------------------------------ cores
@@ -302,15 +302,15 @@ def escamas(cv, t, T, m, s):
 
 # ------------------------------------------------------------------ perna, pé, bermuda, gesso
 def pinta_pele(cv, pth, x0, x1, quente):
-    pele = lerpc(PELE, "#FFB062", 0.55 * quente)
-    esc = lerpc(PELE_ESC, "#F08A2E", 0.6 * quente)
-    cl = lerpc(PELE_CL, "#FFD08A", 0.5 * quente)
+    pele = lerpc(PELE, "#E36365", 0.58 * quente)               # mesmo vermelho de pele do cf_qualdosdois_pino
+    esc = lerpc(PELE_ESC, "#C8474C", 0.58 * quente)
+    cl = lerpc(PELE_CL, "#F08F8A", 0.58 * quente)
     sh = skia.GradientShader.MakeLinear([skia.Point(x0, 0), skia.Point(x1, 0)],
                                         [skia.Color(*_rgb(esc)), skia.Color(*_rgb(pele)), skia.Color(*_rgb(cl)),
                                          skia.Color(*_rgb(pele)), skia.Color(*_rgb(esc))],
                                         [0.0, 0.25, 0.55, 0.8, 1.0])
     cv.drawPath(pth, paint(pele, shader=sh))
-    cv.drawPath(pth, paint(lerpc(PELE_LINHA, "#C8661E", 0.5 * quente), 255, "stroke", 3))
+    cv.drawPath(pth, paint(lerpc(PELE_LINHA, "#A8383E", 0.6 * quente), 255, "stroke", 3))
 
 
 def _rgb(h):
@@ -331,8 +331,6 @@ def perna_inteira(cv, t, T):
     for dx in (0, 14):
         cv.drawLine(552 - dx, 1030 + dx * 0.4, 560 - dx, 1050, paint(PELE_LINHA, 170, "stroke", 2))
     cv.restore()
-    # rótula e joelho: só uma dobrinha
-    cv.drawArc(skia.Rect(470, 452, 520, 520), 280, 70, False, paint(PELE_LINHA, 150, "stroke", 2.5))
     # hidratante: brilho na pele
     br = prog(t, T["hidratante"] + 0.1, T["hidratante"] + 0.6) * (1 - prog(t, T["dor"] - 0.4, T["dor"]))
     if br > 0:
@@ -342,9 +340,10 @@ def perna_inteira(cv, t, T):
         cv.drawLine(300, 600, 290, 880, paint("#FFFFFF", int(110 * br), "stroke", 8, blur=6))
         cv.restore()
     escamas(cv, t, T, m, s)
-    # calor (âmbar/laranja, nunca vermelho-sangue): brilho em volta e ondas que sobem
+    # calor: brilho avermelhado em volta e ondas laranja que sobem
     if q > 0:
-        cv.drawPath(pr, paint(AMBAR, int(120 * q), "stroke", 26, blur=18))
+        cv.save(); cv.clipPath(_uniao(pr, pe), skia.ClipOp.kDifference, True)          # só por FORA: a pele não vira laranja
+        cv.drawPath(pr, paint("#FF6A4A", int(120 * q), "stroke", 26, blur=18)); cv.restore()
         for i, (xx, yb) in enumerate(((175, 820), (200, 700), (535, 800), (520, 680))):
             fase = (t * 0.9 + i * 0.27) % 1.0
             y0 = yb - 120 * fase
@@ -732,11 +731,15 @@ def rotulos(cv, t, T):
     k = t - (T["va"] - 0.05)
     a = clamp(k / 0.18) * a_cta
     if k > 0 and a > 0:
-        w = larg_texto(T_ATEND, F_BLACK, 52) + 70; x0, y0, h = CX - w / 2, 1075, 130
+        x0, y0, w, h = 520, 786, 540, 176                        # sob SINAIS DE ALERTA: não cobre o pé nem a legenda
         acende = 0.5 + 0.5 * math.sin(t * 5) if t > T["pronto"] else 1 - clamp(k / 0.6)
-        cartao(cv, x0, y0, w, h, a, cor=AMBAR, brilho=acende, esc=lerp(0.6, 1.0, e_back(clamp(k / 0.4))))
-        am = prog(t, T["pronto"], T["pronto"] + 0.2)             # "pronto-socorro": o texto ganha o âmbar
-        texto(cv, T_ATEND, CX, y0 + 84, F_BLACK, 52, lerpc("#FFFFFF", AMBAR, am), int(255 * a))
+        cartao(cv, x0, y0, w, h, a, cor="#FFB3AC", brilho=acende, esc=lerp(0.6, 1.0, e_back(clamp(k / 0.4))))
+        cv.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0 + 2, y0 + 2, x0 + w - 2, y0 + h - 2), 22, 22), paint("#D64045", int(255 * a)))
+        for dx, dy in ((30, 10), (10, 30)):                      # cruz branca: o mesmo aviso dos outros vídeos
+            cv.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0 + 62 - dx, y0 + h / 2 - dy, x0 + 62 + dx, y0 + h / 2 + dy), 6, 6), paint("#FFFFFF", int(255 * a)))
+        tam = min(50, 50 * (w - 112 - 30) / larg_texto(T_ATEND, F_BLACK, 50))
+        for i, s in enumerate((T_ATEND, T_NAHORA)):
+            texto(cv, s, x0 + 112, y0 + 80 + 58 * i, F_BLACK, tam, "#FFFFFF", int(255 * a), centro=False)
         cv.restore()
 
 
