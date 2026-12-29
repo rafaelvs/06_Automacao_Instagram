@@ -11,25 +11,27 @@ diferença mora na pele em volta do pino do MEIO.
     pino; B = mancha vermelha GRANDE que respira e solta ondas finas. Contagem de 2 s (anel 2-1 ENTRE
     OS PÉS, tique-taque, luz A, B, A, B que apaga no fim), revelação: "A! Reação leve na pele é
     comum." A mancha de A ganha um contorno branco e "assenta". "Vermelhidão que CRESCE, como na B":
-    a mancha de B cresce à vista (sempre recortada pela perna); no "avise" a marca LARANJA se fecha
-    em volta de B e o fone entra (toca até o "equipe"); a pílula só vira "RODADA 2" quando a rodada 1
-    já saiu (o fone nunca aparece sob "RODADA 2").
-  * Rodada 2 (resposta B, LARANJA + fone, sem ding) — v2, "mais difícil" DE VERDADE: A parece PIOR e
-    é o comum (o mesmo pontinho rosado + uma gotinha TRANSPARENTE de secreção clara, azulada e
+    a mancha de B cresce à vista (sempre recortada pela perna); no "pronto-socorro" a marca LARANJA se
+    fecha em volta de B e a PLACA de pronto-socorro entra (pulsa até o "hora"); a pílula só vira
+    "RODADA 2" quando a rodada 1 já saiu.
+  * Rodada 2 (resposta B, LARANJA + placa, sem ding), "mais difícil" DE VERDADE: A parece PIOR e é o
+    comum (o mesmo pontinho rosado + uma gotinha TRANSPARENTE de secreção clara, azulada e
     translúcida); B = pele LIMPA e uma estrela de dor PEQUENA (a do piloto, só vermelha), NA PELE,
-    afastada do metal, com um anel branco fino que lateja. "qual pede avisar sua equipe?" fica escrita
-    na contagem. "B! Dor NOVA no pino: avise cedo." — no "dor" a estrela cresce; no "nova" ela some
-    0,25 s e VOLTA maior com um anel que se expande da pele; no "avise" o fone entra e toca. "Pouca
-    secreção clara é comum." — A volta a 100 %, a gotinha ganha contorno branco e, no "comum", A
-    ganha a marca OURO (tranquiliza) enquanto B apaga um pouco.
+    afastada do metal, com um anel branco fino que lateja. "qual pede pronto-socorro?" fica escrita na
+    contagem. "B! Dor que cresce no pino: pronto-socorro." — no "cresce" a estrela aumenta à vista, com
+    um anel que se expande da pele; no "pronto-socorro" a placa entra e pulsa. "Pouca secreção clara é
+    comum." — A volta a 100 %, a gotinha ganha contorno branco e, no "comum", A ganha a marca OURO
+    (tranquiliza) enquanto B apaga um pouco.
   * BÔNUS: cartão C no centro, mesma perna e pele neutra. "pus" = gota de desenho OPACA amarelo-pus
     (sem escorrer, bem diferente da gotinha clara de A); "mau cheiro" = três linhas onduladas que
-    nascem NA entrada do pino e sobem para o vão escuro entre a canela e a barra; "Avise também" = a
-    MESMA marca laranja e o MESMO fone do B; "Com febre" = o fone para, o cartão C apaga para ~60 % e
-    o termômetro entra fora do cartão; "pronto-socorro" = o termômetro cresce +25 % com anéis
-    vermelhos pulsando (sem prédio, sirene ou ambulância).
+    nascem NA entrada do pino e sobem para o vão escuro entre a canela e a barra; "febre" = o
+    termômetro entra fora do cartão; "pronto-socorro" = a MESMA marca laranja e a MESMA placa do B, e o
+    termômetro cresce +25 % com anéis vermelhos (sem prédio, sirene ou ambulância); "Um sinal só já
+    basta" = os três pulsam um de cada vez.
   * CTA: os cartões A e B da rodada 1 voltam em miniatura acima da frase e balançam no "pinos".
-Ouro + ding SÓ na resposta que tranquiliza; LARANJA + fone para TUDO o que pede avisar a equipe. A
+v3 (29/12/2026): sinal de alarme vai ao PRONTO-SOCORRO (COM-89 e MOD-17 do Cérebro da Comunicação); a
+v2 mandava avisar a equipe e nunca foi publicada.
+Ouro + ding SÓ na resposta que tranquiliza; LARANJA + placa para TUDO o que pede pronto-socorro. A
 opção que não é a resposta só apaga para 45%: nunca X, nunca vermelho de "errado", nunca deboche.
 Rosa/vermelho só na pele em volta do pino e na estrela de dor; nada de sangue, ferida, crosta,
 buraco escuro, brilho molhado ou pus escorrendo. Os pinos entram em 3/4 (62 px PARA DENTRO do
@@ -45,8 +47,8 @@ Peças por IMPORT: fundo, paleta, texto, porca (cf_alongamento), comprimir/alinh
 (cf_fratura_cola), legenda + identificação CFM + cartão final (cf_comum). CÓPIAS (para este vídeo não
 depender do hash dessas cenas): do cf_qualdosdois_pe_chato as peças do jogo (âncoras por token,
 contagem, luz, anel, selo da letra, pílula, selo da série, brilhos, estrela de dor, mixagem); do
-cf_mitonaprova_pinos a perna, a geometria do fixador (barra, pinos, presilhas SEM número), o fone e o
-termômetro. Todo texto desenhado está em ep["tela"], no gancho, no roteiro (karaokê) ou na interface.
+cf_mitonaprova_pinos a perna, a geometria do fixador (barra, pinos, presilhas SEM número) e o
+termômetro; a placa tem as cores do cartão de pronto-socorro do cf_dor_alongamento. Todo texto desenhado está em ep["tela"], no gancho, no roteiro (karaokê) ou na interface.
 """
 import math
 import os
@@ -66,17 +68,17 @@ ANCORAS = {
     "vermelho": ("vermelho", 1), "pino1": ("pino", 1), "comum1": ("comum", 1), "chuta": ("chuta", 1),
     "a1": ("tok:A?", 1), "b1": ("tok:B?", 1), "resp1": ("tok:A!", 1), "reacao": ("reação", 1),
     "leve": ("leve", 1), "comum2": ("comum", 2), "vermelhidao": ("vermelhidão", 1),
-    "cresce": ("cresce", 1), "na_b": ("tok:B:", 1), "avise1": ("avise", 1), "equipe1": ("equipe", 1),
-    "rodada": ("agora", 1), "dificil": ("difícil", 1), "qual2": ("qual", 2), "avisar": ("avisar", 1),
-    "equipe2": ("equipe", 2), "a2": ("tok:A?", 2), "b2": ("tok:B?", 2), "resp2": ("tok:B!", 1),
-    "dor": ("dor", 1), "nova": ("nova", 1), "pino2": ("pino", 2), "avise2": ("avise", 2), "cedo": ("cedo", 1),
+    "cresce": ("cresce", 1), "na_b": ("tok:B:", 1), "ps1": ("pronto-socorro", 1), "hora1": ("hora", 1),
+    "rodada": ("agora", 1), "dificil": ("difícil", 1), "qual2": ("qual", 2),
+    "ps2": ("pronto-socorro", 2), "a2": ("tok:A?", 2), "b2": ("tok:B?", 2), "resp2": ("tok:B!", 1),
+    "dor": ("dor", 1), "aumenta": ("cresce", 2), "pino2": ("pino", 2), "ps3": ("pronto-socorro", 3),
     "secrecao": ("secreção", 1), "clara": ("clara", 1), "comum3": ("comum", 3),
-    "bonus": ("bônus", 1), "pus": ("pus", 1), "cheiro": ("cheiro", 1), "avise3": ("avise", 3),
-    "tambem": ("também", 1), "febre": ("febre", 1), "socorro": ("pronto-socorro", 1), "manda": ("manda", 1),
+    "bonus": ("bônus", 1), "pus": ("pus", 1), "cheiro": ("cheiro", 1), "febre": ("febre", 1),
+    "ps4": ("pronto-socorro", 4), "sinal": ("sinal", 1), "basta": ("basta", 1), "manda": ("manda", 1),
     "pinos": ("pinos", 1),
 }
-DESTAQUE = {"vermelho", "comum", "leve", "vermelhidão", "cresce", "avise", "equipe", "difícil", "dor",
-            "nova", "secreção", "clara", "pus", "cheiro", "febre", "pronto-socorro"}
+DESTAQUE = {"vermelho", "comum", "leve", "vermelhidão", "cresce", "hora", "difícil", "dor",
+            "secreção", "clara", "pus", "cheiro", "febre", "pronto-socorro", "sinal"}
 CONTAGEM = 2.0                     # segundos de palpite (silêncio inserido depois de cada "B?")
 RESPOSTAS = ("A!", "A,", "B!", "B,")
 
@@ -133,7 +135,8 @@ VERM_NUCLEO, VERM_MEIO, VERM_ONDA = "#D93A44", "#E8606A", "#EC7A78"   # B: verme
 GOTA, GOTA_BORDA, GOTA_BRILHO = "#E0D266", "#8F8530", "#FFF8D0"       # bônus: gota OPACA amarelo-pus
 CLARA, CLARA_BORDA = "#D8EEFA", "#5E9CC4"         # rodada 2, A: gotinha TRANSPARENTE de secreção clara
 CHEIRO = "#B4C79A"                                # bônus: linhas de cheiro, verde-acinzentadas
-R_DOR = (44, 54, 68)                              # estrela de dor de B: pergunta, "dor", "nova"
+PS_FUNDO, PS_BORDA, PS_ANEL = "#D9434A", "#FFB3AC", "#FF6B5E"          # placa de pronto-socorro
+R_DOR = (40, 46, 78)                              # estrela de dor de B: pergunta, "dor", "cresce"
 DX_DOR, DY_DOR = -74, -38                         # ... NA PELE, acima e à esquerda da entrada (longe do metal)
 R_MANCHA, R_CRESCE = 185, 235                     # raio da mancha de B antes e depois do "cresce"
 
@@ -418,7 +421,7 @@ def dor_na_pele(cv, t, T, r, lateja=1.0):
     """B da rodada 2: a estrela de dor do piloto (só vermelha) NA PELE, acima e à esquerda da entrada
     do pino — longe do metal, para não ler como faísca/curto no pino. Anéis BRANCOS finos latejam
     em volta dela (recortados pela perna: dor = latejar; o vermelho que se espalha da rodada 1 usa
-    anéis rosados, não brancos). No 'nova', um anel maior se expande a partir da pele."""
+    anéis rosados, não brancos). No 'cresce', um anel maior se expande a partir da pele."""
     x, y = entrada(FOCO)
     cx, cy = x + DX_DOR, y + DY_DOR
     cv.save(); cv.clipPath(PERNA, skia.ClipOp.kIntersect, True)
@@ -426,7 +429,7 @@ def dor_na_pele(cv, t, T, r, lateja=1.0):
         for i in range(2):
             f = ((t * 0.9) + i * 0.5) % 1.0
             cv.drawCircle(cx, cy, r * (1.0 + 0.9 * f), paint("#FFFFFF", _a(170 * lateja * math.sin(math.pi * f)), "stroke", 3.5))
-    k = (t - T["nova"] - 0.15) / 0.6                   # = quando a estrela VOLTA (raio_dor)
+    k = (t - T["aumenta"]) / 0.7                       # = quando a estrela começa a crescer (raio_dor)
     if 0 <= k <= 1:
         cv.drawCircle(cx, cy, lerp(30, 190, e_out(k)), paint("#FFFFFF", _a(230 * (1 - k)), "stroke", 6))
     cv.restore()
@@ -488,23 +491,23 @@ def linhas_cheiro(cv, t, t0, a):
             cv.drawPath(p, paint(cor, 255, "stroke", w, shader=sh))
 
 
-# ------------------------------------------------------------------ fone e termômetro (cópias do mito)
-def telefone(cv, x, y, a, toque, t, cor="#FFFFFF", esc=1.25):
-    """Fone genérico (cópia do cf_mitonaprova_pinos / cf_dor_alongamento), sem logotipo de aplicativo."""
+# ------------------------------------------------------------------ placa de pronto-socorro e termômetro
+def placa_ps(cv, x, y, a, toque, t, esc=1.25):
+    """Placa de pronto-socorro: disco coral com sinal de mais BRANCO (as mesmas cores do cartão do
+    cf_dor_alongamento; nunca a cruz vermelha sobre branco, nunca a letra H). No lugar do toque do fone
+    das versões anteriores, anéis coral pulsam em volta."""
     if a <= 0 or esc <= 0:
         return
-    cv.save(); cv.translate(x, y); cv.scale(esc, esc); cv.rotate(-28 + 9 * math.sin(t * 46) * toque)
-    cv.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-24, -42, 4, -22), 8, 8), paint(cor, _a(255 * a)))
-    cv.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-24, 22, 4, 42), 8, 8), paint(cor, _a(255 * a)))
-    p = skia.Path(); p.moveTo(-14, -30); p.quadTo(-40, 0, -14, 30)
-    cv.drawPath(p, paint(cor, _a(255 * a), "stroke", 14))
-    cv.restore()
     if toque > 0:
         for i in range(2):
-            f = ((t * 1.8) + i * 0.5) % 1.0
-            r = 30 + 22 * f
-            cv.drawArc(skia.Rect(x - r + 14, y - r, x + r + 14, y + r), -40, 80, False,
-                       paint(OURO, _a(255 * a * toque * (1 - f)), "stroke", 4))
+            f = ((t * 1.6) + i * 0.5) % 1.0
+            cv.drawCircle(x, y, 42 + 20 * f, paint(PS_ANEL, _a(240 * a * toque * (1 - f)), "stroke", 5))
+    cv.save(); cv.translate(x, y); cv.scale(esc, esc)
+    cv.drawCircle(0, 0, 34, paint(PS_FUNDO, _a(255 * a)))
+    cv.drawCircle(0, 0, 34, paint(PS_BORDA, _a(255 * a), "stroke", 3))
+    for r in ((-6.5, -20, 6.5, 20), (-20, -6.5, 20, 6.5)):
+        cv.drawRRect(skia.RRect.MakeRectXY(skia.Rect(*r), 5, 5), paint("#FFFFFF", _a(255 * a)))
+    cv.restore()
 
 
 def termometro(cv, x, y, nivel, a, esc=1.0):
@@ -520,8 +523,8 @@ def termometro(cv, x, y, nivel, a, esc=1.0):
     cv.restore()
 
 
-def fone_no_cartao(r):
-    """Canto de cima à direita do cartão: espaço livre acima da barra do fixador (os arcos do toque
+def placa_no_cartao(r):
+    """Canto de cima à direita do cartão: espaço livre acima da barra do fixador (os anéis da placa
     ficam dentro da borda)."""
     return r[2] - 80, r[1] + 72
 
@@ -546,9 +549,9 @@ def cartao(cv, t, r, letra, cor, pele=None, sobre=None, alfa=1.0, dx=0.0, dy=0.0
            por_cima=None):
     """Cartão com a perna + fixador e o selo da letra (`letra=None`: sem selo). `pele(cv)` desenha
     em coordenadas LOCAIS da perna entre a pele e o metal (a mancha); `sobre(cv)`, local, por cima do
-    metal (reflexo, estrela); `por_cima(cv)`, no cartão, depois da borda (o fone). `luz` = luz da
+    metal (reflexo, estrela); `por_cima(cv)`, no cartão, depois da borda (a placa). `luz` = luz da
     contagem (branca); `marca` = marcador da revelação (OURO na resposta que tranquiliza; a cor do B
-    em tudo o que pede avisar a equipe)."""
+    em tudo o que pede pronto-socorro)."""
     if alfa <= 0:
         return
     cx, cy = _centro(r)
@@ -731,21 +734,21 @@ def rodada1(cv, t, T):
     carimbo = lambda t0: 1 + 0.06 * bump(t, t0, 0.28)    # noqa: E731  re-pop do quadro 0
     refl = reflexo_tres(t, T["pino1"])
 
-    # ---- B: a mancha grande que respira; cresce no "cresce"; marca laranja no "avise"; fone no "equipe"
+    # ---- B: a mancha grande que respira; cresce no "cresce"; marca laranja e placa no "pronto-socorro"
     rb = raio_b1(t, T)
     ondas = ondas_b(t, rb, (T["vermelho"], T["b1"], T["cresce"], T["cresce"] + 0.28))
     volta = prog(t, T["vermelhidao"], T["vermelhidao"] + 0.25)
     alfa_b = 1 - 0.55 * prog(t, T["resp1"], T["resp1"] + 0.25) * (1 - volta)
-    fecha = prog(t, T["avise1"] - 0.05, T["avise1"] + 0.2)
-    fx, fy = fone_no_cartao(CART_B)
-    fone_k = pop_in(t, T["avise1"] + 0.05, 0.3)          # v2: entra no "avise" (junto da marca), não no fim
-    toque = (1 - prog(t, T["equipe1"] + 0.7, T["equipe1"] + 0.9)) if t >= T["avise1"] + 0.1 else 0.0
+    fecha = prog(t, T["ps1"] - 0.05, T["ps1"] + 0.2)
+    fx, fy = placa_no_cartao(CART_B)
+    placa_k = pop_in(t, T["ps1"] + 0.05, 0.3)            # entra junto da marca
+    toque = (1 - prog(t, T["hora1"] + 0.7, T["hora1"] + 0.9)) if t >= T["ps1"] + 0.1 else 0.0
     rot_b = balanco(t, T["chuta"] + 0.14) + balanco(t, T["comum1"] + 0.12)
     cartao(cv, t, CART_B, "B", COR_B, pele=lambda c: mancha_grande(c, rb, ondas), sobre=refl,
            alfa=alfa_b, dx=dx_all, rot=rot_b, esc=carimbo(0.28),
            pulso=bump(t, T["b1"]) + 0.12 * luz_b + 0.6 * bump(t, T["na_b"], 0.3),
            acende=bump(t, T["b1"], 0.4), luz=luz_b, marca=COR_B, marca_a=fecha,
-           por_cima=lambda c: telefone(c, fx, fy, clamp(fone_k * 3), toque, t, esc=1.25 * fone_k))
+           por_cima=lambda c: placa_ps(c, fx, fy, clamp(placa_k * 3), toque, t, esc=1.25 * placa_k))
     marca_fecha(cv, CART_B, fecha, alfa_b, dx=dx_all)
 
     # ---- A: a mancha pequena; vira a resposta (OURO + brilhos), cresce no "reação", assenta no "leve"
@@ -762,22 +765,14 @@ def rodada1(cv, t, T):
 
 # ------------------------------------------------------------------ rodada 2 + bônus
 def raio_dor(t, T):
-    """Raio da estrela de dor de B na rodada 2 (v2): PEQUENA na pergunta (a pista não grita); no 'dor'
-    cresce um pouco; no 'nova' SOME por 0,25 s e VOLTA maior (e_back) com o anel da pele e um pop."""
+    """Raio da estrela de dor de B na rodada 2: PEQUENA na pergunta (a pista não grita); no 'dor' cresce
+    um pouco; no 'cresce' aumenta À VISTA, em 0,8 s, com o anel da pele: a dor que vai aumentando."""
     t_ac = T["rodada"] + 0.65
     if t < t_ac:
         return 0.0
-    tn = T["nova"]
-    if t < tn - 0.1:
-        base = lerp(R_DOR[0], R_DOR[1], e_out(prog(t, T["dor"], T["dor"] + 0.2)))
-        r = base * e_back(clamp((t - t_ac) / 0.3)) * (1 + 0.2 * bump(t, T["b2"], 0.35))
-    elif t < tn:
-        r = R_DOR[1] * (1 - (t - (tn - 0.1)) / 0.1)
-    elif t < tn + 0.15:
-        return 0.0
-    else:
-        r = R_DOR[2] * e_back(clamp((t - tn - 0.15) / 0.3))
-    return r * (0.95 + 0.05 * math.cos((t - t_ac) * 9))
+    r = lerp(R_DOR[0], R_DOR[1], e_out(prog(t, T["dor"], T["dor"] + 0.2)))
+    r = lerp(r, R_DOR[2], e_inout(prog(t, T["aumenta"] - 0.05, T["aumenta"] + 0.75)))
+    return r * e_back(clamp((t - t_ac) / 0.3)) * (1 + 0.2 * bump(t, T["b2"], 0.35)) * (0.95 + 0.05 * math.cos((t - t_ac) * 9))
 
 
 def rodada2(cv, t, T):
@@ -809,26 +804,26 @@ def rodada2(cv, t, T):
 
                 def sobre(c, kp=kp):
                     reflexo_pino(c, FOCO, kp)
-                fx, fy = fone_no_cartao(r)
-                fone_k = pop_in(t, T["avise2"] - 0.05, 0.3)
-                toque = (1 - prog(t, T["cedo"] + 0.6, T["cedo"] + 0.8)) if t >= T["avise2"] else 0.0
+                fx, fy = placa_no_cartao(r)
+                placa_k = pop_in(t, T["ps3"] - 0.05, 0.3)
+                toque = (1 - prog(t, T["secrecao"] - 0.2, T["secrecao"])) if t >= T["ps3"] else 0.0
                 cartao(cv, t, r, letra, cor, pele=pele, sobre=sobre, alfa=(1 - 0.35 * explica) * (1 - sai),
                        dx=(1 - ent) * 1120 + 700 * sai, rot=rot, dy=-7 * lift * (1 - explica),
                        esc=(1 + 0.025 * lift * (1 - explica)) * (1 + 0.06 * bump(t, T["dor"], 0.5)),
                        pulso=bump(t, t_l) + 0.12 * luz + 0.5 * bump(t, T["resp2"], 0.3),
                        acende=bump(t, t_l, 0.4), luz=luz, marca=COR_B,
                        marca_a=prog(t, T["resp2"], T["resp2"] + 0.12), badge_esc=1 + 0.15 * lift * (1 - explica),
-                       por_cima=lambda c, fx=fx, fy=fy, fk=fone_k, tq=toque:
-                           telefone(c, fx, fy, clamp(fk * 3), tq, t, esc=1.25 * fk))
+                       por_cima=lambda c, fx=fx, fy=fy, pk=placa_k, tq=toque:
+                           placa_ps(c, fx, fy, clamp(pk * 3), tq, t, esc=1.25 * pk))
     bonus(cv, t, T)
 
 
 def bonus(cv, t, T):
     """No 'Bônus': entra o cartão C (mesma perna, pele neutra, sem letra). 'pus' = gota de desenho
-    amarelo-pus; 'cheiro' = linhas que nascem no pino e sobem; 'Avise também' = a MESMA marca laranja
-    e o MESMO fone do B; 'Com febre' = o fone PARA, o cartão apaga para ~60 % e o termômetro entra
-    fora do cartão; 'pronto-socorro' = o termômetro cresce +25 % com anéis vermelhos pulsando (a
-    última palavra clínica tem o maior acontecimento do bônus)."""
+    amarelo-pus; 'cheiro' = linhas que nascem no pino e sobem; 'febre' = o termômetro entra fora do
+    cartão; 'pronto-socorro' = a MESMA marca laranja e a MESMA placa do B, e o termômetro cresce +25 %
+    com anéis vermelhos; 'Um sinal só já basta' = gota, cheiro e termômetro pulsam UM DE CADA VEZ (cada
+    um, sozinho, já é motivo)."""
     ent = prog(t, T["bonus"] + 0.18, T["bonus"] + 0.55)
     if ent <= 0:
         return
@@ -836,38 +831,43 @@ def bonus(cv, t, T):
     if a <= 0:
         return
     e = e_back(ent)
-    fecha = prog(t, T["avise3"] - 0.05, T["avise3"] + 0.2)
-    gota_k = pop_in(t, T["pus"] - 0.03, 0.3)
+    fecha = prog(t, T["ps4"] - 0.05, T["ps4"] + 0.2)
+    passo = max(0.24, (T["basta"] + 0.35 - T["sinal"]) / 3)          # um pulso por sinal: gota, cheiro, febre
+    um = [bump(t, T["sinal"] - 0.1 + passo * i, passo * 1.15) for i in range(3)]
+    gota_k = pop_in(t, T["pus"] - 0.03, 0.3) * (1 + 0.28 * um[0])
     x, y = entrada(FOCO)
 
     def pele(c):
         gota(c, x - 6, y + 50, gota_k, clamp(gota_k * 3))
 
     def sobre(c):
+        if um[1] > 0:                                                # o cheiro "pulsa": as linhas engrossam
+            c.save(); c.translate(x, y); c.scale(1 + 0.16 * um[1], 1 + 0.16 * um[1]); c.translate(-x, -y)
         linhas_cheiro(c, t, T["cheiro"] - 0.03, 1.0)
+        if um[1] > 0:
+            c.restore()
 
-    fx, fy = fone_no_cartao(CART_C)
-    fone_k = pop_in(t, T["avise3"] - 0.02, 0.3)
-    toque = (1 - prog(t, T["febre"] - 0.1, T["febre"] + 0.05)) if t >= T["avise3"] + 0.1 else 0.0
-    febre = prog(t, T["febre"] - 0.05, T["febre"] + 0.25)
-    esc = lerp(0.82, 1.0, e) * (1 + 0.035 * bump(t, T["avise3"], 0.35)) * (1 - 0.03 * febre)
+    fx, fy = placa_no_cartao(CART_C)
+    placa_k = pop_in(t, T["ps4"] - 0.02, 0.3)
+    toque = (1 - prog(t, T["manda"] - 0.5, T["manda"] - 0.3)) if t >= T["ps4"] + 0.1 else 0.0
+    esc = lerp(0.82, 1.0, e) * (1 + 0.035 * bump(t, T["ps4"], 0.35))
     dy = 40 * (1 - e)
-    cartao(cv, t, CART_C, None, "#FFFFFF", pele=pele, sobre=sobre, alfa=a * (1 - 0.4 * febre), esc=esc, dy=dy,
+    cartao(cv, t, CART_C, None, "#FFFFFF", pele=pele, sobre=sobre, alfa=a, esc=esc, dy=dy,
            marca=COR_B, marca_a=fecha, acende=bump(t, T["bonus"] + 0.3, 0.4),
-           por_cima=lambda c: telefone(c, fx, fy, clamp(fone_k * 3), toque, t, esc=1.25 * fone_k))
+           por_cima=lambda c: placa_ps(c, fx, fy, clamp(placa_k * 3), toque, t, esc=1.25 * placa_k))
     marca_fecha(cv, CART_C, fecha, a, dy=dy, esc=esc)
     # termômetro FORA do cartão, à direita; no "pronto-socorro" cresce e pulsa em vermelho
     tk = pop_in(t, T["febre"] - 0.03, 0.3)
     if tk > 0:
         a_t = clamp(tk * 3) * (1 - saida_final(t, T))
         nivel = e_out(prog(t, T["febre"] + 0.05, T["febre"] + 0.55))
-        ps = e_back(prog(t, T["socorro"] - 0.02, T["socorro"] + 0.3)) if t >= T["socorro"] - 0.02 else 0.0
+        ps = e_back(prog(t, T["ps4"] - 0.02, T["ps4"] + 0.3)) if t >= T["ps4"] - 0.02 else 0.0
         cx_t, cy_t = 925, 760
         if ps > 0:
             for i in range(2):
-                f = ((t - T["socorro"]) * 1.6 + i * 0.5) % 1.0
+                f = ((t - T["ps4"]) * 1.6 + i * 0.5) % 1.0
                 cv.drawCircle(cx_t, cy_t + 8, lerp(78, 122, f), paint("#D64045", _a(230 * a_t * (1 - f) * clamp(ps)), "stroke", 6))
-        termometro(cv, cx_t, cy_t, nivel, a_t, esc=1.8 * tk * (1 + 0.25 * ps))
+        termometro(cv, cx_t, cy_t, nivel, a_t, esc=1.8 * tk * (1 + 0.25 * ps + 0.14 * um[2]))
 
 
 # ------------------------------------------------------------------ topo: gancho, selo da série, rodada
@@ -905,7 +905,7 @@ def pilula(cv, t, T):
         return
     if t < T["cont1"]:
         s, n, t0 = "2 RODADAS", 0, 0.05
-    elif t < T["rodada"] + 0.45:                  # v2: só vira quando a rodada 1 já saiu (o fone dela
+    elif t < T["rodada"] + 0.45:                  # v2: só vira quando a rodada 1 já saiu (a placa dela
         s, n, t0 = "RODADA 1", 1, T["cont1"]      # nunca aparece sob "RODADA 2")
     elif t < T["bonus"]:
         s, n, t0 = "RODADA 2", 2, T["rodada"] + 0.45
@@ -945,15 +945,15 @@ def minis(cv, t, T):
 
 # ------------------------------------------------------------------ quadro
 def pergunta_fixa(blocos, T):
-    """A pergunta da rodada 2 ('QUAL PEDE AVISAR / SUA EQUIPE?') esticada para ficar na tela durante a
+    """A pergunta da rodada 2 ('QUAL PEDE / PRONTO-SOCORRO?') esticada para ficar na tela durante a
     contagem. v2: 5 palavras = 1 bloco só (a v1 tinha 7 e o karaokê deixava 'PEDE' pendurado); se o
     montar_blocos ainda partir a pergunta, os blocos se JUNTAM aqui."""
     i_q = next((i for i, b in enumerate(blocos) if any(abs(p["t"] - T["qual2"]) < 1e-6 for p in b)), None)
-    i_e = next((i for i, b in enumerate(blocos) if any(abs(p["t"] - T["equipe2"]) < 1e-6 for p in b)), None)
+    i_e = next((i for i, b in enumerate(blocos) if any(abs(p["t"] - T["ps2"]) < 1e-6 for p in b)), None)
     if i_q is None or i_e is None or i_e < i_q:
         raise SystemExit("ERRO: blocos da pergunta da rodada 2 não achados.")
     junto = [p for b in blocos[i_q:i_e + 1] for p in b]
-    if junto[0]["w"].lower() != "qual" or junto[-1]["tok"] != "equipe?":
+    if junto[0]["w"].lower() != "qual" or junto[-1]["tok"] != "pronto-socorro?":
         raise SystemExit(f"ERRO: pergunta da rodada 2 fora do esperado: {' '.join(p['tok'] for p in junto)}")
     ult = dict(junto[-1], d=max(junto[-1]["d"], T["resp2"] - junto[-1]["t"]))
     return junto[:-1] + [ult]
@@ -989,15 +989,16 @@ def sons(T):
         ev += [(t0 + 0.5 * i, "tick" if i % 2 == 0 else "click", 0.75 if i % 2 == 0 else 1.0) for i in range(4)]
     ev += [(T["resp1"], "ding", 0.45), (T["reacao"], "pop", 0.35), (T["comum2"], "shimmer", 0.25),
            (T["vermelhidao"], "pop", 0.4), (T["cresce"], "thump", 0.5), (T["na_b"], "tick", 0.4),
-           (T["avise1"], "click", 0.8), (T["avise1"] + 0.05, "pop", 0.4), (T["equipe1"], "tick", 0.5),
+           (T["ps1"], "click", 0.8), (T["ps1"] + 0.05, "pop", 0.4), (T["hora1"], "thump", 0.5),
            (T["rodada"], "whoosh", 0.5), (T["rodada"] + 0.05, "pop", 0.4), (T["rodada"] + 0.55, "thump", 0.4),
            (T["dificil"], "pop", 0.45), (T["a2"], "pop", 0.6), (T["b2"], "pop", 0.6),
            (T["resp2"], "thump", 0.65), (T["resp2"] + 0.02, "pop", 0.5),
-           (T["dor"], "tick", 0.6), (T["nova"] + 0.15, "pop", 0.6), (T["pino2"], "tick", 0.3), (T["avise2"], "click", 0.8),
+           (T["dor"], "tick", 0.6), (T["aumenta"], "thump", 0.5), (T["pino2"], "tick", 0.3), (T["ps3"], "click", 0.8),
+           (T["ps3"] + 0.05, "pop", 0.4),
            (T["secrecao"], "pop", 0.4), (T["clara"], "tick", 0.35), (T["comum3"], "shimmer", 0.25),
            (T["bonus"] - 0.05, "whoosh", 0.35), (T["bonus"] + 0.2, "pop", 0.45), (T["pus"], "pop", 0.45),
-           (T["cheiro"], "tick", 0.4), (T["avise3"], "click", 0.8), (T["avise3"] + 0.02, "pop", 0.5),
-           (T["tambem"], "thump", 0.45), (T["febre"], "pop", 0.5), (T["socorro"], "thump", 0.7),
+           (T["cheiro"], "tick", 0.4), (T["febre"], "pop", 0.5), (T["ps4"], "click", 0.8), (T["ps4"] + 0.02, "thump", 0.7),
+           (T["sinal"], "tick", 0.5), (T["basta"], "thump", 0.45),
            (T["manda"] + 0.05, "whoosh", 0.5), (T["pinos"], "pop", 0.4)]
     return ev
 
@@ -1043,10 +1044,10 @@ def mixar_jogo(voz, dur, eventos, jan, ganho_trilha=0.40, fundo_contagem=0.15, r
 # ------------------------------------------------------------------ entrada
 def tempos_previa(T):
     return (0.0, T["pino1"] + 0.35, T["cont1"] + 1.2, T["resp1"] + 0.5, T["cresce"] + 0.6,
-            T["equipe1"] + 0.3, T["rodada"] + 0.3, T["rodada"] + 0.8, T["cont2"] + 0.6, T["cont2"] + 1.7,
-            T["resp2"] + 0.3, T["nova"] + 0.05, T["nova"] + 0.4, T["avise2"] + 0.4, T["clara"] + 0.2,
-            T["comum3"] + 0.3, T["pus"] + 0.3, T["cheiro"] + 0.4, T["tambem"] + 0.2, T["febre"] + 0.4,
-            T["socorro"] + 0.4, T["manda"] - 0.2, T["manda"] + 0.8, T["total"] - 0.1)
+            T["hora1"] + 0.3, T["rodada"] + 0.3, T["rodada"] + 0.8, T["cont2"] + 0.6, T["cont2"] + 1.7,
+            T["resp2"] + 0.3, T["dor"] + 0.15, T["aumenta"] + 0.7, T["ps3"] + 0.4, T["clara"] + 0.2,
+            T["comum3"] + 0.3, T["pus"] + 0.3, T["cheiro"] + 0.4, T["febre"] + 0.4, T["ps4"] + 0.5, T["sinal"] + 0.1,
+            T["basta"] + 0.2, T["manda"] - 0.2, T["manda"] + 0.8, T["total"] - 0.1)
 
 
 def preparar(ep, tmp):
@@ -1057,8 +1058,8 @@ def preparar(ep, tmp):
     voz_c, pal, conts = inserir_contagens(voz_c, pal)
     T = ancoras_jogo(pal, ANCORAS)
     T["cont1"], T["cont2"] = conts
-    ordem = ("chuta", "cont1", "resp1", "rodada", "cont2", "resp2", "dor", "nova", "avise2", "secrecao",
-             "comum3", "bonus", "pus", "cheiro", "avise3", "tambem", "febre", "socorro", "manda")
+    ordem = ("chuta", "cont1", "resp1", "rodada", "cont2", "resp2", "dor", "aumenta", "ps3", "secrecao",
+             "comum3", "bonus", "pus", "cheiro", "febre", "ps4", "sinal", "basta", "manda")
     if not all(T[a] < T[b] for a, b in zip(ordem, ordem[1:])):
         raise SystemExit("ERRO: ordem do jogo fora do roteiro (rodada 1 -> rodada 2 -> bônus -> CTA).")
     return voz_c, pal, T, tirado

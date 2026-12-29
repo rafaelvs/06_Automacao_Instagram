@@ -1520,6 +1520,60 @@ EPISODIOS_ENTRETENIMENTO = [
         ),
     },
     {
+        "id": "cf_dor_alongamento2",
+        "formato": "como_funciona",
+        "serie": "Como funciona",
+        "familia": "reconstrucao",
+        "so_instagram": False,
+        "cena": "cf_dor_alongamento2",
+        "gancho": ["ALONGAR O OSSO", "DÓI?"],
+        "tela": [
+            "DESCONFORTO",
+            "MANEJO",
+            "DIAS DE AJUSTE",
+            "PRESSÃO",
+            "DOR MUSCULAR",
+            "SÃO COMUNS",
+            "ANALGESIA E FISIOTERAPIA",
+            "DESDE O INÍCIO",
+            "EM CAMADAS",
+            "MEDICAÇÃO EM HORÁRIOS CERTOS",
+            "ALONGAMENTO MUSCULAR",
+            "POSICIONAMENTO",
+            "SONO CUIDADO",
+            "META DE TRATAMENTO",
+            "DISPARA DE REPENTE",
+            "NÃO CEDE COM A MEDICAÇÃO",
+            "PRONTO-SOCORRO NA HORA",
+            "AVISE A EQUIPE NO CAMINHO",
+            "DOR SE CONVERSA",
+            "NÃO SE AGUENTA",
+        ],
+        "roteiro": [
+            "Alongar o osso dói? Existe desconforto, sim. E existe manejo.",
+            "Nos dias de ajuste, pressão e dor muscular são comuns.",
+            "Analgesia e fisioterapia, desde o início.",
+            "Em camadas: medicação em horários certos, alongamento muscular, posicionamento e sono cuidado.",
+            "Dor controlada é meta de tratamento, não luxo.",
+            "Dor que dispara de repente ou não cede com a medicação: pronto-socorro na hora, e avise a equipe no caminho.",
+            "Dor se conversa, não se aguenta.",
+            "Manda pra quem vai começar e tem essa dúvida calada.",
+        ],
+        "cta": "Manda pra quem vai começar e tem essa dúvida calada.",
+        "legenda": (
+            "A pergunta que abre quase toda conversa sobre alongamento ósseo na discrepância de membro é uma "
+            "só: dói? Algum desconforto pode aparecer, sobretudo na fase de distração: nos dias de ajuste do "
+            "fixador externo, sensação de pressão e dor muscular são comuns. Analgesia planejada e "
+            "fisioterapia fazem parte do plano desde o início, e o manejo é em camadas: medicação em "
+            "horários certos, alongamento muscular, posicionamento e sono cuidado. Dor controlada é meta de "
+            "tratamento, não luxo, e dor se conversa, não se aguenta."
+            "\n\n"
+            "Dor que dispara de repente, que não cede com a medicação ou que é intensa em repouso, dormência "
+            "que avança, febre ou sinal de infecção nos pinos? Vá ao pronto-socorro na hora. Um sinal só já "
+            "basta. Avise a equipe no caminho."
+        ),
+    },
+    {
         "id": "cf_corrigir_e_alongar",
         "formato": "como_funciona",
         "serie": "Como funciona",
@@ -2194,6 +2248,7 @@ EPISODIOS_ENTRETENIMENTO = [
         "serie": "Qual dos dois",
         "tema": "pinos",
         "familia": "reconstrucao",
+        "so_instagram": False,
         "cena": "cf_qualdosdois_pino",
         "gancho": ["VERMELHO NO PINO:", "QUAL É O COMUM?"],
         "tela": [
@@ -2210,22 +2265,25 @@ EPISODIOS_ENTRETENIMENTO = [
         "roteiro": [
             "Vermelho no pino: qual é o comum? Chuta: A? Ou B?",
             "A! Reação leve na pele é comum.",
-            "Vermelhidão que cresce, como na B: avise a equipe.",
-            "Agora, mais difícil: qual pede avisar sua equipe? A? Ou B?",
-            "B! Dor nova no pino: avise cedo. Pouca secreção clara é comum.",
-            "Bônus: pus ou mau cheiro? Avise também. Com febre, pronto-socorro.",
+            "Vermelhidão que cresce, como na B: pronto-socorro na hora.",
+            "Agora, mais difícil: qual pede pronto-socorro? A? Ou B?",
+            "B! Dor que cresce no pino: pronto-socorro. Pouca secreção clara é comum.",
+            "Bônus: pus, mau cheiro ou febre? Pronto-socorro na hora. Um sinal só já basta.",
             "Manda pra quem cuida dos pinos todo dia!",
         ],
         "cta": "Manda pra quem cuida dos pinos todo dia!",
         "legenda": (
             "Qual dos dois? No pino do fixador externo, uma reação leve na pele ao redor do pino, com pouca "
             "vermelhidão ou secreção clara, é comum e nem sempre indica problema. O que muda a leitura é a "
-            "evolução: o que piora, cresce ou passa a doer pede avaliação. Três sinais no pino não esperam a "
-            "próxima consulta: vermelhidão que aumenta, dor nova e secreção com pus ou mau cheiro. Nesses "
-            "casos, avise cedo a equipe; com febre, pronto-socorro. Nada de antibiótico ou pomada por conta "
-            "própria: quem decide é a equipe que acompanha o caso. Vale para todo mundo que está com o "
-            "aparelho, na reconstrução de um osso ou no tratamento de uma discrepância de membro. Os pinos "
-            "do vídeo são desenhos para ilustrar a diferença, não são fotos de paciente."
+            "evolução: o que piora, cresce ou passa a doer mais."
+            "\n\n"
+            "Vermelhidão que aumenta, calor, dor crescente ou secreção diferente do habitual? Vá ao "
+            "pronto-socorro na hora. Um sinal só já basta. Febre também conta. Avise a equipe no caminho."
+            "\n\n"
+            "Nada de antibiótico ou pomada por conta própria: quem decide é a equipe que acompanha o caso. "
+            "Vale para todo mundo que está com o aparelho, na reconstrução de um osso ou no tratamento de uma "
+            "discrepância de membro. Os pinos do vídeo são desenhos para ilustrar a diferença, não são fotos "
+            "de paciente."
             "\n\n"
             "Dr. Rafael Vargas · Médico ortopedista · CRM-SP 226103 · RQE 137901"
         ),
