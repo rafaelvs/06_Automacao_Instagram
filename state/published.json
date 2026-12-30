@@ -2911,11 +2911,21 @@
       "rotulo_ia": true,
       "capa": "ajustada",
       "formato": "chama_o_var"
+    },
+    {
+      "id": "cf_cisto_joelho",
+      "kind": "reel",
+      "media_id": "18114937529628514",
+      "at": "2026-12-30T21:40:22.135688+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "capa": "ajustada",
+      "formato": "como_funciona"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-29",
+  "last_reel_date": "2026-12-30",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
