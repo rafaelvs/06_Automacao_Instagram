@@ -2921,11 +2921,20 @@
       "rotulo_ia": true,
       "capa": "ajustada",
       "formato": "como_funciona"
+    },
+    {
+      "id": "cf_mito_colou_torto",
+      "kind": "reel",
+      "media_id": "17892940530625496",
+      "at": "2026-12-31T18:01:46.210315+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "formato": "mito_na_prova"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-30",
+  "last_reel_date": "2026-12-31",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
