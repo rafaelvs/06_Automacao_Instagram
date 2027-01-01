@@ -899,6 +899,10 @@
     {
       "dia": "2026-12-31",
       "stories_ativos": 0
+    },
+    {
+      "dia": "2027-01-01",
+      "stories_ativos": 0
     }
   ]
 }
