@@ -2930,11 +2930,21 @@
       "modo_reel": "normal",
       "rotulo_ia": true,
       "formato": "mito_na_prova"
+    },
+    {
+      "id": "cf_coxa_cresce_mais",
+      "kind": "reel",
+      "media_id": "18120280553034918",
+      "at": "2027-01-01T20:17:01.093813+00:00",
+      "modo_reel": "normal",
+      "rotulo_ia": true,
+      "capa": "ajustada",
+      "formato": "como_funciona"
     }
   ],
   "last_post_date": "2026-10-24",
   "last_story_date": "2026-06-07",
-  "last_reel_date": "2026-12-31",
+  "last_reel_date": "2027-01-01",
   "last_seq_date": "2026-10-24",
   "last_story_nova_date": "2026-11-28"
 }
